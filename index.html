@@ -3028,6 +3028,16 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       return { w: Math.max(1, Math.round(it.w * k)), h: Math.max(1, Math.round(it.h * k)) };
     }
 
+    /* 칸 폭에 맞춰 줄였을 때의 한 줄 높이(메타 글자 아래에 붙일 때) */
+    function hugHeight(cells) {
+      var h = 0;
+      cells.forEach(function (it) {
+        if (!it) return;
+        h = Math.max(h, fitIn(it, CELL_W - CELL_PAD * 2, 100000000).h);
+      });
+      return h ? h + CELL_PAD * 2 : 0;
+    }
+
     /* 표 한 칸의 문단 — 사진 또는 빈 칸 */
     function cellParaXml(o) {
       var hh = o.pic ? o.pic.h : 1000;
@@ -3134,14 +3144,18 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
           brk = false; first = false;
         });
 
-        /* 그룹의 첫 표는 메타 글자가 쪽 위쪽을 차지한 만큼만 높게 */
-        var firstH = Math.min(TABLE_H, Math.max(Math.round(AVAIL_H * 0.5), TABLE_H - metaH));
         for (var i = 0; i < block.photos.length; i += 2) {
           var cells = [block.photos[i] || null, block.photos[i + 1] || null];
+          var rowH = TABLE_H;
+          if (i === 0 && metaH) {
+            /* 메타 글자 아래에 바로 붙되, 쪽을 넘지 않게 */
+            var hug = hugHeight(cells);
+            rowH = Math.min(TABLE_H, Math.max(20000, Math.min(hug || TABLE_H, AVAIL_H - metaH)));
+          }
           ctx.pid++; ctx.tblId++;
           out += tableXml({
             paraId: ctx.pid, tblId: 2000 + ctx.tblId,
-            rowH: i === 0 ? firstH : TABLE_H, cells: cells,
+            rowH: rowH, cells: cells,
             pageBreak: brk, secPr: first, picSeq: ctx, binOf: binOf
           });
           brk = false; first = false;
