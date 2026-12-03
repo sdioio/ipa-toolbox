@@ -812,7 +812,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
             <button data-v="plain" class="on">사진만</button>
             <button data-v="group">그룹 + 메타정보</button>
           </div>
-          <div class="note" id="hwpx-mode-note">빈 A4 용지에 사진만 넣습니다.</div>
+          <div class="note" id="hwpx-mode-note">쪽마다 1×2 표를 두고 칸마다 사진을 넣습니다.</div>
         </label>
         <label class="field" id="hwpx-perpage-field">
           <div class="k"><span>한 쪽에</span></div>
@@ -838,7 +838,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
         </div>
 
         <button class="btn primary" id="hwpx-go" style="width:100%">HWPX 만들기</button>
-        <p class="center-note" id="hwpx-pages">A4 세로 · 여백 20mm · 사진만 들어간 빈 문서</p>
+        <p class="center-note" id="hwpx-pages">A4 세로 · 쪽마다 1×2 표</p>
       </div>
     </div>
   </div>
@@ -3017,7 +3017,89 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       return s;
     }
 
-    /* 그룹별 메타데이터 + 사진 흐름 문서 */
+    /* --- 1×2 표(한 쪽에 좌우 두 칸) 기하 --- */
+    var CELL_GAP = 600;                                  /* 두 칸 사이 간격 */
+    var CELL_PAD = 400;                                  /* 칸 안쪽 여백 */
+    var CELL_W = Math.floor((AVAIL_W - CELL_GAP) / 2);    /* 칸 하나의 폭 */
+    var TABLE_H = Math.round(AVAIL_H * 0.96);             /* 표 한 줄의 높이 */
+
+    function fitIn(it, boxW, boxH) {
+      var k = Math.min(boxW / it.w, boxH / it.h);
+      return { w: Math.max(1, Math.round(it.w * k)), h: Math.max(1, Math.round(it.h * k)) };
+    }
+
+    /* 표 한 칸의 문단 — 사진 또는 빈 칸 */
+    function cellParaXml(o) {
+      var hh = o.pic ? o.pic.h : 1000;
+      var ww = o.pic ? o.pic.w : CELL_W;
+      return '<hp:p id="' + o.id + '" paraPrIDRef="20" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+        + '<hp:run charPrIDRef="0">' + (o.pic ? picXml(o.pic) : '<hp:t/>') + '</hp:run>'
+        + '<hp:linesegarray><hp:lineseg textpos="0" vertpos="0" vertsize="' + hh + '" textheight="' + hh
+        + '" baseline="' + Math.round(hh * 0.85) + '" spacing="0" horzpos="0" horzsize="' + ww
+        + '" flags="393216"/></hp:linesegarray>'
+        + '</hp:p>';
+    }
+
+    /* 1행 2열 표 — 왼쪽·오른쪽 칸에 사진 한 장씩(사진이 홀수면 오른쪽 칸은 빈 칸) */
+    function tableXml(o) {
+      var rowH = Math.max(2000, Math.round(o.rowH));
+      var usableW = CELL_W - CELL_PAD * 2;
+      var usableH = Math.max(1000, rowH - CELL_PAD * 2);
+      var s = '<hp:p id="' + o.paraId + '" paraPrIDRef="20" styleIDRef="0" pageBreak="' + (o.pageBreak ? 1 : 0) + '" columnBreak="0" merged="0">';
+      if (o.secPr) s += SECRUN;
+      s += '<hp:run charPrIDRef="0">';
+      s += '<hp:tbl id="' + o.tblId + '" zOrder="' + o.tblId + '" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="NONE" repeatHeader="0" rowCnt="1" colCnt="2" cellSpacing="' + CELL_GAP + '" borderFillIDRef="1" noAdjust="0">';
+      s += '<hp:sz width="' + AVAIL_W + '" widthRelTo="ABSOLUTE" height="' + rowH + '" heightRelTo="ABSOLUTE" protect="0"/>';
+      s += '<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="CENTER" vertOffset="0" horzOffset="0"/>';
+      s += '<hp:outMargin left="0" right="0" top="0" bottom="0"/>';
+      s += '<hp:inMargin left="0" right="0" top="0" bottom="0"/>';
+      s += '<hp:tr>';
+      o.cells.forEach(function (it, ci) {
+        var pic = null;
+        if (it) {
+          var f = fitIn(it, usableW, usableH);
+          o.picSeq.n++;
+          pic = {
+            id: o.picSeq.n, z: o.picSeq.n, instid: 1000000000 + o.picSeq.n,
+            binRef: o.binOf(it), w: f.w, h: f.h, inline: true
+          };
+        }
+        s += '<hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="1">';
+        s += '<hp:subList id="" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">';
+        s += cellParaXml({ id: ci + 1, pic: pic });
+        s += '</hp:subList>';
+        s += '<hp:cellAddr colAddr="' + ci + '" rowAddr="0"/>';
+        s += '<hp:cellSpan colSpan="1" rowSpan="1"/>';
+        s += '<hp:cellSz width="' + CELL_W + '" height="' + rowH + '"/>';
+        s += '<hp:cellMargin left="' + CELL_PAD + '" right="' + CELL_PAD + '" top="' + CELL_PAD + '" bottom="' + CELL_PAD + '"/>';
+        s += '</hp:tc>';
+      });
+      s += '</hp:tr></hp:tbl><hp:t/></hp:run>';
+      s += '<hp:linesegarray><hp:lineseg textpos="0" vertpos="0" vertsize="' + rowH + '" textheight="' + rowH
+        + '" baseline="' + Math.round(rowH * 0.85) + '" spacing="0" horzpos="0" horzsize="' + AVAIL_W
+        + '" flags="393216"/></hp:linesegarray>';
+      s += '</hp:p>';
+      return s;
+    }
+
+    /* 사진만 모드: 한 쪽에 표 하나(좌우 두 칸) */
+    function plainBody(items, perPage, binOf) {
+      var per = perPage === 2 ? 2 : 1;
+      var ctx = { pid: 0, picN: 0, tblId: 0 };
+      var out = '';
+      for (var i = 0; i < items.length; i += per) {
+        var cells = [];
+        for (var c = 0; c < 2; c++) cells.push(c < per ? (items[i + c] || null) : null);
+        ctx.pid++; ctx.tblId++;
+        out += tableXml({
+          paraId: ctx.pid, tblId: 2000 + ctx.tblId, rowH: TABLE_H, cells: cells,
+          pageBreak: ctx.pid > 1, secPr: ctx.pid === 1, picSeq: ctx, binOf: binOf
+        });
+      }
+      return out;
+    }
+
+    /* 그룹별 메타데이터 + 1×2 표 문서 */
     function groupedBody(items, groups, binOf) {
       var blocks = [];
       var known = {};
@@ -3033,7 +3115,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       }
       if (!blocks.length) return '';
 
-      var pid = 0, picN = 0, first = true, out = '';
+      var ctx = { pid: 0, picN: 0, tblId: 0 };
+      var first = true, out = '';
       blocks.forEach(function (block) {
         var fields = [];
         if (block.g.place) fields.push('장소: ' + block.g.place);
@@ -3043,77 +3126,27 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         var lines = 0;
         fields.forEach(function (t) { lines += Math.max(1, Math.ceil(t.length / 40)); });
         var metaH = lines ? lines * 1800 + 800 : 0;
-        var fullLimit = Math.round(AVAIL_H * 0.92);
-        var firstLimit = Math.min(fullLimit, Math.max(Math.round(AVAIL_H * 0.55), AVAIL_H - metaH));
 
         var brk = !first;
         fields.forEach(function (t) {
-          pid++;
-          out += textPara({ id: pid, text: t, pageBreak: brk, secPr: first });
+          ctx.pid++;
+          out += textPara({ id: ctx.pid, text: t, pageBreak: brk, secPr: first });
           brk = false; first = false;
         });
-        block.photos.forEach(function (it, idx) {
-          var limit = idx === 0 ? firstLimit : fullLimit;
-          var k = Math.min(AVAIL_W / it.w, limit / it.h);
-          var w = Math.max(1, Math.round(it.w * k));
-          var h = Math.max(1, Math.round(it.h * k));
-          pid++; picN++;
-          out += photoPara({
-            id: pid, pageBreak: brk, secPr: first,
-            pic: { id: picN, z: picN, instid: 1000000000 + picN, binRef: binOf(it), w: w, h: h, inline: true }
-          });
-          brk = false; first = false;
-        });
-      });
-      return out;
-    }
 
-    /* 쪽마다 사진을 가용 영역(48190×72850 HWPUNIT)에 비율 유지해 가운데 배치 */
-    function layoutPages(items, perPage) {
-      var slots;
-      if (perPage === 2) {
-        var gap = 1200;
-        var sh = Math.floor((AVAIL_H - gap) / 2);
-        slots = [{ y: MARGIN, h: sh }, { y: MARGIN + sh + gap, h: sh }];
-      } else {
-        slots = [{ y: MARGIN, h: AVAIL_H }];
-      }
-      var pages = [];
-      var n = 0;
-      for (var i = 0; i < items.length; i += perPage) {
-        var pics = [];
-        for (var s = 0; s < perPage; s++) {
-          var it = items[i + s];
-          if (!it) break;
-          var slot = slots[s];
-          var k = Math.min(AVAIL_W / it.w, slot.h / it.h);
-          var w = Math.max(1, Math.round(it.w * k));
-          var h = Math.max(1, Math.round(it.h * k));
-          n++;
-          pics.push({
-            id: n, z: n, instid: 1000000000 + n, binRef: 'image' + (i + s + 1),
-            w: w, h: h,
-            x: Math.round((PAGE_W - w) / 2),
-            y: Math.round(slot.y + (slot.h - h) / 2)
+        /* 그룹의 첫 표는 메타 글자가 쪽 위쪽을 차지한 만큼만 높게 */
+        var firstH = Math.min(TABLE_H, Math.max(Math.round(AVAIL_H * 0.5), TABLE_H - metaH));
+        for (var i = 0; i < block.photos.length; i += 2) {
+          var cells = [block.photos[i] || null, block.photos[i + 1] || null];
+          ctx.pid++; ctx.tblId++;
+          out += tableXml({
+            paraId: ctx.pid, tblId: 2000 + ctx.tblId,
+            rowH: i === 0 ? firstH : TABLE_H, cells: cells,
+            pageBreak: brk, secPr: first, picSeq: ctx, binOf: binOf
           });
+          brk = false; first = false;
         }
-        pages.push(pics);
-      }
-      return pages;
-    }
-
-    function sectionXml(pages) {
-      var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hs:sec ' + NS + '>';
-      pages.forEach(function (pics, pi) {
-        out += '<hp:p id="' + (pi + 1) + '" paraPrIDRef="0" styleIDRef="0" pageBreak="' + (pi === 0 ? 0 : 1) + '" columnBreak="0" merged="0">';
-        out += '<hp:run charPrIDRef="0">';
-        if (pi === 0) out += SECPR + '<hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl>';
-        out += '</hp:run>';
-        out += '<hp:run charPrIDRef="0">' + pics.map(picXml).join('') + '<hp:t/></hp:run>';
-        out += '<hp:linesegarray><hp:lineseg textpos="0" vertpos="0" vertsize="1000" textheight="1000" baseline="850" spacing="600" horzpos="0" horzsize="' + AVAIL_W + '" flags="393216"/></hp:linesegarray>';
-        out += '</hp:p>';
       });
-      out += '</hs:sec>';
       return out;
     }
 
@@ -3152,13 +3185,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       function binOf(it) { return binIndex[it.id] || 'image1'; }
 
       var section;
-      if (grouped) {
-        var body = groupedBody(items, opts.groups, binOf);
-        if (!body) return Promise.reject(new Error('사진이 없어요'));
-        section = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hs:sec ' + NS + '>' + body + '</hs:sec>';
-      } else {
-        section = sectionXml(layoutPages(items, perPage === 2 ? 2 : 1));
-      }
+      var body = grouped ? groupedBody(items, opts.groups, binOf) : plainBody(items, perPage === 2 ? 2 : 1, binOf);
+      if (!body) return Promise.reject(new Error('사진이 없어요'));
+      section = '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?><hs:sec ' + NS + '>' + body + '</hs:sec>';
 
       function xml(s) { return new Blob([s], { type: 'application/xml' }); }
       var files = [
@@ -3330,8 +3359,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       setText(E.pages, n
         ? (S.grouping
           ? 'A4 세로 · 여백 20mm · 그룹 ' + S.groups.length + '개 · 사진 ' + n + '장'
-          : 'A4 세로 · 여백 20mm · ' + Math.ceil(n / S.perPage) + '쪽 · 사진만 들어간 빈 문서')
-        : 'A4 세로 · 여백 20mm · 사진만 들어간 빈 문서');
+          : 'A4 세로 · ' + Math.ceil(n / S.perPage) + '쪽 · 쪽마다 1×2 표')
+        : 'A4 세로 · 쪽마다 1×2 표');
       if (E.go) E.go.disabled = n === 0 || S.busy;
     }
 
@@ -3560,7 +3589,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         }
         setText(E.modeNote, S.grouping
           ? '그룹마다 장소·시간·기타를 적고 사진을 묶습니다. 비운 항목은 문서에 들어가지 않습니다.'
-          : '빈 A4 용지에 사진만 넣습니다.');
+          : '쪽마다 1×2 표를 두고 칸마다 사진을 넣습니다.');
         render();
       });
 
