@@ -1252,6 +1252,16 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
+  function bindSeg(el, fn) {
+    if (!el) return;
+    $$('button', el).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('button', el).forEach(function (x) { x.classList.toggle('on', x === b); });
+        fn(b);
+      });
+    });
+  }
+
   function show(el, on) { if (el) el.classList.toggle('hidden', !on); }
   function setText(el, text) { if (el) el.textContent = text; }
   function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
@@ -1381,9 +1391,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   }
 
   function dateStamp() {
-    var d = new Date();
-    var p = function (n) { return (n < 10 ? '0' : '') + n; };
-    return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+    return stamp();
   }
 
   /* 파일 → 안전한 크기의 캔버스 (EXIF 회전은 브라우저가 img 디코딩 시 반영) */
@@ -3975,16 +3983,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       }).catch(function () {
         toast('HWPX를 만들지 못했어요');
         E.go.disabled = false;
-      });
-    }
-
-    function bindSeg(el, fn) {
-      if (!el) return;
-      $$('button', el).forEach(function (b) {
-        b.addEventListener('click', function () {
-          $$('button', el).forEach(function (x) { x.classList.toggle('on', x === b); });
-          fn(b);
-        });
       });
     }
 
