@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>툴박스 — 8가지 유틸리티</title>
+<title>툴박스 — 인천항만공사 실무 유틸리티</title>
 <meta name="description" content="사진·PDF·링크를 서버로 보내지 않고 브라우저 안에서만 처리하는 8가지 유틸리티.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1868B3">
@@ -297,6 +297,23 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
 .divider{height:1px;background:var(--line);margin:14px 0}
 .kbd{font-size:11px;font-weight:700;background:#EBF3FB;border-radius:5px;padding:2px 5px;color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- extra IPA tools ---------- */
+.checker{background-image:linear-gradient(45deg,#e2e8f0 25%,transparent 25%),linear-gradient(-45deg,#e2e8f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e2e8f0 75%),linear-gradient(-45deg,transparent 75%,#e2e8f0 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;background-color:#fff}
+.itemrow{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:#F8FAFD;margin-bottom:7px}
+.itemrow .iname{flex:1;min-width:0;font-size:13px;font-weight:650;color:var(--dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.itemrow .isub{font-size:11px;color:var(--sub);display:block;font-weight:500;margin-top:2px}
+.itemrow .ibtn{min-width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--dark);display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+.itemrow .ibtn.del{color:#B42318;background:#FEE9E7;border-color:rgba(180,35,24,.18)}
+.linkgrid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:520px){.linkgrid{grid-template-columns:1fr 1fr}}
+.linkitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#F8FAFD;color:var(--dark);transition:background .12s,border-color .12s}
+.linkitem:active,.linkitem:hover{background:#EBF3FB;border-color:var(--accent)}
+.linkitem b{display:block;font-size:13.5px;font-weight:750;margin-bottom:2px}
+.linkitem span{display:block;font-size:11.5px;color:var(--sub);line-height:1.35}
+.linkitem .arr{color:var(--accent);font-weight:800;font-size:14px;flex:none}
+.unitgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.unitgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -308,9 +325,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
       </div>
     </div>
     <header class="home-head">
-      <div class="eyebrow">INCHEON PORT CONCEPT · OFFLINE TOOLBOX</div>
+      <div class="eyebrow">IPA OFFLINE TOOLBOX</div>
       <h1>툴박스</h1>
-      <p>사진·PDF·링크·HWPX를 다루는 8가지 유틸리티. 모든 처리는 이 브라우저 안에서만 안전하게 이루어집니다.</p>
+      <p>사진·PDF·문서·항만 실무를 돕는 14가지 유틸리티. 모든 처리는 이 브라우저 안에서만 안전하게 이루어집니다.</p>
       <div class="badge">
         <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 1.8 3.2 3.9v3.6c0 3 2 5.4 4.8 6.7 2.8-1.3 4.8-3.7 4.8-6.7V3.9L8 1.8Z"/></svg>
         서버 전송 없음 · 오프라인 동작
@@ -372,6 +389,47 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 6h16l8 8v27a1.5 1.5 0 0 1-1.5 1.5h-22A1.5 1.5 0 0 1 11 41V7.5A1.5 1.5 0 0 1 12.5 6Z" fill="#fff"/><path d="M28 6v8h8" fill="#009B99" opacity=".35"/><g fill="#1868B3"><rect x="16" y="21" width="16" height="13" rx="2" opacity=".22"/><path d="M18.5 31.5l3.4-4.3 2.7 3.1 2.2-2.4 3.2 3.6z"/><circle cx="20.6" cy="24.8" r="1.5"/></g></svg>
         </span>
         <span class="lbl">사진→HWPX</span>
+      </button>
+      <button class="app" data-tool="pdfedit" aria-label="PDF병합·분할">
+        <span class="ico" style="--c:#1868B3;--c2:#0F4A84">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="18" height="22" rx="3"/><rect x="22" y="18" width="18" height="22" rx="3" fill="#1868B3"/><path d="M27 29h8M31 25v8"/></svg>
+        </span>
+        <span class="lbl">PDF병합·분할</span>
+      </button>
+
+      <button class="app" data-tool="mask" aria-label="개인정보마스킹">
+        <span class="ico" style="--c:#103F73;--c2:#0A284B">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="13" width="34" height="22" rx="4"/><path d="M13 21h10"/><rect x="13" y="26" width="22" height="5" rx="1.5" fill="#fff"/></svg>
+        </span>
+        <span class="lbl">개인정보마스킹</span>
+      </button>
+
+      <button class="app" data-tool="rename" aria-label="파일명일괄변경">
+        <span class="ico" style="--c:#009B99;--c2:#006F6D">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14h30M9 24h20M9 34h14"/><path d="M31 31l5-5 4 4-5 5-5 1 1-5Z"/></svg>
+        </span>
+        <span class="lbl">파일명일괄변경</span>
+      </button>
+
+      <button class="app" data-tool="stamp" aria-label="서명·직인PNG">
+        <span class="ico" style="--c:#C08A2B;--c2:#966718">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="14"/><path d="M17 24h14M24 17v14" opacity=".85"/></svg>
+        </span>
+        <span class="lbl">서명·직인PNG</span>
+      </button>
+
+      <button class="app" data-tool="unit" aria-label="항만단위환산">
+        <span class="ico" style="--c:#0284C7;--c2:#0369A1">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17h28l-6-6"/><path d="M38 31H10l6 6"/></svg>
+        </span>
+        <span class="lbl">항만단위환산</span>
+      </button>
+
+      <button class="app" data-tool="links" aria-label="관련링크모음">
+        <span class="ico" style="--c:#334155;--c2:#1E293B">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 29l10-10"/><path d="M14 23l-3 3a6 6 0 0 0 8.5 8.5l3-3"/><path d="M25.5 14.5l3-3A6 6 0 0 1 37 20l-3 3"/></svg>
+        </span>
+        <span class="lbl">관련링크모음</span>
       </button>
     </div>
 
@@ -894,6 +952,285 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
 
         <button class="btn primary" id="hwpx-go" style="width:100%">HWPX 만들기</button>
         <p class="center-note" id="hwpx-pages">A4 세로 · 쪽마다 1×2 표</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ 9. PDF 병합 · 분할 ============ -->
+<section id="screen-pdfedit" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>PDF병합·분할</h1></nav>
+  <div class="wrap">
+    <div class="seg" id="pe-tabs">
+      <button data-tab="merge" class="on">PDF 병합</button>
+      <button data-tab="split">PDF 분할·추출</button>
+    </div>
+
+    <div id="pe-tab-merge">
+      <div class="card">
+        <button type="button" class="drop" id="pe-merge-drop">
+          <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15h6"/></svg></span>
+          <span class="drop-t">합칠 PDF 여러 개 선택</span>
+          <span class="drop-s">공문서·첨부파일을 브라우저 안에서 안전하게 하나로 합칩니다</span>
+          <span class="btn primary small">PDF 추가하기</span>
+        </button>
+        <input type="file" id="pe-merge-file" accept=".pdf,application/pdf" multiple hidden>
+      </div>
+      <div class="card hidden" id="pe-merge-card">
+        <h2>합칠 순서 <span class="sub" id="pe-merge-count"></span></h2>
+        <div id="pe-merge-list"></div>
+        <button class="btn primary" id="pe-merge-run" style="width:100%;margin-top:8px">하나의 PDF로 병합 저장</button>
+      </div>
+    </div>
+
+    <div id="pe-tab-split" class="hidden">
+      <div class="card">
+        <button type="button" class="drop" id="pe-split-drop">
+          <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="drop-t">나눌 PDF 선택</span>
+          <span class="drop-s">원하는 쪽 번호만 골라 새 PDF로 저장하거나 전체 쪽을 각각 나눕니다</span>
+          <span class="btn primary small">PDF 고르기</span>
+        </button>
+        <input type="file" id="pe-split-file" accept=".pdf,application/pdf" hidden>
+      </div>
+      <div class="card hidden" id="pe-split-card">
+        <h2>추출 설정 <span class="sub" id="pe-split-info"></span></h2>
+        <label class="field">
+          <div class="k"><span>추출할 페이지 범위</span></div>
+          <input type="text" id="pe-split-range" placeholder="예: 1-3, 5, 8-10">
+          <p class="note">쉼표(,)와 하이픈(-)으로 원하는 쪽만 적으세요.</p>
+        </label>
+        <div class="row grow">
+          <button class="btn primary" id="pe-split-run">선택 페이지 추출</button>
+          <button class="btn" id="pe-split-all">1쪽씩 ZIP 분할</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. 개인정보 마스킹 ============ -->
+<section id="screen-mask" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>개인정보마스킹</h1></nav>
+  <div class="wrap">
+    <div class="seg" id="mk-tabs">
+      <button data-tab="txt" class="on">텍스트 자동 가리기</button>
+      <button data-tab="img">이미지 가리기</button>
+    </div>
+
+    <div id="mk-tab-txt">
+      <div class="card">
+        <label class="field">
+          <div class="k"><span>원본 텍스트 붙여넣기</span></div>
+          <textarea id="mk-in" placeholder="민원 내용, 회의록, 보도자료 초안 등을 붙여넣으면 민감정보를 자동 마스킹합니다." style="min-height:110px"></textarea>
+        </label>
+        <div class="chips" id="mk-opts" style="margin-top:10px">
+          <button type="button" class="chip sel on" data-k="rrn">주민·외국인번호</button>
+          <button type="button" class="chip sel on" data-k="phone">전화·휴대폰</button>
+          <button type="button" class="chip sel on" data-k="email">이메일</button>
+          <button type="button" class="chip sel on" data-k="acct">계좌·카드번호</button>
+          <button type="button" class="chip sel on" data-k="car">차량번호</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>마스킹 결과 <span class="sub" id="mk-hits"></span></h2>
+        <textarea id="mk-out" readonly style="min-height:110px"></textarea>
+        <div class="row grow" style="margin-top:10px">
+          <button class="btn primary" id="mk-copy">결과 복사</button>
+          <button class="btn" id="mk-clear">지우기</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mk-tab-img" class="hidden">
+      <div class="card" id="mk-img-intro">
+        <button type="button" class="drop" id="mk-img-drop">
+          <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 13h10"/></svg></span>
+          <span class="drop-t">가릴 이미지 선택</span>
+          <span class="drop-s">문서·현장 사진에서 민감한 부분을 네모 박스로 검게 가립니다</span>
+          <span class="btn primary small">사진 가져오기</span>
+        </button>
+        <input type="file" id="mk-img-file" accept="image/*" hidden>
+      </div>
+      <div id="mk-img-work" class="hidden">
+        <div class="card">
+          <div class="stage"><canvas id="mk-canvas" class="fill"></canvas></div>
+          <div class="center-note">손가락이나 마우스로 드래그해 가릴 영역(검정 박스)을 그립니다</div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn small" id="mk-undo" disabled>실행 취소</button>
+            <button class="btn small" id="mk-reset">초기화</button>
+            <button class="btn small" id="mk-change">다른 사진</button>
+          </div>
+        </div>
+        <div class="card">
+          <button class="btn primary" id="mk-save" style="width:100%">가린 이미지 PNG로 저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. 파일명 일괄변경 ============ -->
+<section id="screen-rename" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>파일명일괄변경</h1></nav>
+  <div class="wrap">
+    <div class="card">
+      <button type="button" class="drop" id="rn-drop">
+        <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"/></svg></span>
+        <span class="drop-t">이름 바꿀 파일 여러 개 선택</span>
+        <span class="drop-s">현장 사진이나 첨부파일을 일정한 규칙으로 바꿔 ZIP으로 저장합니다</span>
+        <span class="btn primary small">파일 고르기</span>
+      </button>
+      <input type="file" id="rn-file" multiple hidden>
+    </div>
+
+    <div class="card hidden" id="rn-opts">
+      <h2>이름 규칙</h2>
+      <label class="field">
+        <div class="k"><span>공통 접두사 (날짜·건명)</span></div>
+        <input type="text" id="rn-prefix" value="">
+      </label>
+      <div class="row grow">
+        <label class="field">
+          <div class="k"><span>구분자</span></div>
+          <select id="rn-sep">
+            <option value="_" selected>밑줄 (_)</option>
+            <option value="-">하이픈 (-)</option>
+            <option value="">없음</option>
+          </select>
+        </label>
+        <label class="field">
+          <div class="k"><span>번호 자릿수</span></div>
+          <select id="rn-pad">
+            <option value="2" selected>2자리 (01)</option>
+            <option value="3">3자리 (001)</option>
+            <option value="1">1자리 (1)</option>
+          </select>
+        </label>
+      </div>
+      <div class="divider"></div>
+      <h2>바뀔 이름 미리보기 <span class="sub" id="rn-count"></span></h2>
+      <div id="rn-list"></div>
+      <button class="btn primary" id="rn-run" style="width:100%;margin-top:8px">일괄 변경 후 ZIP 저장</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. 서명 · 직인 투명 PNG ============ -->
+<section id="screen-stamp" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>서명·직인PNG</h1></nav>
+  <div class="wrap">
+    <div class="card" id="st-intro">
+      <button type="button" class="drop" id="st-drop">
+        <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 12h6M12 9v6"/></svg></span>
+        <span class="drop-t">서명·도장 사진 선택</span>
+        <span class="drop-s">흰 종이에 찍은 서명이나 직인의 배경을 투명하게 날려 PNG로 저장합니다</span>
+        <span class="btn primary small">사진 가져오기</span>
+      </button>
+      <input type="file" id="st-file" accept="image/*" hidden>
+    </div>
+
+    <div id="st-work" class="hidden">
+      <div class="card">
+        <div class="stage checker" style="padding:12px"><canvas id="st-canvas"></canvas></div>
+        <label class="field" style="margin-top:14px">
+          <div class="k"><span>배경 제거 민감도</span><b id="st-th-v">195</b></div>
+          <input type="range" id="st-th" min="110" max="245" value="195" step="1">
+        </label>
+        <div class="field">
+          <div class="k"><span>잉크 색상 보정</span></div>
+          <div class="seg" id="st-color" style="margin-bottom:0">
+            <button data-v="orig" class="on">원본색</button>
+            <button data-v="black">검정</button>
+            <button data-v="red">인주 빨강</button>
+            <button data-v="blue">IPA 블루</button>
+          </div>
+        </div>
+        <div class="row grow" style="margin-top:14px">
+          <button class="btn primary" id="st-save">투명 PNG 저장</button>
+          <button class="btn" id="st-change">다른 사진</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. 항만 · 해상 단위 환산 ============ -->
+<section id="screen-unit" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>항만단위환산</h1></nav>
+  <div class="wrap">
+    <div class="unitgrid">
+      <div class="card">
+        <h2>컨테이너 (TEU ↔ FEU)</h2>
+        <label class="field"><div class="k"><span>20ft (TEU)</span></div><input type="number" id="u-teu" value="2" step="any"></label>
+        <label class="field"><div class="k"><span>40ft (FEU)</span></div><input type="number" id="u-feu" value="1" step="any"></label>
+      </div>
+      <div class="card">
+        <h2>선박 속도 (노트 ↔ km/h)</h2>
+        <label class="field"><div class="k"><span>노트 (kt)</span></div><input type="number" id="u-kt" value="12" step="any"></label>
+        <label class="field"><div class="k"><span>시속 (km/h)</span></div><input type="number" id="u-kmh" value="22.22" step="any"></label>
+      </div>
+      <div class="card">
+        <h2>해상 거리 (해리 ↔ km)</h2>
+        <label class="field"><div class="k"><span>해리 (NM)</span></div><input type="number" id="u-nm" value="1" step="any"></label>
+        <label class="field"><div class="k"><span>킬로미터 (km)</span></div><input type="number" id="u-km" value="1.852" step="any"></label>
+      </div>
+      <div class="card">
+        <h2>길이·수심 (피트 ↔ 미터)</h2>
+        <label class="field"><div class="k"><span>피트 (ft)</span></div><input type="number" id="u-ft" value="40" step="any"></label>
+        <label class="field"><div class="k"><span>미터 (m)</span></div><input type="number" id="u-m" value="12.19" step="any"></label>
+      </div>
+      <div class="card">
+        <h2>부지·임대 면적 (㎡ ↔ 평)</h2>
+        <label class="field"><div class="k"><span>제곱미터 (㎡)</span></div><input type="number" id="u-sqm" value="100" step="any"></label>
+        <label class="field"><div class="k"><span>평</span></div><input type="number" id="u-py" value="30.25" step="any"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. 인천항만공사 관련 링크 모음 ============ -->
+<section id="screen-links" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>관련링크모음</h1></nav>
+  <div class="wrap">
+    <div class="card">
+      <h2>항만 · 해상 · 여객</h2>
+      <div class="linkgrid">
+        <a class="linkitem" href="https://www.icpa.or.kr/" target="_blank" rel="noopener"><div><b>인천항만공사 (IPA)</b><span>대표 홈페이지·보도자료·공지</span></div><span class="arr">↗</span></a>
+        <a class="linkitem" href="https://www.khoa.go.kr/swtc/main.do" target="_blank" rel="noopener"><div><b>국립해양조사원 물때표</b><span>인천항 조석·조위·실시간 물때</span></div><span class="arr">↗</span></a>
+        <a class="linkitem" href="https://www.icferry.or.kr/" target="_blank" rel="noopener"><div><b>인천항 여객터미널</b><span>연안·국제여객선 운항·터미널 안내</span></div><span class="arr">↗</span></a>
+        <a class="linkitem" href="https://new.portmis.go.kr/" target="_blank" rel="noopener"><div><b>해운항만물류정보 (PORT-MIS)</b><span>선박 입출항·화물·시설사용 신고</span></div><span class="arr">↗</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>부동산 · 공시지가 · 토지</h2>
+      <div class="linkgrid">
+        <a class="linkitem" href="https://www.realtyprice.kr/" target="_blank" rel="noopener"><div><b>부동산 공시가격 알리미</b><span>개별·표준 공시지가 및 공동주택 가격</span></div><span class="arr">↗</span></a>
+        <a class="linkitem" href="https://www.eum.go.kr/" target="_blank" rel="noopener"><div><b>토지이음 (eum)</b><span>토지이용계획확인원·용도지역 열람</span></div><span class="arr">↗</span></a>
+        <a class="linkitem" href="https://www.iros.go.kr/" target="_blank" rel="noopener"><div><b>인터넷등기소</b><span>법인·부동산 등기부등본 열람/발급</span></div><span class="arr">↗</span></a>
+        <a class="linkitem" href="https://map.kakao.com/" target="_blank" rel="noopener"><div><b>카카오맵</b><span>항만 부지·시설 위치 및 거리 측정</span></div><span class="arr">↗</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>공공 · 입찰 · 행정</h2>
+      <div class="linkgrid">
+        <a class="linkitem" href="https://www.g2b.go.kr/" target="_blank" rel="noopener"><div><b>조달청 나라장터</b><span>입찰공고·개찰·계약 현황 조회</span></div><span class="arr">↗</span></a>
+        <a class="linkitem" href="https://www.alio.go.kr/" target="_blank" rel="noopener"><div><b>ALIO 공공기관 경영정보</b><span>공공기관 경영공시·통합공시</span></div><span class="arr">↗</span></a>
+        <a class="linkitem" href="https://www.open.go.kr/" target="_blank" rel="noopener"><div><b>정보공개포털</b><span>사전정보공표 및 정보공개 청구</span></div><span class="arr">↗</span></a>
+        <a class="linkitem" href="https://www.icpa.or.kr/content/view.do?contentKey=14&menuKey=119" target="_blank" rel="noopener"><div><b>IPA 조직 및 연락처</b><span>홈페이지 공개 부서별 내선번호</span></div><span class="arr">↗</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>내 자주 쓰는 링크 <span class="sub">이 브라우저에만 저장</span></h2>
+      <div id="lk-custom-list"></div>
+      <div class="row" style="margin-top:8px">
+        <input type="text" id="lk-name" placeholder="이름 (예: 사내 그룹웨어)" style="flex:1;min-width:130px">
+        <input type="url" id="lk-url" placeholder="https://..." style="flex:1.4;min-width:160px">
+        <button class="btn primary small" id="lk-add">추가</button>
       </div>
     </div>
   </div>
@@ -3705,6 +4042,456 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     return { init: init, build: buildHwpx };
   })();
 
+
+  /* =========================================================
+     9. PDF 병합 · 분할 (pdf-lib)
+  ========================================================= */
+  var PdfEditTool = (function () {
+    var libPromise = null;
+    var S = { merges: [], splitFile: null, splitBytes: null, splitPages: 0 };
+
+    function getPdfLib() {
+      if (window.PDFLib) return Promise.resolve(window.PDFLib);
+      if (libPromise) return libPromise;
+      var urls = [
+        'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',
+        'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+      ];
+      libPromise = (function () {
+        var i = 0;
+        function next() {
+          if (i >= urls.length) { libPromise = null; return Promise.reject(new Error('PDF 편집 엔진을 불러오지 못했어요.')); }
+          return loadScript(urls[i++]).then(function () {
+            if (!window.PDFLib) throw new Error('no PDFLib');
+            return window.PDFLib;
+          }).catch(next);
+        }
+        return next();
+      })();
+      return libPromise;
+    }
+
+    function renderMerge() {
+      var card = $('#pe-merge-card'), list = $('#pe-merge-list'), cnt = $('#pe-merge-count');
+      show(card, S.merges.length > 0);
+      setText(cnt, S.merges.length + '개 파일');
+      list.innerHTML = '';
+      S.merges.forEach(function (f, idx) {
+        var row = document.createElement('div');
+        row.className = 'itemrow';
+        var info = document.createElement('div');
+        info.className = 'iname';
+        info.innerHTML = '';
+        info.textContent = (idx + 1) + '. ' + f.name;
+        var sub = document.createElement('span');
+        sub.className = 'isub';
+        sub.textContent = fmtBytes(f.size);
+        info.appendChild(sub);
+        var up = document.createElement('button'); up.className = 'ibtn'; up.textContent = '↑'; up.disabled = idx === 0;
+        up.onclick = function () { var t = S.merges[idx - 1]; S.merges[idx - 1] = f; S.merges[idx] = t; renderMerge(); };
+        var dn = document.createElement('button'); dn.className = 'ibtn'; dn.textContent = '↓'; dn.disabled = idx === S.merges.length - 1;
+        dn.onclick = function () { var t = S.merges[idx + 1]; S.merges[idx + 1] = f; S.merges[idx] = t; renderMerge(); };
+        var dl = document.createElement('button'); dl.className = 'ibtn del'; dl.textContent = '삭제';
+        dl.onclick = function () { S.merges.splice(idx, 1); renderMerge(); };
+        row.appendChild(info); row.appendChild(up); row.appendChild(dn); row.appendChild(dl);
+        list.appendChild(row);
+      });
+    }
+
+    function parseRanges(str, max) {
+      var pages = [];
+      str.split(',').forEach(function (part) {
+        part = part.trim();
+        if (!part) return;
+        var m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+        if (m) {
+          var a = Math.max(1, parseInt(m[1], 10)), b = Math.min(max, parseInt(m[2], 10));
+          for (var p = a; p <= b; p++) pages.push(p - 1);
+        } else if (/^\d+$/.test(part)) {
+          var n = parseInt(part, 10);
+          if (n >= 1 && n <= max) pages.push(n - 1);
+        }
+      });
+      return pages;
+    }
+
+    function init() {
+      if (!$('#pe-tabs')) return;
+      $$('#pe-tabs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          $$('#pe-tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          var t = b.getAttribute('data-tab');
+          show($('#pe-tab-merge'), t === 'merge');
+          show($('#pe-tab-split'), t === 'split');
+        });
+      });
+
+      bindFilePicker($('#pe-merge-drop'), $('#pe-merge-file'), function (files) {
+        var added = 0;
+        files.forEach(function (f) {
+          if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') { S.merges.push(f); added++; }
+        });
+        if (!added) { toast('PDF 파일을 골라 주세요'); return; }
+        renderMerge();
+        toast(added + '개 PDF 추가됨');
+      });
+
+      $('#pe-merge-run').addEventListener('click', function () {
+        if (S.merges.length < 2) { toast('2개 이상의 PDF를 추가해 주세요'); return; }
+        toast('PDF 병합 중…');
+        getPdfLib().then(function (PDFLib) {
+          return PDFLib.PDFDocument.create().then(function (merged) {
+            var idx = 0;
+            function next() {
+              if (idx >= S.merges.length) return merged.save();
+              var f = S.merges[idx++];
+              return readFileBytes(f, f.size).then(function (buf) {
+                return PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+              }).then(function (doc) {
+                return merged.copyPages(doc, doc.getPageIndices());
+              }).then(function (copied) {
+                copied.forEach(function (p) { merged.addPage(p); });
+                return next();
+              });
+            }
+            return next();
+          });
+        }).then(function (bytes) {
+          var blob = new Blob([bytes], { type: 'application/pdf' });
+          download(blob, '병합-' + S.merges.length + '건.pdf');
+          toast('PDF 병합 완료 · ' + fmtBytes(blob.size));
+        }).catch(function (e) { toast((e && e.message) || '병합에 실패했어요'); });
+      });
+
+      bindFilePicker($('#pe-split-drop'), $('#pe-split-file'), function (files) {
+        var f = files[0];
+        if (!f || (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf')) { toast('PDF 파일을 골라 주세요'); return; }
+        toast('PDF 읽는 중…');
+        getPdfLib().then(function (PDFLib) {
+          return readFileBytes(f, f.size).then(function (buf) {
+            return PDFLib.PDFDocument.load(buf, { ignoreEncryption: true }).then(function (doc) {
+              S.splitFile = f;
+              S.splitBytes = buf;
+              S.splitPages = doc.getPageCount();
+              show($('#pe-split-card'), true);
+              setText($('#pe-split-info'), f.name + ' · 총 ' + S.splitPages + '쪽');
+              $('#pe-split-range').value = '1-' + S.splitPages;
+              toast('총 ' + S.splitPages + '쪽 확인됨');
+            });
+          });
+        }).catch(function () { toast('PDF를 열 수 없어요'); });
+      });
+
+      $('#pe-split-run').addEventListener('click', function () {
+        if (!S.splitBytes) return;
+        var indices = parseRanges($('#pe-split-range').value, S.splitPages);
+        if (!indices.length) { toast('유효한 페이지 범위를 적어 주세요'); return; }
+        getPdfLib().then(function (PDFLib) {
+          return Promise.all([PDFLib.PDFDocument.load(S.splitBytes, { ignoreEncryption: true }), PDFLib.PDFDocument.create()]).then(function (res) {
+            return res[1].copyPages(res[0], indices).then(function (copied) {
+              copied.forEach(function (p) { res[1].addPage(p); });
+              return res[1].save();
+            });
+          });
+        }).then(function (bytes) {
+          var blob = new Blob([bytes], { type: 'application/pdf' });
+          download(blob, baseName(S.splitFile.name) + '-추출.pdf');
+          toast(indices.length + '쪽 추출 완료');
+        }).catch(function () { toast('추출에 실패했어요'); });
+      });
+
+      $('#pe-split-all').addEventListener('click', function () {
+        if (!S.splitBytes) return;
+        toast('전체 페이지 분할 중…');
+        getPdfLib().then(function (PDFLib) {
+          return PDFLib.PDFDocument.load(S.splitBytes, { ignoreEncryption: true }).then(function (src) {
+            var items = [];
+            var i = 0;
+            function next() {
+              if (i >= S.splitPages) return buildZip(items);
+              var pageIdx = i++;
+              return PDFLib.PDFDocument.create().then(function (out) {
+                return out.copyPages(src, [pageIdx]).then(function (cp) {
+                  out.addPage(cp[0]);
+                  return out.save();
+                });
+              }).then(function (bytes) {
+                var num = (pageIdx + 1 < 10 ? '0' : '') + (pageIdx + 1);
+                items.push({ name: baseName(S.splitFile.name) + '-' + num + '.pdf', blob: new Blob([bytes], { type: 'application/pdf' }) });
+                return next();
+              });
+            }
+            return next();
+          });
+        }).then(function (zip) {
+          download(zip, baseName(S.splitFile.name) + '-split.zip');
+          toast('ZIP 저장 완료');
+        }).catch(function () { toast('분할에 실패했어요'); });
+      });
+    }
+    return { init: init };
+  })();
+
+  /* =========================================================
+     10. 개인정보 마스킹
+  ========================================================= */
+  var MaskTool = (function () {
+    var opts = { rrn: true, phone: true, email: true, acct: true, car: true };
+    var img = null, boxes = [], drag = null;
+
+    function runTextMask() {
+      var src = $('#mk-in').value || '';
+      var hits = 0;
+      var out = src;
+      if (opts.rrn) out = out.replace(/\b(\d{6})[-\s]?([1-4]\d{6})\b/g, function (_, a) { hits++; return a + '-*******'; });
+      if (opts.phone) out = out.replace(/(01[016789]|02|0[3-6][1-5]|070)[-\s.]?(\d{3,4})[-\s.]?(\d{4})/g, function (_, a, b) { hits++; return a + '-' + '*'.repeat(b.length) + '-****'; });
+      if (opts.email) out = out.replace(/([a-zA-Z0-9._%+-]{1,2})[a-zA-Z0-9._%+-]*(@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, function (_, a, b) { hits++; return a + '***' + b; });
+      if (opts.acct) out = out.replace(/\b\d{3,4}[-\s]\d{2,6}[-\s]\d{2,6}(?:[-\s]\d{1,4})?\b/g, function (m) { hits++; return m.slice(0, 4) + '-****-****'; });
+      if (opts.car) out = out.replace(/\b(\d{2,3}[가-힣])\s?(\d{4})\b/g, function (_, a) { hits++; return a + ' ****'; });
+      $('#mk-out').value = out;
+      setText($('#mk-hits'), hits ? hits + '건 가림' : '');
+    }
+
+    function drawCanvas() {
+      var c = $('#mk-canvas'), ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      ctx.fillStyle = '#0F1E36';
+      boxes.forEach(function (b) { ctx.fillRect(b.x, b.y, b.w, b.h); });
+      if (drag) {
+        ctx.fillStyle = 'rgba(15,30,54,0.65)';
+        ctx.fillRect(drag.x, drag.y, drag.w, drag.h);
+      }
+      $('#mk-undo').disabled = boxes.length === 0;
+    }
+
+    function init() {
+      if (!$('#mk-tabs')) return;
+      $$('#mk-tabs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          $$('#mk-tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          var t = b.getAttribute('data-tab');
+          show($('#mk-tab-txt'), t === 'txt');
+          show($('#mk-tab-img'), t === 'img');
+        });
+      });
+
+      $('#mk-in').addEventListener('input', runTextMask);
+      $$('#mk-opts button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-k');
+          opts[k] = !opts[k];
+          b.classList.toggle('on', opts[k]);
+          runTextMask();
+        });
+      });
+      $('#mk-copy').addEventListener('click', function () {
+        var v = $('#mk-out').value;
+        if (!v) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(v).then(function () { toast('복사했어요'); });
+      });
+      $('#mk-clear').addEventListener('click', function () { $('#mk-in').value = ''; runTextMask(); });
+
+      bindFilePicker($('#mk-img-drop'), $('#mk-img-file'), function (files) {
+        var f = files[0];
+        if (!f) return;
+        loadImageFile(f).then(function (im) {
+          img = im; boxes = []; drag = null;
+          var c = $('#mk-canvas');
+          var scale = Math.min(1, 1600 / Math.max(im.width, im.height));
+          c.width = Math.round(im.width * scale);
+          c.height = Math.round(im.height * scale);
+          show($('#mk-img-intro'), false);
+          show($('#mk-img-work'), true);
+          drawCanvas();
+        }).catch(function () { toast('이미지를 열 수 없어요'); });
+      });
+
+      var c = $('#mk-canvas');
+      function pt(e) {
+        var r = c.getBoundingClientRect();
+        var t = e.touches ? e.touches[0] : e;
+        return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) };
+      }
+      c.addEventListener('pointerdown', function (e) {
+        if (!img) return;
+        c.setPointerCapture(e.pointerId);
+        var p = pt(e);
+        drag = { sx: p.x, sy: p.y, x: p.x, y: p.y, w: 0, h: 0 };
+      });
+      c.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        var p = pt(e);
+        drag.x = Math.min(drag.sx, p.x); drag.y = Math.min(drag.sy, p.y);
+        drag.w = Math.abs(p.x - drag.sx); drag.h = Math.abs(p.y - drag.sy);
+        drawCanvas();
+      });
+      c.addEventListener('pointerup', function () {
+        if (drag && drag.w > 6 && drag.h > 6) boxes.push({ x: drag.x, y: drag.y, w: drag.w, h: drag.h });
+        drag = null; drawCanvas();
+      });
+      $('#mk-undo').addEventListener('click', function () { boxes.pop(); drawCanvas(); });
+      $('#mk-reset').addEventListener('click', function () { boxes = []; drawCanvas(); });
+      $('#mk-change').addEventListener('click', function () { $('#mk-img-file').click(); });
+      $('#mk-save').addEventListener('click', function () {
+        if (!img) return;
+        canvasToBlob(c, 'image/png').then(function (blob) { download(blob, 'masked-' + dateStamp() + '.png'); toast('저장했어요'); });
+      });
+    }
+    return { init: init };
+  })();
+
+  /* =========================================================
+     11. 파일명 일괄변경
+  ========================================================= */
+  var RenameTool = (function () {
+    var filesList = [];
+    function newName(f, idx) {
+      var prefix = ($('#rn-prefix').value || '파일').trim();
+      var sep = $('#rn-sep').value;
+      var pad = parseInt($('#rn-pad').value, 10) || 2;
+      var num = String(idx + 1).padStart(pad, '0');
+      var dot = f.name.lastIndexOf('.');
+      var ext = dot >= 0 ? f.name.slice(dot) : '';
+      return prefix + sep + num + ext;
+    }
+    function render() {
+      var list = $('#rn-list');
+      list.innerHTML = '';
+      setText($('#rn-count'), filesList.length + '개');
+      filesList.forEach(function (f, i) {
+        var r = document.createElement('div'); r.className = 'itemrow';
+        var info = document.createElement('div'); info.className = 'iname';
+        info.textContent = newName(f, i);
+        var sub = document.createElement('span'); sub.className = 'isub'; sub.textContent = '원본: ' + f.name;
+        info.appendChild(sub); r.appendChild(info);
+        list.appendChild(r);
+      });
+    }
+    function init() {
+      if (!$('#rn-drop')) return;
+      $('#rn-prefix').value = dateStamp().slice(0, 6) + '_인천항_';
+      bindFilePicker($('#rn-drop'), $('#rn-file'), function (files) {
+        filesList = files;
+        show($('#rn-opts'), filesList.length > 0);
+        render();
+        toast(filesList.length + '개 파일 선택됨');
+      });
+      $('#rn-prefix').addEventListener('input', render);
+      $('#rn-sep').addEventListener('change', render);
+      $('#rn-pad').addEventListener('change', render);
+      $('#rn-run').addEventListener('click', function () {
+        if (!filesList.length) return;
+        var items = filesList.map(function (f, i) { return { name: newName(f, i), blob: f }; });
+        toast('ZIP 묶는 중…');
+        buildZip(items).then(function (zip) {
+          download(zip, ($('#rn-prefix').value.trim() || 'renamed') + '.zip');
+          toast('ZIP 저장 완료');
+        }).catch(function () { toast('ZIP 생성 실패'); });
+      });
+    }
+    return { init: init };
+  })();
+
+  /* =========================================================
+     12. 서명 · 직인 투명 PNG
+  ========================================================= */
+  var StampTool = (function () {
+    var img = null, mode = 'orig', th = 195;
+    function render() {
+      if (!img) return;
+      var c = $('#st-canvas'), ctx = c.getContext('2d');
+      var s = Math.min(1, 900 / Math.max(img.width, img.height));
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      var imd = ctx.getImageData(0, 0, c.width, c.height), d = imd.data;
+      for (var i = 0; i < d.length; i += 4) {
+        var r = d[i], g = d[i + 1], b = d[i + 2];
+        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (lum >= th) { d[i + 3] = 0; continue; }
+        if (mode === 'black') { d[i] = 15; d[i + 1] = 30; d[i + 2] = 54; }
+        else if (mode === 'red') { d[i] = 200; d[i + 1] = 32; d[i + 2] = 32; }
+        else if (mode === 'blue') { d[i] = 24; d[i + 1] = 104; d[i + 2] = 179; }
+      }
+      ctx.putImageData(imd, 0, 0);
+    }
+    function init() {
+      if (!$('#st-drop')) return;
+      bindFilePicker($('#st-drop'), $('#st-file'), function (files) {
+        if (!files[0]) return;
+        loadImageFile(files[0]).then(function (im) {
+          img = im; show($('#st-intro'), false); show($('#st-work'), true); render();
+        }).catch(function () { toast('이미지를 열 수 없어요'); });
+      });
+      $('#st-th').addEventListener('input', function () { th = parseInt(this.value, 10); setText($('#st-th-v'), th); render(); });
+      bindSeg($('#st-color'), function (b) { mode = b.getAttribute('data-v'); render(); });
+      $('#st-change').addEventListener('click', function () { $('#st-file').click(); });
+      $('#st-save').addEventListener('click', function () {
+        if (!img) return;
+        canvasToBlob($('#st-canvas'), 'image/png').then(function (blob) { download(blob, 'stamp-' + dateStamp() + '.png'); toast('투명 PNG 저장 완료'); });
+      });
+    }
+    return { init: init };
+  })();
+
+  /* =========================================================
+     13. 항만 · 해상 단위 환산
+  ========================================================= */
+  var UnitTool = (function () {
+    function pair(aId, bId, k) {
+      var a = $(aId), b = $(bId);
+      if (!a || !b) return;
+      a.addEventListener('input', function () { var v = parseFloat(a.value); b.value = isNaN(v) ? '' : +(v * k).toFixed(3); });
+      b.addEventListener('input', function () { var v = parseFloat(b.value); a.value = isNaN(v) ? '' : +(v / k).toFixed(3); });
+    }
+    function init() {
+      pair('#u-teu', '#u-feu', 0.5);
+      pair('#u-kt', '#u-kmh', 1.852);
+      pair('#u-nm', '#u-km', 1.852);
+      pair('#u-ft', '#u-m', 0.3048);
+      pair('#u-sqm', '#u-py', 0.3025);
+    }
+    return { init: init };
+  })();
+
+  /* =========================================================
+     14. 관련 링크 모음
+  ========================================================= */
+  var LinksTool = (function () {
+    var KEY = 'ipa_toolbox_links_v1';
+    function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+    function save(arr) { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) {} }
+    function render() {
+      var box = $('#lk-custom-list'), arr = load();
+      box.innerHTML = '';
+      arr.forEach(function (it, idx) {
+        var row = document.createElement('div'); row.className = 'itemrow';
+        var a = document.createElement('a'); a.className = 'iname'; a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = it.name;
+        var sub = document.createElement('span'); sub.className = 'isub'; sub.textContent = it.url;
+        a.appendChild(sub);
+        var del = document.createElement('button'); del.className = 'ibtn del'; del.textContent = '삭제';
+        del.onclick = function () { arr.splice(idx, 1); save(arr); render(); };
+        row.appendChild(a); row.appendChild(del); box.appendChild(row);
+      });
+    }
+    function init() {
+      if (!$('#lk-add')) return;
+      render();
+      $('#lk-add').addEventListener('click', function () {
+        var n = $('#lk-name').value.trim(), u = $('#lk-url').value.trim();
+        if (!n || !u) { toast('이름과 주소를 모두 입력해 주세요'); return; }
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        var arr = load(); arr.push({ name: n, url: u }); save(arr);
+        $('#lk-name').value = ''; $('#lk-url').value = '';
+        render(); toast('추가했어요');
+      });
+    }
+    return { init: init };
+  })();
+
   /* =========================================================
      시작
   ========================================================= */
@@ -3719,6 +4506,12 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     try { RsTool.init(); } catch (e) { }
     try { WmTool.init(); } catch (e) { }
     try { HwpxTool.init(); } catch (e) { }
+    try { PdfEditTool.init(); } catch (e) { }
+    try { MaskTool.init(); } catch (e) { }
+    try { RenameTool.init(); } catch (e) { }
+    try { StampTool.init(); } catch (e) { }
+    try { UnitTool.init(); } catch (e) { }
+    try { LinksTool.init(); } catch (e) { }
     route();
   }
 
