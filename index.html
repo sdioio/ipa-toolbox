@@ -1376,6 +1376,16 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     });
   }
 
+  function loadImageFile(file) {
+    return loadImageFromFile(file).then(function (r) { return r.img; });
+  }
+
+  function dateStamp() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  }
+
   /* 파일 → 안전한 크기의 캔버스 (EXIF 회전은 브라우저가 img 디코딩 시 반영) */
   function imageToCanvas(img, w, h, maxDim, maxPixels) {
     var k = safeScale(w, h, maxDim, maxPixels);
@@ -1397,6 +1407,17 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       fr.onload = function () { resolve(fr.result); };
       fr.onerror = function () { reject(new Error('파일을 읽지 못했어요')); };
       fr.readAsArrayBuffer(slice);
+    });
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('script load failed')); };
+      document.head.appendChild(s);
     });
   }
 
@@ -2155,17 +2176,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     var S = { pdfFile: null, pdfName: 'document', pages: [], items: [], pdfBlob: null, pdfName2: 'images', busy: false, doc: null };
     var E = {};
     var pdfjsPromise = null;
-
-    function loadScript(src) {
-      return new Promise(function (resolve, reject) {
-        var s = document.createElement('script');
-        s.src = src;
-        s.async = true;
-        s.onload = function () { resolve(); };
-        s.onerror = function () { reject(new Error('script load failed')); };
-        document.head.appendChild(s);
-      });
-    }
 
     function getPdfjs() {
       if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
