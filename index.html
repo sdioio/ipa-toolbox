@@ -50,7 +50,7 @@ a{color:var(--accent);text-decoration:none}
   background:#FFFFFF;border-bottom:1px solid rgba(24,104,179,.12);
 }
 .ipa-brand{display:flex;align-items:center;gap:10px}
-.ipa-mark{width:34px;height:26px;flex:none;display:block}
+.ipa-logo-img{height:30px;width:auto;display:block;object-fit:contain}
 .ipa-brand-txt{display:flex;flex-direction:column;line-height:1.15}
 .ipa-brand-txt strong{font-size:13px;font-weight:800;letter-spacing:-.3px;color:var(--dark)}
 .ipa-brand-txt span{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
@@ -304,17 +304,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
   <div class="home-inner">
     <div class="ipa-topbar">
       <div class="ipa-brand">
-        <svg class="ipa-mark" viewBox="0 0 64 48" fill="none" aria-hidden="true">
-          <path d="M18 4h14c3.5 0 6.5 2.5 7.5 6.5l1.5 5.5H27c-3.5 0-6.5-2.5-7.5-6.5L18 4Z" fill="#1868B3"/>
-          <path d="M4 44 13.5 23c2-4.4 6.4-7 11.2-7h16.5l-4.5 9.5c-2.2 4.6-6.2 7.5-10.8 11.5L18 44H4Z" fill="#1868B3"/>
-          <path d="M31 35c5.2 0 9.4-3.1 11.8-8.2L47 18h13l-4.6 9.8C52.1 34.8 45.6 39 37.8 39H27.5L31 35Z" fill="#009B99"/>
-        </svg>
-        <div class="ipa-brand-txt">
-          <strong>PORT OF INCHEON</strong>
-          <span>The First Port to Success</span>
-        </div>
+        <img class="ipa-logo-img" src="data:image/gif;base64,R0lGODlhlwBQANUAAIuz2cXZ7FKOxkOEwfH2+iZxuKjG4uLs9dTj8W+h0H2q1H/Sz7/o55q93jV7vWCXy7fQ5+/5+UC8txCrpTC2sc/u7d/084/X1WDHwyCwq1DBva/j4Z/d23DNyQClnxhos////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwAAAAAlwBQAAAG/0CQcEgsGo/IpHLJbDqf0Kh0Sq1ar9isdsvter/gsHhMLpvP6LR6zW673/C4fE6v2+/4vH7P7/v/gGoHH4SFhocDDw0EgY0gCYeRkQUQjoCDkpmFBpZ/kJqaAZ19mKCSDqN9n6aRAKl7payGBYyveauyha62eAQFubO1vHYQwIa7w3YGxoSoyXcIAsycz9ANANjZ2tvU1d7fdAgB4+Tl5sJCDOrr7O0V4FsEBgkOwA7UERcUHvz9/v8eFsDDQgDAL2AFGgypsA+gQ38WBlqBcBAhgiEWJjzc6AGDxCq4chW4OKQhR4cRP0oJmUvUkAsnH3pUGaUBM0LIQETQGBNgSv+aThDc/OAA3YKeAGcCdSLtZjedPJH2+7l0SYChzoYcldpPadUlTacR2cl16lcmV29mFbK1rIazTMIaewoiQ1l+DOAqSctsLQgOdz1I0KtELrCnEezefUf4iNCbBYq05Sqw8RGWsnJWCEzB8pFYCIVFMCmVQgTPRjCzQjb6roTTSAwMGGAAwDjbDgQoEBIgd+0AAGZDOCBcgQPaQgroBiGgecEBAiAYRz699mySCqAzB2EbwXEDBJonAKFcAPPl0HcXAS2yVmuuEyrvFQUgQQLbCQIc4J2/IPBrABigSCW2DTFAAAUEMJ4B1zTQwG4FClHgACAg8IAQD2BzgHn4XWT/QG0gcHLgRQNcA0KJ6hGhmim7cBBVTxksAJtV9DmIn378BeBffQk0EIABCkDoEggO2BbAbrXx6EqE3IlC4QEXcgfBANE0+YCHDoZ4YgAIENCAbAd86Rd7stCygWInTSCBBgsw5sQ4TQLX23IgACehnApC8F2TQ5gnRHMDHGAblHzeCUJ2BwqhgACBBufAAQHMBh5045V3nnnN+TnEiqDkhJoWZLJCy6ddcKpJiqRmQcBQH+yXqhYADDXeq6pWZIyr65nD5RCQljOEOObs16s5JFnQzkLtqHOajiBAWkSXQhCga7Mk8XrRsOW4Km05wuBorYSyImEYIQqx5MBFmQTw/0AmIGAA0ATvPHTBVa78MoAwH1y4TCTqflCENMxJYt6+h3ASKyV9+usLZOgQAZw2kAT4wQDaKJBviNtIAwAC2EAiADYGbOABBQuUvEAHgv1l8soR0AvCB7+MJMQHAqxawDaLAEwEwA9voyPM2xRAizS/KBQwd0PRRYTFrcQ6pBAD+DvuB0bX+QEyR21QxD4gkNbPvFe/HJ3QldB8FaoJSwKCTZE8cHYRFgcgDQFRjze3rbnMKu4HCmxTENVE+IIK0Nj8oqnVyMAkH1QTgOBBfCu36TLNFdZjkwBCHZ7wNvUE3Lc2EAgVZcLRKOxx1LEy46kRzX32S26M4iT2r79Uwo9b2EJk5EEGEvTOj0ApGzG5n3QTcmHUNGeKuc4JBwyd8rtFXZ4Ahh+taCF4gzKAArgmgQ0SFiovADUZEgFltRvaLkQFGPTu/gVCsPlZdCCUH+2iFxGwqPhhji7hhdEQ38dAoD/xKYARDfCfAQZIqwY68IEQjKAEJ0jBClrwghjMoAY3yMEOevCDIAyhCF8RBAA7" alt="인천항만공사 THE FIRST PORT TO SUCCESS / PORT OF INCHEON">
       </div>
-      <span class="ipa-pill">IPA BI · CI</span>
     </div>
     <header class="home-head">
       <div class="eyebrow">INCHEON PORT CONCEPT · OFFLINE TOOLBOX</div>
@@ -494,7 +485,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
           <span class="drop-s">각 페이지를 고해상도 이미지로 — 페이지별 저장 또는 ZIP</span>
           <span class="btn primary small">PDF 가져오기</span>
         </button>
-        <input type="file" id="pdf-file" accept="application/pdf,.pdf" hidden>
+        <input type="file" id="pdf-file" accept=".pdf,application/pdf,application/x-pdf" hidden>
       </div>
 
       <div class="card" id="pdf-opts-card">
@@ -1254,8 +1245,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     });
     inputEl.addEventListener('change', function () {
       var files = inputEl.files ? Array.prototype.slice.call(inputEl.files) : [];
-      inputEl.value = '';
       if (files.length) onFiles(files);
+      try { inputEl.value = ''; } catch (e) {}
     });
     ['dragenter', 'dragover'].forEach(function (t) {
       dropEl.addEventListener(t, function (e) { e.preventDefault(); dropEl.classList.add('dragging'); });
@@ -1894,7 +1885,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       bindFilePicker(E.drop, E.file, function (files) {
         var f = files[0];
         if (!f) return;
-        if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { toast('PDF 파일을 골라 주세요'); return; }
+        if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf' && f.type !== 'application/x-pdf') {
+          toast('PDF 파일을 골라 주세요');
+          return;
+        }
         S.pdfFile = f;
         S.pdfName = baseName(f.name);
         S.pages.forEach(function (p) { if (p.url) URL.revokeObjectURL(p.url); });
@@ -1904,6 +1898,12 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         show(E.progressCard, false);
         E.run.disabled = false;
         setText(E.status, '');
+        var dt = E.drop.querySelector('.drop-t');
+        var ds = E.drop.querySelector('.drop-s');
+        var db = E.drop.querySelector('.btn');
+        if (dt) dt.textContent = f.name;
+        if (ds) ds.textContent = fmtBytes(f.size) + ' · 첨부됨 (아래에서 이미지로 변환하세요)';
+        if (db) db.textContent = '다른 PDF 고르기';
         toast(f.name + ' · ' + fmtBytes(f.size));
       });
 
@@ -1956,7 +1956,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         setProgress(6, 'PDF 여는 중…');
         return readFileBytes(S.pdfFile, S.pdfFile.size);
       }).then(function (buf) {
-        return lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+        var rawData = new Uint8Array(buf);
+        return lib.getDocument({ data: rawData, isEvalSupported: false }).promise.catch(function () {
+          return lib.getDocument({ data: rawData, isEvalSupported: false, disableWorker: true }).promise;
+        });
       }).then(function (doc) {
         S.doc = doc;
         var total = doc.numPages;
