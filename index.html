@@ -343,6 +343,16 @@ details.holbox[open] summary:before{content:'\25BE'}
 .linkitem .arr{color:var(--accent);font-weight:800;font-size:14px;flex:none}
 .unitgrid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:520px){.unitgrid{grid-template-columns:1fr 1fr}}
+.ures{background:#F1F7FD;border:1px solid rgba(24,104,179,.14);border-radius:12px;padding:10px 12px;margin-top:14px}
+.ures .urow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;font-size:12.5px;color:var(--sub);line-height:1.35}
+.ures .urow+.urow{border-top:1px dashed rgba(24,104,179,.16)}
+.ures .urow>b{font-size:16.5px;font-weight:800;color:var(--dark);font-variant-numeric:tabular-nums;letter-spacing:-.4px;white-space:nowrap}
+.ures .urow>b small{font-size:11px;font-weight:650;color:var(--sub);margin-left:2px;letter-spacing:0}
+.ubadge{display:inline-flex;align-items:center;font-size:11px;font-weight:750;padding:4px 9px;border-radius:999px;background:#E3F6F5;color:#007A78;white-space:nowrap;text-align:right}
+.ubadge.blue{background:#EBF3FB;color:#1868B3}
+.ubadge.amber{background:#FEF3E2;color:#B45309}
+.uhint{font-size:11.5px;color:var(--faint);line-height:1.5;margin-top:12px}
+#u-gt-scale{margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -1177,32 +1187,126 @@ details.holbox[open] summary:before{content:'\25BE'}
 <section id="screen-unit" class="screen tool">
   <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>항만단위환산</h1></nav>
   <div class="wrap">
+    <p class="hint" style="margin:0 3px 12px">계약서·하역 현장에서 헷갈리는 톤수와 단위를 한 화면에서 바꿉니다. 한 칸만 채우면 나머지가 따라옵니다.</p>
     <div class="unitgrid">
+
+      <!-- 1. GT ↔ DWT -->
       <div class="card">
-        <h2>컨테이너 (TEU ↔ FEU)</h2>
-        <label class="field"><div class="k"><span>20ft (TEU)</span></div><input type="number" id="u-teu" value="2" step="any"></label>
-        <label class="field"><div class="k"><span>40ft (FEU)</span></div><input type="number" id="u-feu" value="1" step="any"></label>
+        <h2>선박 규모·하중 추정 <span class="sub">GT ↔ DWT</span></h2>
+        <label class="field">
+          <div class="k"><span>선종</span></div>
+          <select id="u-ship-type">
+            <option value="1.8" selected>벌크선 · 유조선 (DWT ≈ 1.80 × GT)</option>
+            <option value="1.35">일반화물선 (DWT ≈ 1.35 × GT)</option>
+            <option value="1.1">컨테이너선 (DWT ≈ 1.10 × GT)</option>
+            <option value="0.4">여객 · 카페리 · 자동차선 (DWT ≈ 0.40 × GT)</option>
+          </select>
+        </label>
+        <label class="field"><div class="k"><span>총톤수 (GT · 용적)</span></div><input type="number" id="u-gt" value="10000" step="any" inputmode="decimal"></label>
+        <label class="field"><div class="k"><span>재화중량톤 (DWT · 적재하중)</span></div><input type="number" id="u-dwt" value="18000" step="any" inputmode="decimal"></label>
+        <div id="u-gt-scale" class="chip blue">10,000~50,000 GT · 중대형 외항선</div>
+        <p class="uhint">※ GT(총톤수)는 용적, DWT(재화중량톤)는 화물·연료·청수 등 적재 가능 중량이라 1:1 고정 환산이 되지 않는 선종별 개략 추정치입니다.</p>
       </div>
+
+      <!-- 2. MT · LT · ST -->
+      <div class="card" data-grp="mass">
+        <h2>중량·하중 톤수 <span class="sub">MT · LT · ST</span></h2>
+        <label class="field"><div class="k"><span>메트릭 톤 (MT · 1,000 kg)</span></div><input type="number" id="u-mt" value="1" step="any" inputmode="decimal" data-k="1000" data-init="1"></label>
+        <label class="field"><div class="k"><span>롱 톤 (LT · 영국·해운 1,016.047 kg)</span></div><input type="number" id="u-lt" step="any" inputmode="decimal" data-k="1016.0469088"></label>
+        <label class="field"><div class="k"><span>쇼트 톤 (ST · 미국 907.185 kg)</span></div><input type="number" id="u-st" step="any" inputmode="decimal" data-k="907.18474"></label>
+        <label class="field"><div class="k"><span>킬로그램 (kg)</span></div><input type="number" id="u-kg" step="any" inputmode="decimal" data-k="1"></label>
+        <label class="field"><div class="k"><span>파운드 (lb · 0.453592 kg)</span></div><input type="number" id="u-lb" step="any" inputmode="decimal" data-k="0.45359237"></label>
+        <p class="uhint">※ 같은 '톤'이라도 LT가 MT보다 약 1.6% 무겁고 ST는 약 9.3% 가볍습니다. 영문 계약서는 단위 표기를 꼭 확인하세요.</p>
+      </div>
+
+      <!-- 3. 운임톤 R/T -->
       <div class="card">
-        <h2>선박 속도 (노트 ↔ km/h)</h2>
-        <label class="field"><div class="k"><span>노트 (kt)</span></div><input type="number" id="u-kt" value="12" step="any"></label>
-        <label class="field"><div class="k"><span>시속 (km/h)</span></div><input type="number" id="u-kmh" value="22.22" step="any"></label>
+        <h2>화물 운임톤 (R/T) · 용적중량</h2>
+        <div class="row" style="flex-wrap:nowrap;gap:8px;margin-bottom:12px">
+          <label class="field" style="flex:1;min-width:0;margin:0"><div class="k"><span>가로 cm</span></div><input type="number" id="u-cm-l" value="200" step="any" inputmode="decimal"></label>
+          <label class="field" style="flex:1;min-width:0;margin:0"><div class="k"><span>세로 cm</span></div><input type="number" id="u-cm-w" value="100" step="any" inputmode="decimal"></label>
+          <label class="field" style="flex:1;min-width:0;margin:0"><div class="k"><span>높이 cm</span></div><input type="number" id="u-cm-h" value="100" step="any" inputmode="decimal"></label>
+        </div>
+        <label class="field"><div class="k"><span>부피 (CBM · ㎥)</span></div><input type="number" id="u-cbm" value="2" step="any" inputmode="decimal"></label>
+        <label class="field"><div class="k"><span>실중량 (kg)</span></div><input type="number" id="u-kgw" value="1200" step="any" inputmode="decimal"></label>
+        <div class="ures">
+          <div class="urow"><span>해상 운임톤 (R/T)</span><b><span id="u-rt">2.000</span><small>R/T</small></b></div>
+          <div class="urow"><span>적용 기준</span><span id="u-rt-way" class="ubadge">용적 W/M 적용</span></div>
+          <div class="urow"><span>항공 용적중량 (CBM×166.67)</span><b><span id="u-airvol">333.33</span><small>kg</small></b></div>
+          <div class="urow"><span>과금중량 (Chargeable)</span><b><span id="u-charge">1,200</span><small>kg</small></b></div>
+          <div class="urow"><span>과금 기준</span><span id="u-charge-way" class="ubadge blue">실중량 적용</span></div>
+        </div>
+        <p class="uhint">※ 1 R/T = 1 CBM 또는 1,000 kg 중 큰 값 / 1 등록톤 = 100 ft³(2.832 ㎥)</p>
       </div>
+
+      <!-- 4. 속도 · 보퍼트 -->
+      <div class="card" data-grp="speed">
+        <h2>속도·풍속·보퍼트 <span class="sub">kt · m/s · km/h</span></h2>
+        <label class="field"><div class="k"><span>노트 (kt)</span></div><input type="number" id="u-kt" value="12" step="any" inputmode="decimal" data-k="0.514444" data-init="1"></label>
+        <label class="field"><div class="k"><span>초속 (m/s)</span></div><input type="number" id="u-ms" step="any" inputmode="decimal" data-k="1"></label>
+        <label class="field"><div class="k"><span>시속 (km/h)</span></div><input type="number" id="u-kmh" step="any" inputmode="decimal" data-k="0.2777777778"></label>
+        <div class="ures">
+          <div class="urow"><span>보퍼트 풍력계급</span><b id="u-bft">4급 · 건들바람</b></div>
+          <div class="urow"><span>계급 구간</span><span id="u-bft-range" class="ubadge blue">5.5~7.9 m/s</span></div>
+        </div>
+      </div>
+
+      <!-- 5. 해상 거리 -->
+      <div class="card" data-grp="dist">
+        <h2>해상 거리 <span class="sub">NM · km · mi</span></h2>
+        <label class="field"><div class="k"><span>해리 (NM · 1.852 km)</span></div><input type="number" id="u-nm" value="1" step="any" inputmode="decimal" data-k="1.852" data-init="1"></label>
+        <label class="field"><div class="k"><span>킬로미터 (km)</span></div><input type="number" id="u-km" step="any" inputmode="decimal" data-k="1"></label>
+        <label class="field"><div class="k"><span>육상 마일 (mi · 1.609344 km)</span></div><input type="number" id="u-mi" step="any" inputmode="decimal" data-k="1.609344"></label>
+        <p class="uhint">※ 바다의 '마일'은 해리(NM)입니다. 육상 마일보다 1 NM당 약 240 m 깁니다.</p>
+      </div>
+
+      <!-- 6. 길이·수심 -->
+      <div class="card" data-grp="len">
+        <h2>길이·수심·홀수 <span class="sub">m · ft · fathom · in</span></h2>
+        <label class="field"><div class="k"><span>미터 (m)</span></div><input type="number" id="u-m" step="any" inputmode="decimal" data-k="1"></label>
+        <label class="field"><div class="k"><span>피트 (ft · 0.3048 m)</span></div><input type="number" id="u-ft" value="40" step="any" inputmode="decimal" data-k="0.3048" data-init="1"></label>
+        <label class="field"><div class="k"><span>패덤 (fathom · 1.8288 m)</span></div><input type="number" id="u-fathom" step="any" inputmode="decimal" data-k="1.8288"></label>
+        <label class="field"><div class="k"><span>인치 (in · 0.0254 m)</span></div><input type="number" id="u-inch" step="any" inputmode="decimal" data-k="0.0254"></label>
+        <p class="uhint">※ 수심·예인줄은 패덤(1.83 m), 선박 길이·흘수는 피트로 말하는 경우가 많습니다.</p>
+      </div>
+
+      <!-- 7. 유류 · 액체 -->
+      <div class="card" data-grp="liq">
+        <h2>유류·액체 용적 <span class="sub">bbl · L · ㎥ · gal</span></h2>
+        <label class="field"><div class="k"><span>배럴 (bbl · 158.987 L)</span></div><input type="number" id="u-bbl" value="1" step="any" inputmode="decimal" data-k="158.987" data-init="1"></label>
+        <label class="field"><div class="k"><span>리터 (L)</span></div><input type="number" id="u-l" step="any" inputmode="decimal" data-k="1"></label>
+        <label class="field"><div class="k"><span>세제곱미터 (㎥ · 1,000 L)</span></div><input type="number" id="u-m3" step="any" inputmode="decimal" data-k="1000"></label>
+        <label class="field"><div class="k"><span>미국 갤런 (US gal · 3.78541 L)</span></div><input type="number" id="u-gal" step="any" inputmode="decimal" data-k="3.78541"></label>
+        <p class="uhint">※ 벙커·원유 계약의 배럴은 42 US gal입니다. 영국 갤런(4.546 L)과 다르니 확인하세요.</p>
+      </div>
+
+      <!-- 8. 하중·예인력 / 압력 -->
       <div class="card">
-        <h2>해상 거리 (해리 ↔ km)</h2>
-        <label class="field"><div class="k"><span>해리 (NM)</span></div><input type="number" id="u-nm" value="1" step="any"></label>
-        <label class="field"><div class="k"><span>킬로미터 (km)</span></div><input type="number" id="u-km" value="1.852" step="any"></label>
+        <h2>하중·예인력 · 압력</h2>
+        <div data-grp="force">
+          <label class="field"><div class="k"><span>킬로뉴턴 (kN)</span></div><input type="number" id="u-kn" value="100" step="any" inputmode="decimal" data-k="1" data-init="1"></label>
+          <label class="field"><div class="k"><span>톤힘 (tonf · 9.80665 kN)</span></div><input type="number" id="u-tonf" step="any" inputmode="decimal" data-k="9.80665"></label>
+        </div>
+        <div class="divider"></div>
+        <div data-grp="pres">
+          <label class="field"><div class="k"><span>헥토파스칼 (hPa · 기상 기압)</span></div><input type="number" id="u-hpa" value="1013.25" step="any" inputmode="decimal" data-k="1" data-init="1"></label>
+          <label class="field"><div class="k"><span>바 (bar · 1,000 hPa)</span></div><input type="number" id="u-bar" step="any" inputmode="decimal" data-k="1000"></label>
+          <label class="field"><div class="k"><span>메가파스칼 (MPa · 10 bar)</span></div><input type="number" id="u-mpa" step="any" inputmode="decimal" data-k="10000"></label>
+          <label class="field"><div class="k"><span>psi (0.0689476 bar)</span></div><input type="number" id="u-psi" step="any" inputmode="decimal" data-k="68.9476"></label>
+        </div>
+        <p class="uhint">※ 계선주·크레인 사양의 tonf는 kN로, 설비·기상 사양의 hPa·bar·psi는 서로 바꿔 확인하세요.</p>
       </div>
-      <div class="card">
-        <h2>길이·수심 (피트 ↔ 미터)</h2>
-        <label class="field"><div class="k"><span>피트 (ft)</span></div><input type="number" id="u-ft" value="40" step="any"></label>
-        <label class="field"><div class="k"><span>미터 (m)</span></div><input type="number" id="u-m" value="12.19" step="any"></label>
+
+      <!-- 9. 면적 -->
+      <div class="card" data-grp="area">
+        <h2>부지·야적장 면적 <span class="sub">㎡ · 평 · ha · acre</span></h2>
+        <label class="field"><div class="k"><span>제곱미터 (㎡)</span></div><input type="number" id="u-sqm" value="100" step="any" inputmode="decimal" data-k="1" data-init="1"></label>
+        <label class="field"><div class="k"><span>평 (1평 = 3.3058 ㎡)</span></div><input type="number" id="u-py" step="any" inputmode="decimal" data-k="0.3025"></label>
+        <label class="field"><div class="k"><span>헥타르 (ha · 10,000 ㎡)</span></div><input type="number" id="u-ha" step="any" inputmode="decimal" data-k="10000"></label>
+        <label class="field"><div class="k"><span>에이커 (acre · 4,046.856 ㎡)</span></div><input type="number" id="u-acre" step="any" inputmode="decimal" data-k="4046.8564224"></label>
+        <p class="uhint">※ 야적장·창고 임대는 ㎡와 평이 섞여 쓰입니다. 1평 ≈ 3.3058 ㎡, 1 ha = 100 a = 10,000 ㎡.</p>
       </div>
-      <div class="card">
-        <h2>부지·임대 면적 (㎡ ↔ 평)</h2>
-        <label class="field"><div class="k"><span>제곱미터 (㎡)</span></div><input type="number" id="u-sqm" value="100" step="any"></label>
-        <label class="field"><div class="k"><span>평</span></div><input type="number" id="u-py" value="30.25" step="any"></label>
-      </div>
+
     </div>
   </div>
 </section>
@@ -4403,18 +4507,156 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
      13. 항만 · 해상 단위 환산
   ========================================================= */
   var UnitTool = (function () {
-    function pair(aId, bId, k) {
-      var a = $(aId), b = $(bId);
-      if (!a || !b) return;
-      a.addEventListener('input', function () { var v = parseFloat(a.value); b.value = isNaN(v) ? '' : +(v * k).toFixed(3); });
-      b.addEventListener('input', function () { var v = parseFloat(b.value); a.value = isNaN(v) ? '' : +(v / k).toFixed(3); });
+    /* 숫자 표기: 값 크기에 따라 소수 자릿수를 줄이고, 불필요한 0은 지운다 */
+    function fmt(v) {
+      if (!isFinite(v)) return '';
+      var a = Math.abs(v);
+      var d = a >= 1e6 ? 0 : a >= 1000 ? 2 : a >= 1 ? 3 : a >= 0.01 ? 4 : 6;
+      var s = v.toFixed(d);
+      if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+      return (s === '-0' || s === '' || s === '-') ? '0' : s;
     }
+    /* 결과 박스용: 천 단위 쉼표 + 뒤쪽 0 정리 */
+    function comma(v, d) {
+      var s = (v < 0 ? '-' : '') + Math.abs(v).toFixed(d);
+      if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+      var p = s.split('.');
+      p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return p.join('.');
+    }
+
+    /* 한 카드 안의 여러 단위를 같은 기준단위로 묶어 실시간 연동 */
+    function bindGroup(name, onUpdate) {
+      var items = $$('[data-grp="' + name + '"] input[data-k]').map(function (el) {
+        return { el: el, k: parseFloat(el.getAttribute('data-k')) };
+      });
+      if (!items.length) return;
+      function fill(src) {
+        var v = parseFloat(src.el.value);
+        items.forEach(function (it) {
+          if (it === src) return;
+          it.el.value = isNaN(v) ? '' : fmt(v * src.k / it.k);
+        });
+        if (onUpdate) onUpdate();
+      }
+      items.forEach(function (it) {
+        it.el.addEventListener('input', function () { fill(it); });
+      });
+      var seed = null;
+      items.forEach(function (it) { if (it.el.hasAttribute('data-init')) seed = it; });
+      seed = seed || items[0];
+      if (seed.el.value !== '') fill(seed);
+      else if (onUpdate) onUpdate();
+    }
+
+    /* 1. GT ↔ DWT (선종별 개략 계수) */
+    function bindShip() {
+      var gt = $('#u-gt'), dwt = $('#u-dwt'), sel = $('#u-ship-type'), badge = $('#u-gt-scale');
+      if (!gt || !dwt || !sel) return;
+      function factor() { return parseFloat(sel.value) || 1; }
+      function scaleText(v) {
+        if (isNaN(v) || v <= 0) return 'GT를 입력하면 규모 구간이 표시됩니다';
+        if (v < 1000) return '1,000 GT 미만 · 소형 연안선';
+        if (v < 10000) return '1,000~10,000 GT · 중소형선';
+        if (v < 50000) return '10,000~50,000 GT · 중대형 외항선';
+        if (v < 150000) return '50,000~150,000 GT · 대형선';
+        return '150,000 GT 이상 · 초대형선';
+      }
+      function paint() {
+        var v = parseFloat(gt.value);
+        badge.textContent = scaleText(v);
+        badge.className = 'chip' + ((isNaN(v) || v <= 0) ? '' : ' blue');
+      }
+      function fromGt() {
+        var v = parseFloat(gt.value);
+        dwt.value = isNaN(v) ? '' : String(Math.round(v * factor()));
+        paint();
+      }
+      gt.addEventListener('input', fromGt);
+      dwt.addEventListener('input', function () {
+        var v = parseFloat(dwt.value);
+        gt.value = isNaN(v) ? '' : String(Math.round(v / factor()));
+        paint();
+      });
+      sel.addEventListener('change', fromGt);
+      paint();
+    }
+
+    /* 3. 운임톤 R/T · 항공 용적중량 */
+    function bindFreight() {
+      var L = $('#u-cm-l'), W = $('#u-cm-w'), H = $('#u-cm-h'), cbm = $('#u-cbm'), kgw = $('#u-kgw');
+      if (!L || !cbm) return;
+      var rt = $('#u-rt'), rtWay = $('#u-rt-way'), air = $('#u-airvol');
+      var chg = $('#u-charge'), chgWay = $('#u-charge-way');
+      function badge(el, txt, cls) { el.textContent = txt; el.className = 'ubadge' + (cls ? ' ' + cls : ''); }
+      function calc() {
+        var c = parseFloat(cbm.value); if (isNaN(c) || c < 0) c = NaN;
+        var kg = parseFloat(kgw.value); if (isNaN(kg) || kg < 0) kg = NaN;
+        if (isNaN(c) && isNaN(kg)) {
+          rt.textContent = '—'; badge(rtWay, '값을 입력하세요', '');
+          air.textContent = '—'; chg.textContent = '—'; badge(chgWay, '—', '');
+          return;
+        }
+        var byVol = isNaN(kg) || (c || 0) >= kg / 1000;
+        rt.textContent = Math.max(c || 0, (kg || 0) / 1000).toFixed(3);
+        badge(rtWay, byVol ? '용적 W/M 적용' : '중량 적용', byVol ? '' : 'amber');
+
+        var vol = isNaN(c) ? NaN : c * 166.6667;   /* 1 CBM = 1/6,000 톤 = 166.67 kg */
+        air.textContent = isNaN(vol) ? '—' : comma(vol, 2);
+        var useVol = isNaN(kg) ? true : (isNaN(vol) ? false : vol > kg);
+        var cw = useVol ? vol : kg;
+        chg.textContent = isNaN(cw) ? '—' : comma(cw, 2);
+        badge(chgWay, isNaN(cw) ? '—' : (useVol ? '용적중량 적용' : '실중량 적용'), useVol ? '' : 'blue');
+      }
+      function fromDims() {
+        var a = parseFloat(L.value), b = parseFloat(W.value), d = parseFloat(H.value);
+        cbm.value = (a > 0 && b > 0 && d > 0) ? fmt(a * b * d / 1e6) : '';
+        calc();
+      }
+      [L, W, H].forEach(function (el) { el.addEventListener('input', fromDims); });
+      cbm.addEventListener('input', function () { L.value = ''; W.value = ''; H.value = ''; calc(); });
+      kgw.addEventListener('input', calc);
+      fromDims();
+    }
+
+    /* 4. 보퍼트 풍력계급 (기상청 기준) */
+    var BFT = [
+      [0, 0, '0~0.2', '고요'],
+      [1, 0.3, '0.3~1.5', '실바람'],
+      [2, 1.6, '1.6~3.3', '남실바람'],
+      [3, 3.4, '3.4~5.4', '산들바람'],
+      [4, 5.5, '5.5~7.9', '건들바람'],
+      [5, 8.0, '8.0~10.7', '흔들바람'],
+      [6, 10.8, '10.8~13.8', '된바람'],
+      [7, 13.9, '13.9~17.1', '센바람'],
+      [8, 17.2, '17.2~20.7', '큰바람'],
+      [9, 20.8, '20.8~24.4', '큰센바람'],
+      [10, 24.5, '24.5~28.4', '노대바람'],
+      [11, 28.5, '28.5~32.6', '왕바람'],
+      [12, 32.7, '32.7 이상', '싹쓸바람']
+    ];
+    function updateBft() {
+      var el = $('#u-ms'), lab = $('#u-bft'), rng = $('#u-bft-range');
+      if (!el || !lab) return;
+      var v = parseFloat(el.value);
+      if (isNaN(v) || v < 0) { lab.textContent = '—'; rng.textContent = '—'; return; }
+      var hit = BFT[0];
+      for (var i = BFT.length - 1; i >= 0; i--) { if (v >= BFT[i][1]) { hit = BFT[i]; break; } }
+      lab.textContent = hit[0] + '급 · ' + hit[3];
+      rng.textContent = hit[2] + ' m/s';
+    }
+
     function init() {
-      pair('#u-teu', '#u-feu', 0.5);
-      pair('#u-kt', '#u-kmh', 1.852);
-      pair('#u-nm', '#u-km', 1.852);
-      pair('#u-ft', '#u-m', 0.3048);
-      pair('#u-sqm', '#u-py', 0.3025);
+      bindShip();
+      bindFreight();
+      bindGroup('mass');
+      bindGroup('speed', updateBft);
+      bindGroup('dist');
+      bindGroup('len');
+      bindGroup('liq');
+      bindGroup('force');
+      bindGroup('pres');
+      bindGroup('area');
     }
     return { init: init };
   })();
