@@ -1187,11 +1187,16 @@ details.holbox[open] summary:before{content:'\25BE'}
 <section id="screen-unit" class="screen tool">
   <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>항만단위환산</h1></nav>
   <div class="wrap">
-    <p class="hint" style="margin:0 3px 12px">계약서·하역 현장에서 헷갈리는 톤수와 단위를 한 화면에서 바꿉니다. 한 칸만 채우면 나머지가 따라옵니다.</p>
+    <p class="hint" style="margin:0 3px 12px">항만·해상 계약서와 건설·토목 현장에서 헷갈리는 단위를 한 화면에서 바꿉니다. 한 칸만 채우면 나머지가 따라옵니다.</p>
+    <div class="row" id="unit-filter" style="gap:6px;margin:0 3px 14px">
+      <button type="button" class="chip sel on" data-cat="all">전체 <b>16</b></button>
+      <button type="button" class="chip sel" data-cat="port">항만·해상 <b>9</b></button>
+      <button type="button" class="chip sel" data-cat="const">건설·토목 <b>9</b></button>
+    </div>
     <div class="unitgrid">
 
       <!-- 1. GT ↔ DWT -->
-      <div class="card">
+      <div class="card" data-cat="port">
         <h2>선박 규모·하중 추정 <span class="sub">GT ↔ DWT</span></h2>
         <label class="field">
           <div class="k"><span>선종</span></div>
@@ -1209,7 +1214,7 @@ details.holbox[open] summary:before{content:'\25BE'}
       </div>
 
       <!-- 2. MT · LT · ST -->
-      <div class="card" data-grp="mass">
+      <div class="card" data-cat="port" data-grp="mass">
         <h2>중량·하중 톤수 <span class="sub">MT · LT · ST</span></h2>
         <label class="field"><div class="k"><span>메트릭 톤 (MT · 1,000 kg)</span></div><input type="number" id="u-mt" value="1" step="any" inputmode="decimal" data-k="1000" data-init="1"></label>
         <label class="field"><div class="k"><span>롱 톤 (LT · 영국·해운 1,016.047 kg)</span></div><input type="number" id="u-lt" step="any" inputmode="decimal" data-k="1016.0469088"></label>
@@ -1220,7 +1225,7 @@ details.holbox[open] summary:before{content:'\25BE'}
       </div>
 
       <!-- 3. 운임톤 R/T -->
-      <div class="card">
+      <div class="card" data-cat="port">
         <h2>화물 운임톤 (R/T) · 용적중량</h2>
         <div class="row" style="flex-wrap:nowrap;gap:8px;margin-bottom:12px">
           <label class="field" style="flex:1;min-width:0;margin:0"><div class="k"><span>가로 cm</span></div><input type="number" id="u-cm-l" value="200" step="any" inputmode="decimal"></label>
@@ -1240,7 +1245,7 @@ details.holbox[open] summary:before{content:'\25BE'}
       </div>
 
       <!-- 4. 속도 · 보퍼트 -->
-      <div class="card" data-grp="speed">
+      <div class="card" data-cat="port" data-grp="speed">
         <h2>속도·풍속·보퍼트 <span class="sub">kt · m/s · km/h</span></h2>
         <label class="field"><div class="k"><span>노트 (kt)</span></div><input type="number" id="u-kt" value="12" step="any" inputmode="decimal" data-k="0.514444" data-init="1"></label>
         <label class="field"><div class="k"><span>초속 (m/s)</span></div><input type="number" id="u-ms" step="any" inputmode="decimal" data-k="1"></label>
@@ -1252,7 +1257,7 @@ details.holbox[open] summary:before{content:'\25BE'}
       </div>
 
       <!-- 5. 해상 거리 -->
-      <div class="card" data-grp="dist">
+      <div class="card" data-cat="port" data-grp="dist">
         <h2>해상 거리 <span class="sub">NM · km · mi</span></h2>
         <label class="field"><div class="k"><span>해리 (NM · 1.852 km)</span></div><input type="number" id="u-nm" value="1" step="any" inputmode="decimal" data-k="1.852" data-init="1"></label>
         <label class="field"><div class="k"><span>킬로미터 (km)</span></div><input type="number" id="u-km" step="any" inputmode="decimal" data-k="1"></label>
@@ -1261,7 +1266,7 @@ details.holbox[open] summary:before{content:'\25BE'}
       </div>
 
       <!-- 6. 길이·수심 -->
-      <div class="card" data-grp="len">
+      <div class="card" data-cat="port" data-grp="len">
         <h2>길이·수심·홀수 <span class="sub">m · ft · fathom · in</span></h2>
         <label class="field"><div class="k"><span>미터 (m)</span></div><input type="number" id="u-m" step="any" inputmode="decimal" data-k="1"></label>
         <label class="field"><div class="k"><span>피트 (ft · 0.3048 m)</span></div><input type="number" id="u-ft" value="40" step="any" inputmode="decimal" data-k="0.3048" data-init="1"></label>
@@ -1271,7 +1276,7 @@ details.holbox[open] summary:before{content:'\25BE'}
       </div>
 
       <!-- 7. 유류 · 액체 -->
-      <div class="card" data-grp="liq">
+      <div class="card" data-cat="port" data-grp="liq">
         <h2>유류·액체 용적 <span class="sub">bbl · L · ㎥ · gal</span></h2>
         <label class="field"><div class="k"><span>배럴 (bbl · 158.987 L)</span></div><input type="number" id="u-bbl" value="1" step="any" inputmode="decimal" data-k="158.987" data-init="1"></label>
         <label class="field"><div class="k"><span>리터 (L)</span></div><input type="number" id="u-l" step="any" inputmode="decimal" data-k="1"></label>
@@ -1281,7 +1286,7 @@ details.holbox[open] summary:before{content:'\25BE'}
       </div>
 
       <!-- 8. 하중·예인력 / 압력 -->
-      <div class="card">
+      <div class="card" data-cat="both">
         <h2>하중·예인력 · 압력</h2>
         <div data-grp="force">
           <label class="field"><div class="k"><span>킬로뉴턴 (kN)</span></div><input type="number" id="u-kn" value="100" step="any" inputmode="decimal" data-k="1" data-init="1"></label>
@@ -1298,13 +1303,128 @@ details.holbox[open] summary:before{content:'\25BE'}
       </div>
 
       <!-- 9. 면적 -->
-      <div class="card" data-grp="area">
+      <div class="card" data-cat="both" data-grp="area">
         <h2>부지·야적장 면적 <span class="sub">㎡ · 평 · ha · acre</span></h2>
         <label class="field"><div class="k"><span>제곱미터 (㎡)</span></div><input type="number" id="u-sqm" value="100" step="any" inputmode="decimal" data-k="1" data-init="1"></label>
         <label class="field"><div class="k"><span>평 (1평 = 3.3058 ㎡)</span></div><input type="number" id="u-py" step="any" inputmode="decimal" data-k="3.305785124"></label>
         <label class="field"><div class="k"><span>헥타르 (ha · 10,000 ㎡)</span></div><input type="number" id="u-ha" step="any" inputmode="decimal" data-k="10000"></label>
         <label class="field"><div class="k"><span>에이커 (acre · 4,046.856 ㎡)</span></div><input type="number" id="u-acre" step="any" inputmode="decimal" data-k="4046.8564224"></label>
         <p class="uhint">※ 야적장·창고 임대는 ㎡와 평이 섞여 쓰입니다. 1평 ≈ 3.3058 ㎡, 1 ha = 100 a = 10,000 ㎡.</p>
+      </div>
+
+      <!-- 10. 콘크리트 강도 · 지내력 -->
+      <div class="card" data-cat="const" data-grp="conc">
+        <h2>콘크리트 강도·지내력 <span class="sub">MPa · kgf/㎠ · kN/㎡</span></h2>
+        <label class="field"><div class="k"><span>메가파스칼 (MPa · N/㎟)</span></div><input type="number" id="u-cmpa" value="24" step="any" inputmode="decimal" data-k="1" data-init="1"></label>
+        <label class="field"><div class="k"><span>킬로그램포스/㎠ (kgf/㎠ · 구 시방서)</span></div><input type="number" id="u-kgfcm" step="any" inputmode="decimal" data-k="0.0980665"></label>
+        <label class="field"><div class="k"><span>킬로뉴턴/㎡ (kN/㎡ · kPa · 지내력)</span></div><input type="number" id="u-knm2" step="any" inputmode="decimal" data-k="0.001"></label>
+        <label class="field"><div class="k"><span>톤포스/㎡ (tf/㎡ · 구 지내력)</span></div><input type="number" id="u-tfm2" step="any" inputmode="decimal" data-k="0.00980665"></label>
+        <label class="field"><div class="k"><span>psi (lb/㎠ · 0.006895 MPa)</span></div><input type="number" id="u-cpsi" step="any" inputmode="decimal" data-k="0.006894757"></label>
+        <p class="uhint">※ 설계기준강도(24 MPa ≈ 240 kgf/㎠)·지반 지지력 환산에 쓰입니다. 1 MPa = 1,000 kN/㎡ = 10.197 kgf/㎠.</p>
+      </div>
+
+      <!-- 11. 토공 · 골재 루베 ↔ 톤 -->
+      <div class="card" data-cat="const">
+        <h2>토공·골재 루베 ↔ 톤 <span class="sub">㎥ · ton</span></h2>
+        <label class="field"><div class="k"><span>재질 (단위중량)</span></div>
+          <select id="u-soil-type">
+            <option value="2.4" selected>철근콘크리트 (2.40 t/㎥)</option>
+            <option value="2.3">무근콘크리트 (2.30 t/㎥)</option>
+            <option value="2.35">아스콘 (2.35 t/㎥)</option>
+            <option value="1.8">일반 토사·흙 (1.80 t/㎥)</option>
+            <option value="1.65">자갈·쇄석 (1.65 t/㎥)</option>
+            <option value="1.6">모래 (1.60 t/㎥)</option>
+            <option value="7.85">강재·철판 (7.85 t/㎥)</option>
+          </select>
+        </label>
+        <label class="field"><div class="k"><span>부피 (루베 · ㎥)</span></div><input type="number" id="u-vol" value="10" step="any" inputmode="decimal"></label>
+        <label class="field"><div class="k"><span>중량 (톤 · ton)</span></div><input type="number" id="u-ton" step="any" inputmode="decimal"></label>
+        <div class="ures">
+          <div class="urow"><span>레미콘 믹서 1대(6㎥) 기준</span><b><span id="u-mix">1.67</span><small>대</small></b></div>
+          <div class="urow"><span>25톤 덤프(25 t) 기준</span><b><span id="u-dump">0.96</span><small>대</small></b></div>
+          <div class="urow"><span>적용 단위중량</span><span id="u-soil-d" class="ubadge amber">2.40 t/㎥</span></div>
+        </div>
+        <p class="uhint">※ 1루베(㎥) = 1,000 L. 톤 환산은 재질의 단위중량에 따라 달라집니다(함수율·다짐 상태에 따라 ±10% 차이).</p>
+      </div>
+
+      <!-- 12. 철근 규격별 중량 -->
+      <div class="card" data-cat="const">
+        <h2>철근 규격별 중량 <span class="sub">D10~D35 · kg/m</span></h2>
+        <label class="field"><div class="k"><span>규격 (KS D 3504 이형철근)</span></div>
+          <select id="u-rebar">
+            <option value="0.560">D10 (0.560 kg/m)</option>
+            <option value="0.995">D13 (0.995 kg/m)</option>
+            <option value="1.560" selected>D16 (1.560 kg/m)</option>
+            <option value="2.250">D19 (2.250 kg/m)</option>
+            <option value="3.040">D22 (3.040 kg/m)</option>
+            <option value="3.980">D25 (3.980 kg/m)</option>
+            <option value="5.040">D29 (5.040 kg/m)</option>
+            <option value="6.230">D32 (6.230 kg/m)</option>
+            <option value="7.510">D35 (7.510 kg/m)</option>
+          </select>
+        </label>
+        <div class="row" style="flex-wrap:nowrap;gap:8px;margin-bottom:4px">
+          <label class="field" style="flex:1;min-width:0;margin:0"><div class="k"><span>1본 길이 (m)</span></div><input type="number" id="u-rebar-len" value="8" step="any" inputmode="decimal"></label>
+          <label class="field" style="flex:1;min-width:0;margin:0"><div class="k"><span>수량 (본)</span></div><input type="number" id="u-rebar-qty" value="100" step="any" inputmode="decimal"></label>
+        </div>
+        <div class="ures">
+          <div class="urow"><span>총 길이</span><b><span id="u-rebar-tl">800</span><small>m</small></b></div>
+          <div class="urow"><span>총 중량</span><b><span id="u-rebar-kg">1,248</span><small>kg</small></b></div>
+          <div class="urow"><span>총 중량</span><b><span id="u-rebar-ton">1.248</span><small>ton</small></b></div>
+          <div class="urow"><span>단위중량</span><span id="u-rebar-unit" class="ubadge blue">1.560 kg/m</span></div>
+        </div>
+        <p class="uhint">※ 이형철근 단위중량은 KS D 3504 표준값입니다. 실제 입고 중량은 제강사·제조 편차로 1~3% 다를 수 있습니다.</p>
+      </div>
+
+      <!-- 13. 경사 · 구배 · 각도 -->
+      <div class="card" data-cat="const">
+        <h2>경사·구배·각도 <span class="sub">% · ° · ‰ · 1:N</span></h2>
+        <label class="field"><div class="k"><span>백분율 구배 (%)</span></div><input type="number" id="u-sl-pct" value="2" step="any" inputmode="decimal"></label>
+        <label class="field"><div class="k"><span>각도 (°)</span></div><input type="number" id="u-sl-deg" step="any" inputmode="decimal"></label>
+        <label class="field"><div class="k"><span>퍼밀 (‰ · 천분율)</span></div><input type="number" id="u-sl-per" step="any" inputmode="decimal"></label>
+        <label class="field"><div class="k"><span>비탈면 구배 (1 : N)</span></div><input type="text" id="u-sl-ratio" placeholder="예: 1:1.5"></label>
+        <p class="uhint">※ 도로 종단구배는 %, 배수 구배는 ‰, 비탈면은 1:N으로 적습니다. 한 칸만 고치면 나머지 세 칸이 함께 바뀝니다.</p>
+      </div>
+
+      <!-- 14. 현장 척관법 · 목재 재적 -->
+      <div class="card" data-cat="const">
+        <h2>현장 척관법·목재 재적 <span class="sub">자 · 치 · 푼 · 사이</span></h2>
+        <div data-grp="chuck">
+          <label class="field"><div class="k"><span>밀리미터 (mm)</span></div><input type="number" id="u-ch-mm" step="any" inputmode="decimal" data-k="1"></label>
+          <label class="field"><div class="k"><span>미터 (m)</span></div><input type="number" id="u-ch-m" step="any" inputmode="decimal" data-k="1000"></label>
+          <label class="field"><div class="k"><span>자 (척 · 303.03 mm)</span></div><input type="number" id="u-ch-ja" value="1" step="any" inputmode="decimal" data-k="303.030303" data-init="1"></label>
+          <label class="field"><div class="k"><span>치 (寸 · 30.303 mm)</span></div><input type="number" id="u-ch-chi" step="any" inputmode="decimal" data-k="30.3030303"></label>
+          <label class="field"><div class="k"><span>푼 (分 · 3.0303 mm)</span></div><input type="number" id="u-ch-pun" step="any" inputmode="decimal" data-k="3.03030303"></label>
+          <label class="field"><div class="k"><span>간 (間 · 1,818.18 mm)</span></div><input type="number" id="u-ch-gan" step="any" inputmode="decimal" data-k="1818.181818"></label>
+        </div>
+        <div class="divider"></div>
+        <div data-grp="sae">
+          <label class="field"><div class="k"><span>목재 재적 (사이 · 才)</span></div><input type="number" id="u-sae" value="1" step="any" inputmode="decimal" data-k="0.0033391806" data-init="1"></label>
+          <label class="field"><div class="k"><span>세제곱미터 (㎥)</span></div><input type="number" id="u-sae-m3" step="any" inputmode="decimal" data-k="1"></label>
+        </div>
+        <p class="uhint">※ 1자 = 10/33 m(약 303 mm) = 10치 = 100푼. 1사이(才) = 1치 × 1치 × 12자 ≈ 0.00334 ㎥ (1 ㎥ ≈ 299.5 사이).</p>
+      </div>
+
+      <!-- 15. 유량 · 배수 · 펌프 -->
+      <div class="card" data-cat="const" data-grp="flow">
+        <h2>유량·배수·펌프 <span class="sub">㎥/min · L/s · GPM</span></h2>
+        <label class="field"><div class="k"><span>분당 유량 (㎥/min · CMM)</span></div><input type="number" id="u-cmm" value="1" step="any" inputmode="decimal" data-k="1" data-init="1"></label>
+        <label class="field"><div class="k"><span>시간당 유량 (㎥/hr · CMH)</span></div><input type="number" id="u-cmh" step="any" inputmode="decimal" data-k="0.0166666667"></label>
+        <label class="field"><div class="k"><span>분당 리터 (L/min · LPM)</span></div><input type="number" id="u-lpm" step="any" inputmode="decimal" data-k="0.001"></label>
+        <label class="field"><div class="k"><span>초당 리터 (L/s)</span></div><input type="number" id="u-lps" step="any" inputmode="decimal" data-k="0.06"></label>
+        <label class="field"><div class="k"><span>미국 갤런/분 (US GPM)</span></div><input type="number" id="u-gpm" step="any" inputmode="decimal" data-k="0.003785411784"></label>
+        <p class="uhint">※ 펌프 사양은 ㎥/min(CMM)나 L/min, 배수 설계는 ㎥/hr(CMH)나 L/s, 수입 장비는 GPM으로 적힙니다. 1 ㎥/min = 60 ㎥/hr = 16.67 L/s.</p>
+      </div>
+
+      <!-- 16. 동력 · 마력 · 냉동톤 -->
+      <div class="card" data-cat="const" data-grp="power">
+        <h2>동력·마력·냉동톤 <span class="sub">kW · PS · HP · USRT</span></h2>
+        <label class="field"><div class="k"><span>킬로와트 (kW)</span></div><input type="number" id="u-kw" value="10" step="any" inputmode="decimal" data-k="1" data-init="1"></label>
+        <label class="field"><div class="k"><span>미터마력 (PS · 0.7355 kW)</span></div><input type="number" id="u-ps" step="any" inputmode="decimal" data-k="0.73549875"></label>
+        <label class="field"><div class="k"><span>영국마력 (HP · 0.7457 kW)</span></div><input type="number" id="u-hp" step="any" inputmode="decimal" data-k="0.74569987"></label>
+        <label class="field"><div class="k"><span>열량 (kcal/h · 860.4 kcal/h = 1 kW)</span></div><input type="number" id="u-kcalh" step="any" inputmode="decimal" data-k="0.001162222"></label>
+        <label class="field"><div class="k"><span>냉동톤 (USRT · 3.517 kW)</span></div><input type="number" id="u-usrt" step="any" inputmode="decimal" data-k="3.51685284"></label>
+        <p class="uhint">※ 국산 장비는 PS, 수입·미국 장비는 HP로 표기합니다(1 HP ≈ 1.014 PS). 냉동기는 USRT(=3,024 kcal/h)로 부릅니다.</p>
       </div>
 
     </div>
@@ -4646,6 +4766,123 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       rng.textContent = hit[2] + ' m/s';
     }
 
+    /* 10. 콘크리트 강도·지내력: data-grp="conc" 로 처리 */
+
+    /* 11. 토공·골재 루베 ↔ 톤 (재질 단위중량) */
+    function bindSoil() {
+      var sel = $('#u-soil-type'), vol = $('#u-vol'), ton = $('#u-ton');
+      if (!sel || !vol || !ton) return;
+      var mix = $('#u-mix'), dump = $('#u-dump'), dlab = $('#u-soil-d');
+      function dens() { return parseFloat(sel.value) || 0; }
+      function paint(v, t) {
+        if (dlab) dlab.textContent = dens().toFixed(2) + ' t/㎥';
+        if (mix) mix.textContent = isNaN(v) ? '—' : comma(v / 6, 2);
+        if (dump) dump.textContent = isNaN(t) ? '—' : comma(t / 25, 2);
+      }
+      function fromVol() {
+        var v = parseFloat(vol.value);
+        var t = isNaN(v) ? NaN : v * dens();
+        ton.value = isNaN(t) ? '' : fmt(t);
+        paint(v, t);
+      }
+      function fromTon() {
+        var t = parseFloat(ton.value);
+        var v = (isNaN(t) || !dens()) ? NaN : t / dens();
+        vol.value = isNaN(v) ? '' : fmt(v);
+        paint(v, t);
+      }
+      vol.addEventListener('input', fromVol);
+      ton.addEventListener('input', fromTon);
+      sel.addEventListener('change', function () { if (vol.value !== '') fromVol(); else fromTon(); });
+      if (vol.value !== '') fromVol(); else fromTon();
+    }
+
+    /* 12. 철근 규격별 중량 */
+    function bindRebar() {
+      var sel = $('#u-rebar'), len = $('#u-rebar-len'), qty = $('#u-rebar-qty');
+      if (!sel || !len || !qty) return;
+      var tl = $('#u-rebar-tl'), kg = $('#u-rebar-kg'), tn = $('#u-rebar-ton'), unit = $('#u-rebar-unit');
+      function calc() {
+        var u = parseFloat(sel.value) || 0;
+        var L = parseFloat(len.value), n = parseFloat(qty.value);
+        var tot = (isNaN(L) || isNaN(n) || L < 0 || n < 0) ? NaN : L * n;
+        var w = isNaN(tot) ? NaN : tot * u;
+        if (tl) tl.textContent = isNaN(tot) ? '—' : comma(tot, 2);
+        if (kg) kg.textContent = isNaN(w) ? '—' : comma(w, 1);
+        if (tn) tn.textContent = isNaN(w) ? '—' : comma(w / 1000, 3);
+        if (unit) unit.textContent = u.toFixed(3) + ' kg/m';
+      }
+      sel.addEventListener('change', calc);
+      len.addEventListener('input', calc);
+      qty.addEventListener('input', calc);
+      calc();
+    }
+
+    /* 13. 경사·구배·각도 4방향 연동 */
+    function bindSlope() {
+      var pct = $('#u-sl-pct'), deg = $('#u-sl-deg'), per = $('#u-sl-per'), rat = $('#u-sl-ratio');
+      if (!pct || !deg || !per || !rat) return;
+      function put(el, v) { el.value = (v === null || !isFinite(v)) ? '' : fmt(v); }
+      function ratioText(p) { return p > 0 ? '1:' + fmt(100 / p) : '1:∞'; }
+      function clearOthers() { put(deg, null); put(per, null); rat.value = ''; }
+      pct.addEventListener('input', function () {
+        var p = parseFloat(pct.value);
+        if (isNaN(p) || p < 0) { clearOthers(); return; }
+        put(deg, Math.atan(p / 100) * 180 / Math.PI);
+        put(per, p * 10);
+        rat.value = p > 0 ? ratioText(p) : '';
+      });
+      deg.addEventListener('input', function () {
+        var d = parseFloat(deg.value);
+        if (isNaN(d) || d < 0 || d >= 90) { put(pct, null); put(per, null); rat.value = ''; return; }
+        var p = Math.tan(d * Math.PI / 180) * 100;
+        put(pct, p); put(per, p * 10); rat.value = p > 0 ? ratioText(p) : '';
+      });
+      per.addEventListener('input', function () {
+        var m = parseFloat(per.value);
+        if (isNaN(m) || m < 0) { put(pct, null); put(deg, null); rat.value = ''; return; }
+        var p = m / 10;
+        put(pct, p); put(deg, Math.atan(p / 100) * 180 / Math.PI); rat.value = p > 0 ? ratioText(p) : '';
+      });
+      function parseN(s) {
+        s = (s || '').trim();
+        if (!s) return NaN;
+        var m = s.match(/(\d+(?:\.\d+)?)\s*$/);
+        return m ? parseFloat(m[1]) : NaN;
+      }
+      rat.addEventListener('input', function () {
+        var n = parseN(rat.value);
+        if (isNaN(n) || n <= 0) { put(pct, null); put(deg, null); put(per, null); return; }
+        var p = 100 / n;
+        put(pct, p); put(deg, Math.atan(p / 100) * 180 / Math.PI); put(per, p * 10);
+      });
+      var p0 = parseFloat(pct.value);
+      if (!isNaN(p0)) {
+        put(deg, Math.atan(p0 / 100) * 180 / Math.PI);
+        put(per, p0 * 10);
+        rat.value = p0 > 0 ? ratioText(p0) : '';
+      }
+    }
+
+    /* 카테고리 필터 (전체 / 항만·해상 / 건설·토목) */
+    function bindFilter() {
+      var box = $('#unit-filter');
+      if (!box) return;
+      var cards = $$('#screen-unit .unitgrid > .card');
+      var btns = $$('button[data-cat]', box);
+      if (!btns.length) return;
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var c = b.getAttribute('data-cat');
+          btns.forEach(function (x) { x.classList.toggle('on', x === b); });
+          cards.forEach(function (card) {
+            var k = card.getAttribute('data-cat') || 'port';
+            card.style.display = (c === 'all' || k === c || k === 'both') ? '' : 'none';
+          });
+        });
+      });
+    }
+
     function init() {
       bindShip();
       bindFreight();
@@ -4657,6 +4894,15 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       bindGroup('force');
       bindGroup('pres');
       bindGroup('area');
+      bindGroup('conc');
+      bindSoil();
+      bindRebar();
+      bindSlope();
+      bindGroup('chuck');
+      bindGroup('sae');
+      bindGroup('flow');
+      bindGroup('power');
+      bindFilter();
     }
     return { init: init };
   })();
