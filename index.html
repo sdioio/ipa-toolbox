@@ -6231,9 +6231,12 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         if (a.adj !== 100) extra.push({ k: '요율 조정', v: a.adj + '%', badge: true, cls: 'blue' });
         var r = baseRows(S.won, rate, { rateText: base.rate.toFixed(3) + '%' }, extra.length ? extra : null);
         title = '별표4 건축설계 · 제' + a.type + '종 ' + BOOK_LABEL[a.book];
-        note = '※ ' + base.note + '. ' + title + ' 요율에 ' +
-          (pct !== 100 ? '단계 비율 ' + pct + '%, ' : '') +
-          (a.adj !== 100 ? '조정 ' + a.adj + '%, ' : '') + '를 반영했습니다. 5천만원 미만은 5천만원 구간 요율을 적용합니다.';
+        var parts = [];
+        if (pct !== 100) parts.push('단계 비율 ' + pct + '%');
+        if (a.adj !== 100) parts.push('조정 ' + a.adj + '%');
+        note = '※ ' + base.note + '. ' + title + ' 요율' +
+          (parts.length ? '에 ' + parts.join(', ') + '를 반영했습니다.' : '을 적용했습니다.') +
+          ' 5천만원 미만은 5천만원 구간 요율을 적용합니다.';
         render({
           head: '건축설계 대가 (부가세 포함)', total: r.total,
           sub: '공급가액 ' + money(r.supply) + ' + 부가세 ' + money(r.vat),
@@ -6564,6 +6567,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   })();
 
   window.__toolbox.fee = FeeTool;
+
 
 
 
