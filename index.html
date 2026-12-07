@@ -356,6 +356,7 @@ details.holbox[open] summary:before{content:'\25BE'}
 /* ---------- 대가기준계산 (#fee) ---------- */
 .fee-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 3px 14px}
 .fee-tabs .chip.sel{flex:none;padding:9px 10px;font-size:12px}
+@media(max-width:420px){.fee-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.fee-tabs .chip.sel{flex:none;width:100%;justify-content:center;padding:9px 3px;font-size:12px;letter-spacing:-.3px}}
 .fee-big{background:linear-gradient(135deg,#0D3B6E 0%,#1868B3 100%);color:#fff;border-radius:14px;padding:14px 16px 15px;box-shadow:0 6px 18px rgba(16,63,115,.18)}
 .fee-big .l{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.82)}
 .fee-big .v{font-size:25px;font-weight:850;letter-spacing:-.9px;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -367,6 +368,13 @@ details.holbox[open] summary:before{content:'\25BE'}
 .costrow b{font-size:12.5px;color:var(--dark)}
 .costrow input{padding:9px 7px;font-size:14px;text-align:right;border-radius:9px}
 @media(max-width:359px){.costhead,.costrow{grid-template-columns:38px 1fr 1fr 1.2fr;gap:4px}}
+.acadhead{display:grid;grid-template-columns:58px 1fr 1fr 1.05fr 1.6fr;gap:5px;font-size:9.5px;font-weight:700;color:var(--sub);margin-bottom:6px;line-height:1.25}
+.acadhead span:not(:first-child){text-align:right}
+.acadrow{display:grid;grid-template-columns:58px 1fr 1fr 1.05fr 1.6fr;gap:5px;align-items:center;margin-bottom:7px}
+.acadrow b{font-size:11px;font-weight:700;color:var(--dark);line-height:1.2;letter-spacing:-.2px}
+.acadrow input{padding:9px 4px;font-size:13px;text-align:right;border-radius:9px;font-variant-numeric:tabular-nums}
+#fy-over:disabled{background:#EEF3F8;color:var(--sub)}
+@media(max-width:359px){.acadhead,.acadrow{grid-template-columns:50px 1fr 1fr 1fr 1.5fr;gap:4px}.acadrow b{font-size:10px}.acadrow input{font-size:12px;padding:8px 3px}}
 /* ---------- IPA 사규검색 (#rules) ---------- */
 .rl-search{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:12;background:var(--bg);margin:-14px -14px 6px;padding:8px 14px 9px;border-bottom:1px solid rgba(24,104,179,.10)}
 .rl-inputbox{position:relative;display:flex;align-items:center}
@@ -1800,7 +1808,7 @@ details.holbox[open] summary:before{content:'\25BE'}
 <section id="screen-fee" class="screen tool">
   <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>대가기준계산</h1></nav>
   <div class="wrap">
-    <p class="hint" style="margin:0 3px 12px">건설공사 발주 때 설계·감리 대가를 고시 요율로 계산합니다. 모든 요율은 <b>공사비(부가세·용지비·보상비·법률수속비 제외)</b> 기준이고, 표에 없는 구간은 고시의 직선보간법으로 계산합니다.</p>
+    <p class="hint" id="fee-intro" style="margin:0 3px 12px">건설공사 발주 때 설계·감리 대가를 고시 요율로 계산합니다. 모든 요율은 <b>공사비(부가세·용지비·보상비·법률수속비 제외)</b> 기준이고, 표에 없는 구간은 고시의 직선보간법으로 계산합니다.</p>
 
     <div class="row fee-tabs" id="fee-tabs">
       <button type="button" class="chip sel on" data-tab="arch">건축사</button>
@@ -1808,6 +1816,7 @@ details.holbox[open] summary:before{content:'\25BE'}
       <button type="button" class="chip sel" data-tab="elec">전기</button>
       <button type="button" class="chip sel" data-tab="comm">통신·소방</button>
       <button type="button" class="chip sel" data-tab="cost">실비정액</button>
+      <button type="button" class="chip sel" data-tab="acad">학술연구</button>
     </div>
 
     <div class="card" id="fee-amount-card">
@@ -2008,12 +2017,67 @@ details.holbox[open] summary:before{content:'\25BE'}
       </div>
     </div>
 
+    <!-- ===== 탭 6. 학술연구용역 ===== -->
+    <div id="fee-panel-acad" class="hidden">
+      <div class="card">
+        <h2>학술연구용역 <span class="sub">예정가격작성기준 제4절</span></h2>
+        <p class="hint" style="margin:0 0 12px">근거: 기획재정부 계약예규 「예정가격작성기준」 제4절(학술연구용역 원가계산) · 별표5(2026년 인건비 기준단가, 물가상승률 2.1% 반영)</p>
+        <label class="field">
+          <div class="k"><span>용역 유형</span></div>
+          <div class="seg" id="fy-type"><button type="button" data-v="out" class="on">위탁형 용역</button><button type="button" data-v="joint">공동연구형·자문형</button></div>
+          <p class="note">공동연구형·자문형은 제24조에 따라 일반관리비를 계상하지 않습니다(0% 고정). 경비도 최소 필요항목만 계상합니다.</p>
+        </label>
+      </div>
+      <div class="card">
+        <h2>인건비 <span class="sub">인원 × 개월 × 기준단가 × (참여율÷50)</span></h2>
+        <div class="acadhead"><span>등급</span><span>인원</span><span>개월</span><span>참여율%</span><span>기준단가(원/월)</span></div>
+        <div class="acadrow"><b>책임연구원</b><input type="number" id="fy-n-res" value="1" min="0" step="any" inputmode="decimal" aria-label="책임연구원 인원"><input type="number" id="fy-m-res" value="3" min="0" step="any" inputmode="decimal" aria-label="책임연구원 개월"><input type="number" id="fy-r-res" value="50" min="0" max="100" step="any" inputmode="decimal" aria-label="책임연구원 참여율"><input type="number" id="fy-p-res" value="3783728" min="0" step="any" inputmode="decimal" aria-label="책임연구원 기준단가"></div>
+        <div class="acadrow"><b>연구원</b><input type="number" id="fy-n-rsv" value="1" min="0" step="any" inputmode="decimal" aria-label="연구원 인원"><input type="number" id="fy-m-rsv" value="3" min="0" step="any" inputmode="decimal" aria-label="연구원 개월"><input type="number" id="fy-r-rsv" value="50" min="0" max="100" step="any" inputmode="decimal" aria-label="연구원 참여율"><input type="number" id="fy-p-rsv" value="2901312" min="0" step="any" inputmode="decimal" aria-label="연구원 기준단가"></div>
+        <div class="acadrow"><b>연구보조원</b><input type="number" id="fy-n-ast" value="1" min="0" step="any" inputmode="decimal" aria-label="연구보조원 인원"><input type="number" id="fy-m-ast" value="3" min="0" step="any" inputmode="decimal" aria-label="연구보조원 개월"><input type="number" id="fy-r-ast" value="50" min="0" max="100" step="any" inputmode="decimal" aria-label="연구보조원 참여율"><input type="number" id="fy-p-ast" value="1939429" min="0" step="any" inputmode="decimal" aria-label="연구보조원 기준단가"></div>
+        <div class="acadrow"><b>보조원</b><input type="number" id="fy-n-sup" value="0" min="0" step="any" inputmode="decimal" aria-label="보조원 인원"><input type="number" id="fy-m-sup" value="3" min="0" step="any" inputmode="decimal" aria-label="보조원 개월"><input type="number" id="fy-r-sup" value="50" min="0" max="100" step="any" inputmode="decimal" aria-label="보조원 참여율"><input type="number" id="fy-p-sup" value="1454621" min="0" step="any" inputmode="decimal" aria-label="보조원 기준단가"></div>
+        <p class="hint">※ 2026년 기준단가는 <b>1개월 22일·참여율 50%</b> 기준이므로 (참여율 ÷ 50%)로 자동 환산됩니다. 50% → ×1.0, 100% → ×2.0, 30% → ×0.6. 기준단가는 직접 고칠 수 있습니다(별표5, ’26년).</p>
+      </div>
+      <div class="card">
+        <h2>상여금·퇴직급여충당금 <span class="sub">선택</span></h2>
+        <label class="field">
+          <div class="k"><span>상여금 (연 %)</span></div>
+          <input type="number" id="fy-bonus" value="0" min="0" max="400" step="any" inputmode="decimal">
+          <p class="note">기준단가의 연 400%를 넘을 수 없습니다(제26조①). 기본인건비 × 연%÷1200으로 가산하며, 400%면 기본인건비의 1/3입니다.</p>
+        </label>
+        <label class="checkrow"><input type="checkbox" id="fy-sev"><span>퇴직급여충당금 계상</span><span class="hint">기본인건비 × 1/12</span></label>
+      </div>
+      <div class="card">
+        <h2>경비·일반관리비·이윤·부가가치세</h2>
+        <label class="field">
+          <div class="k"><span>경비 (원)</span></div>
+          <input type="number" id="fy-cost" value="0" min="0" step="any" inputmode="decimal">
+          <p class="note">여비·유인물비·전산처리비·시약 및 연구용 재료비·회의비·임차료·교통통신비·감가상각비를 합산해 넣으세요(제27조).</p>
+        </label>
+        <label class="field">
+          <div class="k"><span>일반관리비율 (%)</span><b id="fy-over-lock" class="hidden">0% 고정</b></div>
+          <input type="number" id="fy-over" value="6" min="0" max="6" step="any" inputmode="decimal">
+          <p class="note">상한 6%(국가계약법 시행규칙 제8조①). (인건비+경비)에 적용합니다.</p>
+        </label>
+        <label class="field">
+          <div class="k"><span>이윤율 (%)</span></div>
+          <input type="number" id="fy-profit" value="10" min="0" max="10" step="any" inputmode="decimal">
+          <p class="note">상한 10%(시행규칙 제8조②). (인건비+경비+일반관리비)에 적용합니다. 비영리법인·산학협력단은 0%로 두는 경우가 많습니다.</p>
+        </label>
+        <div class="divider"></div>
+        <label class="field" style="margin-bottom:0">
+          <div class="k"><span>부가가치세</span></div>
+          <div class="seg" id="fy-vat" style="margin-bottom:0"><button type="button" data-v="tax" class="on">과세 10%</button><button type="button" data-v="free">면세 0%</button></div>
+          <p class="note">학술·기술 연구단체가 실비 또는 무상으로 공급하는 용역 등 부가가치세법 제26조 면세 요건에 해당하면 면세로 두세요.</p>
+        </label>
+      </div>
+    </div>
+
     <div class="card hidden" id="fee-result">
       <h2 id="fee-result-title">계산 결과</h2>
       <div id="fee-result-body"></div>
     </div>
 
-    <p class="hint" style="margin:6px 4px 0">※ 이 계산기는 고시 요율표를 그대로 옮긴 참고용입니다. 실제 발주·계약 금액은 발주기관 협의, 특수조건, 최신 고시 개정 여부를 확인해 정하세요.</p>
+    <p class="hint" style="margin:6px 4px 0">※ 이 계산기는 고시 요율표와 계약예규 기준을 그대로 옮긴 참고용입니다. 실제 발주·계약 금액은 발주기관 협의, 특수조건, 최신 고시 개정 여부를 확인해 정하세요.</p>
   </div>
 </section>
 
@@ -6301,7 +6365,8 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       arch: { work: 'design', type: '2', book: 'mid', permit: 'permit', split: 'one', stage: 'all', adj: 100 },
       eng: { field: 'road', task: 'final', adj: 100 },
       elec: { task: 'final', adj: 100, mon: 'normal', wage: 311965, days: 20.3 },
-      comm: { group: '2', task: 'final', adj: 100 }
+      comm: { group: '2', task: 'final', adj: 100 },
+      acad: { type: 'out', vat: 'tax', locked: false, saved: 6 }
     };
 
     /* ---------- 결과 렌더 ---------- */
@@ -6574,6 +6639,96 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       });
     }
 
+    /* ---------- 탭 6. 학술연구용역 ---------- */
+    var ACAD_GRADES = [
+      { key: 'res', name: '책임연구원' },
+      { key: 'rsv', name: '연구원' },
+      { key: 'ast', name: '연구보조원' },
+      { key: 'sup', name: '보조원' }
+    ];
+    function acadN(id) { var el = $(id); return el ? (Number(el.value) || 0) : 0; }
+
+    function calcAcad() {
+      var joint = S.acad.type === 'joint';
+      var base = 0, lines = [];
+      ACAD_GRADES.forEach(function (g) {
+        var people = acadN('#fy-n-' + g.key), months = acadN('#fy-m-' + g.key),
+          rate = acadN('#fy-r-' + g.key), price = acadN('#fy-p-' + g.key);
+        var amt = Math.round(people * months * price * (rate / 50));
+        base += amt;
+        lines.push({ name: g.name, people: people, months: months, rate: rate, price: price, amt: amt });
+      });
+      var bonusRate = clamp(acadN('#fy-bonus'), 0, 400);
+      var bonus = Math.round(base * bonusRate / 1200);
+      var sevBox = $('#fy-sev');
+      var sev = (sevBox && sevBox.checked) ? Math.round(base / 12) : 0;
+      var labor = base + bonus + sev;
+      var cost = Math.max(0, acadN('#fy-cost'));
+      var overRate = joint ? 0 : clamp(acadN('#fy-over'), 0, 6);
+      var profitRate = clamp(acadN('#fy-profit'), 0, 10);
+      var over = Math.round((labor + cost) * overRate / 100);
+      var profit = Math.round((labor + cost + over) * profitRate / 100);
+      var supply = labor + cost + over + profit;
+      var free = S.acad.vat === 'free';
+      var vat = free ? 0 : Math.round(supply * 0.1);
+      var total = supply + vat;
+
+      if (!(base > 0) && !(cost > 0)) { render(null); return; }
+
+      var rows = [
+        { k: '용역 유형', v: joint ? '공동연구형·자문형' : '위탁형', badge: true, cls: joint ? 'amber' : 'blue' },
+        { k: '인건비', v: money(labor) },
+        { k: '경비', v: money(cost) },
+        { k: '일반관리비 (' + fmtNum(overRate) + '%)', v: money(over) },
+        { k: '이윤 (' + fmtNum(profitRate) + '%)', v: money(profit) },
+        { k: '공급가액 (소계)', v: money(supply) },
+        { k: '부가가치세 ' + (free ? '(면세)' : '(10%)'), v: money(vat) }
+      ];
+
+      function trow(k, v) {
+        return '<tr><td>' + k + '</td><td style="text-align:right">' + fmtInt(v) + '</td></tr>';
+      }
+      var table = '<table class="hol" style="font-size:12.5px;margin-top:12px">' +
+        '<tr><th>원가계산서</th><th style="text-align:right">금액(원)</th></tr>' +
+        trow('1. 인건비', labor);
+      if (bonus > 0) table += trow('　· 상여금 (연 ' + fmtNum(bonusRate) + '%)', bonus);
+      if (sev > 0) table += trow('　· 퇴직급여충당금', sev);
+      if (bonus > 0 || sev > 0) table += trow('　· 기본인건비', base);
+      table += trow('2. 경비', cost) +
+        trow('3. 일반관리비 (' + fmtNum(overRate) + '%)', over) +
+        trow('4. 이윤 (' + fmtNum(profitRate) + '%)', profit) +
+        trow('<b>소계 (공급가액)</b>', supply) +
+        trow('5. 부가가치세 ' + (free ? '(면세)' : '(10%)'), vat) +
+        '<tr><td><b>총계</b></td><td style="text-align:right"><b>' + fmtInt(total) + '</b></td></tr>' +
+        '</table>';
+
+      var table2 = '<table class="hol" style="font-size:12px;margin-top:10px">' +
+        '<tr><th>등급별 기본인건비</th><th>산출</th><th style="text-align:right">금액(원)</th></tr>';
+      lines.forEach(function (l) {
+        table2 += '<tr><td>' + l.name + '</td><td>' + fmtNum(l.people) + '인 × ' + fmtNum(l.months) +
+          '개월 × ' + fmtNum(l.rate) + '%' + (Math.abs(l.rate - 50) > 1e-9 ? ' (×' + fmtNum(Math.round(l.rate / 50 * 100) / 100) + ')' : '') + '</td>' +
+          '<td style="text-align:right">' + fmtInt(l.amt) + '</td></tr>';
+      });
+      table2 += '</table>';
+
+      var notes = ['※ 별표5 기준단가는 1개월 22일·참여율 50% 기준이므로 참여율을 50으로 나눠 환산했습니다(100% → ×2).'];
+      if (joint) notes.push('공동연구형·자문형은 제24조에 따라 일반관리비를 계상하지 않습니다.');
+      if (bonusRate >= 400) notes.push('상여금은 연 400%가 상한입니다.');
+      notes.push('참고용이며 실제 예정가격은 기관의 원가계산서 서식과 계약 조건으로 확인하세요.');
+
+      render({
+        head: '학술연구용역 예정가격 (부가세 ' + (free ? '면세' : '포함') + ')',
+        total: total,
+        sub: '공급가액 ' + money(supply) + ' + 부가세 ' + money(vat),
+        basis: '예정가격작성기준 제4절 · 별표5(2026년 기준단가)',
+        rows: rows, table: table + table2,
+        note: notes.join(' '),
+        copyExtra: lines.filter(function (l) { return l.amt > 0; }).map(function (l) {
+          return l.name + ': ' + fmtNum(l.people) + '인 × ' + fmtNum(l.months) + '개월 × ' + fmtNum(l.rate) + '% = ' + money(l.amt);
+        })
+      });
+    }
+
     /* ---------- 공사비 입력 ---------- */
     function syncAmount() {
       var inp = $('#fee-amount'), lbl = $('#fee-amt-label'), out = $('#fee-amt-won');
@@ -6589,16 +6744,34 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       else if (S.tab === 'eng') calcEng();
       else if (S.tab === 'elec') calcElec();
       else if (S.tab === 'comm') calcComm();
+      else if (S.tab === 'acad') calcAcad();
       else calcCost();
+    }
+
+    var FEE_INTRO_DEFAULT = '';
+    var FEE_INTRO_ACAD = '학술연구용역 예정가격을 계약예규 원가계산 방식(인건비·경비·일반관리비·이윤)으로 계산합니다. 별표5 기준단가는 <b>1개월 22일·참여율 50%</b> 기준입니다.';
+
+    function syncAcadOver() {
+      var over = $('#fy-over'), lock = $('#fy-over-lock');
+      if (!over) return;
+      if (S.acad.type === 'joint') {
+        if (!S.acad.locked) { S.acad.saved = Number(over.value) || 0; S.acad.locked = true; }
+        over.value = 0; over.disabled = true; show(lock, true);
+      } else {
+        if (S.acad.locked) { over.value = S.acad.saved; S.acad.locked = false; }
+        over.disabled = false; show(lock, false);
+      }
     }
 
     function setTab(tab) {
       S.tab = tab;
       $$('#fee-tabs .chip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
-      ['arch', 'eng', 'elec', 'comm', 'cost'].forEach(function (t) {
+      ['arch', 'eng', 'elec', 'comm', 'cost', 'acad'].forEach(function (t) {
         show($('#fee-panel-' + t), t === tab);
       });
-      show($('#fee-amount-card'), tab !== 'cost');
+      show($('#fee-amount-card'), tab !== 'cost' && tab !== 'acad');
+      var intro = $('#fee-intro');
+      if (intro) intro.innerHTML = tab === 'acad' ? FEE_INTRO_ACAD : FEE_INTRO_DEFAULT;
       recalc();
     }
 
@@ -6688,6 +6861,28 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         if (el) el.addEventListener('input', recalc);
       });
 
+      bindSeg($('#fy-type'), function (b) {
+        S.acad.type = b.getAttribute('data-v');
+        syncAcadOver();
+        recalc();
+      });
+      bindSeg($('#fy-vat'), function (b) { S.acad.vat = b.getAttribute('data-v'); recalc(); });
+      ['#fy-n-res', '#fy-m-res', '#fy-r-res', '#fy-p-res',
+        '#fy-n-rsv', '#fy-m-rsv', '#fy-r-rsv', '#fy-p-rsv',
+        '#fy-n-ast', '#fy-m-ast', '#fy-r-ast', '#fy-p-ast',
+        '#fy-n-sup', '#fy-m-sup', '#fy-r-sup', '#fy-p-sup',
+        '#fy-bonus', '#fy-cost', '#fy-over', '#fy-profit'].forEach(function (sel) {
+        var el = $(sel);
+        if (el) el.addEventListener('input', function () {
+          if (sel === '#fy-bonus' && Number(el.value) > 400) el.value = 400;
+          if (sel === '#fy-over' && Number(el.value) > 6) el.value = 6;
+          if (sel === '#fy-profit' && Number(el.value) > 10) el.value = 10;
+          recalc();
+        });
+      });
+      var fySev = $('#fy-sev'); if (fySev) fySev.addEventListener('change', recalc);
+
+      FEE_INTRO_DEFAULT = ($('#fee-intro') || {}).innerHTML || '';
       syncAmount();
       setTab('arch');
     }
