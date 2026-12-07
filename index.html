@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>툴박스 — 인천항만공사 실무 유틸리티</title>
-<meta name="description" content="사진·PDF·링크를 서버로 보내지 않고 브라우저 안에서만 처리하는 15가지 유틸리티.">
+<meta name="description" content="사진·PDF·링크를 서버로 보내지 않고 브라우저 안에서만 처리하는 17가지 유틸리티.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1868B3">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -257,18 +257,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
 .progress{height:6px;border-radius:3px;background:#E2EAF4;overflow:hidden;margin-bottom:9px}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--teal));border-radius:3px;transition:width .25s ease}
 
-/* ---------- url tool ---------- */
-.urlcard .urlhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
-.urlcard .urlhead .copybtn{margin-left:auto}
-.urlcard .urlout{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55;
-  background:#F8FAFD;border:1px solid var(--line);border-radius:10px;padding:10px 11px;word-break:break-all;
-  -webkit-user-select:all;user-select:all;max-height:126px;overflow:auto}
-.urlcard .rawline{font-size:11.5px;color:var(--faint);margin-top:8px;word-break:break-all;line-height:1.5}
-.urlcard .rawline b{font-weight:650;color:var(--sub)}
-.copybtn{width:36px;height:36px;flex:none;border-radius:10px;background:#E8EFF7;color:var(--dark);display:flex;align-items:center;justify-content:center}
-.copybtn svg{width:16px;height:16px}
-.copybtn:active{background:#D8E5F3}
-
 /* ---------- qr ---------- */
 .qrbox{background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;
   padding:14px;min-height:180px;margin-bottom:10px}
@@ -280,6 +268,47 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
 .posgrid button{height:40px;border-radius:10px;background:#F3F7FC;border:1px solid var(--line);font-size:11px;font-weight:650;color:#344054}
 .posgrid button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .posgrid button[data-pos=tile]{grid-column:1 / -1;font-size:12.5px}
+
+
+/* ---------- notice / previews ---------- */
+.notice{display:flex;gap:9px;align-items:flex-start;background:#FEF3E2;border:1px solid #F3DCAE;border-radius:11px;
+  padding:10px 12px;font-size:12px;line-height:1.5;color:#7A4B06;margin:12px 0}
+.notice svg{width:17px;height:17px;flex:none;margin-top:1px}
+.notice b{font-weight:750}
+.notice.info{background:#EBF3FB;border-color:rgba(24,104,179,.18);color:#103F73}
+.tbl-block{border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:9px;background:#F8FAFD}
+.tbl-block .tb-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.tbl-block .tb-head b{font-size:12.5px;color:var(--dark)}
+.tbl-block .tb-head .hint{font-size:11px}
+.tbl-block .tb-head .btn{margin-left:auto}
+.tblprev{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.55;
+  background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 9px;overflow:auto;max-height:160px;
+  white-space:pre;color:#14213A}
+textarea.bodybox{min-height:240px;font-size:13.5px;line-height:1.6;background:#fff}
+
+/* ---------- deadline ---------- */
+.bigdate{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 6px}
+.bigdate b{font-size:26px;font-weight:800;letter-spacing:-.8px;color:var(--dark);font-variant-numeric:tabular-nums}
+.bigdate span{font-size:14px;font-weight:750;color:var(--accent)}
+.dl-note{font-size:12px;color:var(--sub);line-height:1.55}
+.hol{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.hol th,.hol td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}
+.hol th{font-weight:700;color:var(--sub);font-size:11px}
+.hol td:first-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hol td:last-child{color:var(--faint);font-size:11px;text-align:right;white-space:nowrap}
+.hol tr:last-child td{border-bottom:0}
+details.holbox{border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin-bottom:7px;background:#F8FAFD}
+details.holbox summary{font-size:12.5px;font-weight:700;color:var(--dark);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}
+details.holbox summary::-webkit-details-marker{display:none}
+details.holbox summary:before{content:'\25B8';color:var(--accent);font-size:11px}
+details.holbox[open] summary:before{content:'\25BE'}
+.checkrow{display:flex;align-items:center;gap:9px;font-size:13px;color:#344054;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checkrow:last-child{border-bottom:0}
+.checkrow input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.checkrow .hint{margin-left:auto;font-size:11px;color:var(--faint)}
+.dd-day{margin-left:auto;text-align:right;flex:none;min-width:78px}
+.dd-day b{display:block;font-size:14px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.dd-day span{font-size:10.5px;color:var(--sub)}
 
 /* ---------- toast ---------- */
 #toast{position:fixed;left:50%;bottom:calc(26px + var(--safe-b));transform:translate(-50%,14px);
@@ -327,7 +356,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
     <header class="home-head">
       <div class="eyebrow">IPA OFFLINE TOOLBOX</div>
       <h1>툴박스</h1>
-      <p>사진·PDF·문서·항만 실무를 돕는 15가지 유틸리티. 모든 처리는 이 브라우저 안에서만 안전하게 이루어집니다.</p>
+      <p>사진·PDF·문서·기한까지 돕는 17가지 유틸리티. 모든 처리는 이 브라우저 안에서만 안전하게 이루어집니다.</p>
       <div class="badge">
         <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 1.8 3.2 3.9v3.6c0 3 2 5.4 4.8 6.7 2.8-1.3 4.8-3.7 4.8-6.7V3.9L8 1.8Z"/></svg>
         서버 전송 없음 · 오프라인 동작
@@ -340,13 +369,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="#fff"><rect x="6" y="6" width="10" height="10" rx="2.6"/><rect x="19" y="6" width="10" height="10" rx="2.6"/><rect x="32" y="6" width="10" height="10" rx="2.6"/><rect x="6" y="19" width="10" height="10" rx="2.6"/><rect x="19" y="19" width="10" height="10" rx="2.6" opacity=".5"/><rect x="32" y="19" width="10" height="10" rx="2.6"/><rect x="6" y="32" width="10" height="10" rx="2.6"/><rect x="19" y="32" width="10" height="10" rx="2.6" opacity=".5"/><rect x="32" y="32" width="10" height="10" rx="2.6"/></g></svg>
         </span>
         <span class="lbl">EXIF·모자이크</span>
-      </button>
-
-      <button class="app" data-tool="url" aria-label="URL추적제거">
-        <span class="ico" style="--c:#009B99;--c2:#006F6D">
-          <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14 8 24l9 10"/><path d="M31 14l9 10-9 10"/><path d="M27 11 21 37" opacity=".8"/></svg>
-        </span>
-        <span class="lbl">URL추적제거</span>
       </button>
 
       <button class="app" data-tool="pdf" aria-label="PDF 이미지 변환">
@@ -390,11 +412,25 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
         </span>
         <span class="lbl">사진→HWPX</span>
       </button>
+      <button class="app" data-tool="hwpxread" aria-label="한글 본문추출">
+        <span class="ico" style="--c:#103F73;--c2:#0A284B">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M11 6h16l8 8v27a1.5 1.5 0 0 1-1.5 1.5h-22A1.5 1.5 0 0 1 10 41V7.5A1.5 1.5 0 0 1 11.5 6Z" fill="#fff"/><path d="M27 6v8h8" fill="#0A284B" opacity=".35"/><g stroke="#103F73" stroke-width="2.6" stroke-linecap="round"><path d="M16 21h15"/><path d="M16 27h15"/><path d="M16 33h8"/></g><circle cx="33" cy="32" r="6" fill="#009B99"/><path d="m37.4 36.4 3.1 3.1" stroke="#009B99" stroke-width="2.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="lbl">한글 본문추출</span>
+      </button>
+
       <button class="app" data-tool="pdfedit" aria-label="PDF병합·분할">
         <span class="ico" style="--c:#1868B3;--c2:#0F4A84">
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="18" height="22" rx="3"/><rect x="22" y="18" width="18" height="22" rx="3" fill="#1868B3"/><path d="M27 29h8M31 25v8"/></svg>
         </span>
         <span class="lbl">PDF병합·분할</span>
+      </button>
+
+      <button class="app" data-tool="compress" aria-label="PDF 압축">
+        <span class="ico" style="--c:#009B99;--c2:#006F6D">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 6h16l8 8v27a1.5 1.5 0 0 1-1.5 1.5h-22A1.5 1.5 0 0 1 11 41V7.5A1.5 1.5 0 0 1 12.5 6Z" fill="#fff"/><path d="M28 6v8h8" fill="#006F6D" opacity=".35"/><g stroke="#009B99" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 17.5v6"/><path d="m21.2 20.9 2.8 2.8 2.8-2.8"/><path d="M24 30.5v6"/><path d="m21.2 33.9 2.8 2.8 2.8-2.8" opacity=".55"/></g></svg>
+        </span>
+        <span class="lbl">PDF 압축</span>
       </button>
 
       <button class="app" data-tool="mask" aria-label="개인정보마스킹">
@@ -423,6 +459,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17h28l-6-6"/><path d="M38 31H10l6 6"/></svg>
         </span>
         <span class="lbl">항만단위환산</span>
+      </button>
+
+      <button class="app" data-tool="deadline" aria-label="영업일 계산">
+        <span class="ico" style="--c:#1868B3;--c2:#103F73">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="5" fill="#fff"/><path d="M7.5 19.5h33" stroke="#1868B3" stroke-width="2.4"/><path d="M16 6.5v6M32 6.5v6" stroke="#103F73" stroke-width="3" stroke-linecap="round"/><g fill="#1868B3" opacity=".45"><rect x="13" y="24" width="5" height="5" rx="1.4"/><rect x="21.5" y="24" width="5" height="5" rx="1.4"/><rect x="13" y="32" width="5" height="5" rx="1.4"/></g><circle cx="32" cy="31.5" r="6.4" fill="#009B99"/><path d="M32 27.8v3.9l2.5 1.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="lbl">영업일 계산</span>
       </button>
 
       <button class="app" data-tool="links" aria-label="관련링크모음">
@@ -496,39 +539,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
           <button class="btn" id="exif-save-jpg">JPG로 저장</button>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 2. URL 추적 제거 ============ -->
-<section id="screen-url" class="screen tool">
-  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>URL추적제거</h1></nav>
-  <div class="wrap">
-    <div class="card">
-      <label class="field" style="margin-bottom:10px">
-        <div class="k"><span>링크 붙여넣기</span><span class="hint" id="url-count"></span></div>
-        <textarea id="url-input" placeholder="https://www.instagram.com/p/...?igsh=..." autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
-      </label>
-      <div class="row">
-        <button class="btn small" id="url-paste">붙여넣기</button>
-        <button class="btn small" id="url-clear">지우기</button>
-        <span class="hint">여러 개는 줄바꿈으로 구분</span>
-      </div>
-    </div>
-
-    <div id="url-results"></div>
-
-    <div class="card" id="url-empty">
-      <h2>예시로 해보기</h2>
-      <div class="chips" id="url-examples">
-        <button class="chip sel" data-sample="instagram">인스타그램</button>
-        <button class="chip sel" data-sample="threads">스레드</button>
-        <button class="chip sel" data-sample="coupang">쿠팡</button>
-        <button class="chip sel" data-sample="youtube">유튜브</button>
-        <button class="chip sel" data-sample="naver">네이버</button>
-        <button class="chip sel" data-sample="amazon">아마존</button>
-      </div>
-      <p class="hint" style="margin-top:12px">utm_*, fbclid, gclid, igsh, xmt, si, ref, src, lptag 등 60여 개의 추적 파라미터를 떼어냅니다. 링크를 여는 데 필요한 값(v, id, q 같은 것)은 그대로 둡니다.</p>
     </div>
   </div>
 </section>
@@ -1273,6 +1283,188 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:2px solid #fff
   </div>
 </section>
 
+
+<!-- ============ 16. PDF 압축 ============ -->
+<section id="screen-compress" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>PDF 압축</h1></nav>
+  <div class="wrap">
+    <div class="card">
+      <button type="button" class="drop" id="cz-drop">
+        <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M13 3v6h6"/></svg></span>
+        <span class="drop-t">PDF 선택</span>
+        <span class="drop-s">페이지를 이미지로 다시 그려 용량을 줄입니다</span>
+        <span class="btn primary small">PDF 가져오기</span>
+      </button>
+      <input type="file" id="cz-file" accept=".pdf,application/pdf,application/x-pdf" hidden>
+      <div class="hint" id="cz-fileinfo" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h2>압축 강도</h2>
+      <div class="seg" id="cz-level" role="radiogroup" aria-label="압축 강도">
+        <button type="button" data-v="high" role="radio" aria-checked="false">고화질</button>
+        <button type="button" data-v="standard" role="radio" aria-checked="true" class="on">표준</button>
+        <button type="button" data-v="min" role="radio" aria-checked="false">최소</button>
+      </div>
+      <p class="hint" id="cz-level-note" style="margin-bottom:12px">표준 · 150dpi · JPEG 품질 75 — 대부분의 스캔 문서에 알맞습니다.</p>
+      <div class="notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.4v.4"/><circle cx="12" cy="12" r="9.2"/></svg>
+        <div><b>결과는 이미지로 다시 만든 PDF라 텍스트 검색·복사가 안 됩니다.</b> 스캔 문서에 적합합니다. 원본 파일은 그대로 남습니다.</div>
+      </div>
+      <button class="btn primary" id="cz-run" disabled style="width:100%">압축하기</button>
+    </div>
+
+    <div class="card hidden" id="cz-progress-card">
+      <div class="progress"><i id="cz-bar"></i></div>
+      <div class="hint" id="cz-status">준비 중…</div>
+    </div>
+
+    <div class="card hidden" id="cz-result">
+      <h2>결과 <span class="sub" id="cz-result-sub"></span></h2>
+      <div class="stats">
+        <div class="stat"><div class="n" id="cz-st-orig">—</div><div class="l">원본</div></div>
+        <div class="stat"><div class="n" id="cz-st-new">—</div><div class="l">압축 후</div></div>
+        <div class="stat"><div class="n" id="cz-st-rate">—</div><div class="l">감소</div></div>
+      </div>
+      <div class="hint" id="cz-note"></div>
+      <button class="btn primary" id="cz-save" style="width:100%;margin-top:12px">압축한 PDF 저장</button>
+      <div class="row" style="margin-top:8px">
+        <button class="btn small" id="cz-again">다른 PDF</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17. 한글(HWPX) 본문·표 추출 ============ -->
+<section id="screen-hwpxread" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>한글 본문추출</h1></nav>
+  <div class="wrap">
+    <div class="card" id="hr-intro">
+      <button type="button" class="drop" id="hr-drop">
+        <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></svg></span>
+        <span class="drop-t">HWPX 문서 선택</span>
+        <span class="drop-s">본문 글과 표를 꺼내 TXT·CSV로 저장합니다</span>
+        <span class="btn primary small">문서 가져오기</span>
+      </button>
+      <input type="file" id="hr-file" accept=".hwpx,.hwp,application/hwp+zip" hidden>
+      <p class="hint" style="margin-top:10px">한글 2014 이후의 .hwpx만 됩니다. 구형 .hwp는 한글에서 <b>다른 이름으로 저장 → .hwpx</b>로 바꿔 주세요.</p>
+    </div>
+
+    <div class="card hidden" id="hr-progress-card">
+      <div class="progress"><i id="hr-bar"></i></div>
+      <div class="hint" id="hr-status">문서 여는 중…</div>
+    </div>
+
+    <div id="hr-out" class="hidden">
+      <div class="card">
+        <h2>문서 정보</h2>
+        <div class="kvrow"><span>파일</span><b id="hr-name">—</b></div>
+        <div class="kvrow"><span>크기</span><b id="hr-size">—</b></div>
+        <div class="kvrow"><span>본문</span><b id="hr-stat">—</b></div>
+        <div class="kvrow"><span>표</span><b id="hr-tblstat">—</b></div>
+      </div>
+
+      <div class="card">
+        <h2>본문 <span class="sub" id="hr-bodylen"></span></h2>
+        <textarea id="hr-body" class="bodybox" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+        <div class="row" style="margin-top:9px">
+          <button class="btn primary small" id="hr-copy">본문 복사</button>
+          <button class="btn small" id="hr-txt">TXT로 저장</button>
+          <button class="btn small" id="hr-again">다른 문서</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>표 <span class="sub" id="hr-tblcount"></span></h2>
+        <div id="hr-tables"></div>
+        <p class="hint">셀 안 줄바꿈은 CSV에서도 한 칸으로 유지됩니다. 병합된 칸은 첫 칸에만 값이 들어가고, 머리말·꼬리말·각주·메모는 추출하지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 18. 영업일 계산 ============ -->
+<section id="screen-deadline" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>영업일 계산</h1></nav>
+  <div class="wrap">
+    <div class="seg" id="dl-tabs">
+      <button type="button" data-tab="add" class="on">N영업일 뒤</button>
+      <button type="button" data-tab="sub">N영업일 전</button>
+      <button type="button" data-tab="between">사이 영업일</button>
+    </div>
+
+    <div id="dl-pane-add">
+      <div class="card">
+        <h2>시작일 + N영업일 → 기한일</h2>
+        <label class="field"><div class="k"><span>시작일</span></div><input type="date" id="dl-add-start" aria-label="시작일"></label>
+        <label class="field"><div class="k"><span>영업일 수</span></div><input type="number" id="dl-add-n" min="0" max="999" value="5" inputmode="numeric" aria-label="영업일 수"></label>
+        <button class="btn primary" id="dl-add-run" style="width:100%">계산</button>
+        <p class="hint" style="margin-top:9px">시작일 다음 영업일부터 셉니다(초일 불산입).</p>
+      </div>
+    </div>
+
+    <div id="dl-pane-sub" class="hidden">
+      <div class="card">
+        <h2>기한일 − N영업일 → 착수일</h2>
+        <label class="field"><div class="k"><span>기한일</span></div><input type="date" id="dl-sub-due" aria-label="기한일"></label>
+        <label class="field"><div class="k"><span>영업일 수</span></div><input type="number" id="dl-sub-n" min="0" max="999" value="5" inputmode="numeric" aria-label="영업일 수"></label>
+        <button class="btn primary" id="dl-sub-run" style="width:100%">계산</button>
+        <p class="hint" style="margin-top:9px">기한일 바로 앞 영업일부터 거꾸로 셉니다.</p>
+      </div>
+    </div>
+
+    <div id="dl-pane-between" class="hidden">
+      <div class="card">
+        <h2>두 날짜 사이 영업일 수</h2>
+        <label class="field"><div class="k"><span>시작일</span></div><input type="date" id="dl-btw-a" aria-label="시작일"></label>
+        <label class="field"><div class="k"><span>끝일</span></div><input type="date" id="dl-btw-b" aria-label="끝일"></label>
+        <label class="checkrow" style="border:0;padding-bottom:12px"><input type="checkbox" id="dl-btw-inc" checked><span>양끝 날짜 포함</span></label>
+        <button class="btn primary" id="dl-btw-run" style="width:100%">계산</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>계산 옵션</h2>
+      <label class="checkrow"><input type="checkbox" id="dl-sat" checked><span>토요일을 휴일로 계산</span><span class="hint">주 5일 근무</span></label>
+      <label class="checkrow"><input type="checkbox" id="dl-hol" checked><span>공휴일·대체공휴일 반영</span><span class="hint">2026–2027</span></label>
+      <label class="checkrow"><input type="checkbox" id="dl-wd" checked><span>결과에 요일 표시</span></label>
+    </div>
+
+    <div class="card hidden" id="dl-result">
+      <h2 id="dl-result-title">결과</h2>
+      <div class="bigdate"><b id="dl-result-date">—</b><span id="dl-result-wd"></span></div>
+      <div class="dl-note" id="dl-result-note"></div>
+      <div id="dl-result-facts" style="margin-top:10px"></div>
+      <div id="dl-result-hols" class="chips" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h2>D-day 목록 <span class="sub">이 브라우저에만 저장</span></h2>
+      <div class="row" style="margin-bottom:10px">
+        <input type="text" id="dl-dd-name" placeholder="이름 (예: 보조금 신청 마감)" style="flex:2;min-width:150px" aria-label="D-day 이름">
+        <input type="date" id="dl-dd-date" style="flex:1;min-width:140px" aria-label="D-day 날짜">
+        <button class="btn small primary" id="dl-dd-add">추가</button>
+      </div>
+      <div id="dl-dd-list"></div>
+      <p class="hint" style="margin-top:8px">오늘 기준 남은 날과 남은 영업일을 함께 보여 줍니다. 위 옵션이 그대로 적용됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>내장 공휴일 <span class="sub">2026–2027</span></h2>
+      <div id="dl-hollist"></div>
+      <p class="hint" style="margin-top:10px">정부가 수시로 정하는 임시공휴일은 반영되지 않습니다. 2026년 6월 3일은 전국동시지방선거일입니다.</p>
+      <div class="divider"></div>
+      <p class="hint" style="line-height:1.7">
+        <b>출처</b><br>
+        · 우주항공청 「2026년 월력요항」(2025. 6. 30.) — <a href="https://www.kasa.go.kr/prog/bbsArticle/BBSMSTR_000000000010/view.do?bbsId=B000000000010&nttId=B000000001860Pe2zT3" target="_blank" rel="noopener">kasa.go.kr</a><br>
+        · 우주항공청 「2027년 월력요항」(2026. 6. 29.) — <a href="https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431" target="_blank" rel="noopener">kasa.go.kr</a><br>
+        · 「관공서의 공휴일에 관한 규정」(대통령령 제36290호, 2026. 5. 11. 시행) — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B4%80%EA%B3%B5%EC%84%9C%EC%9D%98%EA%B3%B5%ED%9C%B4%EC%9D%BC%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%A0%95" target="_blank" rel="noopener">law.go.kr</a><br>
+        · 인사혁신처 보도자료 — 노동절·제헌절 공휴일 지정(2026. 4. 29.) — <a href="https://www.gov.kr/portal/ntnadmNews/4732472" target="_blank" rel="noopener">gov.kr</a>
+      </p>
+    </div>
+  </div>
+</section>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1572,7 +1764,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   /* =========================================================
      라우팅 / 화면 전환
   ========================================================= */
-  var TOOLS = ['exif', 'url', 'pdf', 'cmp', 'qr', 'rs', 'wm', 'hwpx', 'pdfedit', 'mask', 'rename', 'stamp', 'unit', 'links', 'parking'];
+  var TOOLS = ['exif', 'pdf', 'compress', 'cmp', 'qr', 'rs', 'wm', 'hwpx', 'hwpxread', 'pdfedit', 'mask', 'rename', 'stamp', 'unit', 'deadline', 'links', 'parking'];
 
   function route() {
     var h = String(location.hash || '').replace(/^#\/?/, '');
@@ -1605,9 +1797,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       var icon = 'data:image/png;base64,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';
       var here = location.href.split('#')[0];
       var manifest = {
-        name: '툴박스 — 15가지 유틸리티',
+        name: '툴박스 — 17가지 유틸리티',
         short_name: '툴박스',
-        description: '사진·PDF·문서·항만 실무를 브라우저 안에서만 처리하는 15가지 도구',
+        description: '사진·PDF·문서·기한을 브라우저 안에서만 처리하는 17가지 도구',
         lang: 'ko',
         start_url: here,
         scope: here.replace(/[^/]*$/, ''),
@@ -1939,280 +2131,6 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 
     return { init: init };
   })();
-
-  /* =========================================================
-     2. URL 추적 제거
-  ========================================================= */
-  var UrlTool = (function () {
-    var EXACT = {};
-    [
-      'fbclid', 'gclid', 'gclsrc', 'dclid', 'gbraid', 'wbraid', 'msclkid', 'twclid', 'ttclid', 'yclid',
-      'igshid', 'igsh', 'xmt', 'slof', 'si',
-      'ref', 'ref_src', 'ref_url', 'referrer', 'referer', 'source', 'src', 'srcid', 'share_source',
-      'mc_cid', 'mc_eid', 'mkt_tok', 'lptag', 'subid', 'sub_id', 'subid1', 'subid2',
-      '_ga', '_gl', '_gac', 'ga_source', 'ga_medium', 'ga_campaign',
-      'spm', 'scm', 'share_id', 'shareid', 'mibextid', 'rcid', '__twitter_impression',
-      'guccounter', 'guce_referrer', 'guce_referrer_sig',
-      'trk', 'trkcampaign', 'campaign_id', 'cmpid', 'cvid', 'oly_enc_id', 'oly_anon_id',
-      'wt_mc', 'wt_zmc', 'at_medium', 'at_campaign', 'at_custom1', 'at_custom2', 'at_custom3',
-      'epik', 's_kwcid', 'ef_id', 'cm_mmc', 'dm_i', 'ncid', 'cndid', 'sms_source', 'sms_click', 'mbid'
-    ].forEach(function (k) { EXACT[k.toLowerCase()] = true; });
-
-    var PREFIX = ['utm_', 'utm-', 'pk_', 'mtm_', 'hsa_', 'oly_', 'vero_', 'aff_', 'at_', 'wt_', '_hs', 'ref_', 'ga_'];
-
-    /* 사이트별로 의미가 갈리는 파라미터는 그 사이트에서만 제거 */
-    var HOST_RULES = [
-      { host: /(^|\.)youtube\.com$|(^|\.)youtu\.be$/, keys: ['si', 'pp', 'feature', 'kw'] },
-      { host: /(^|\.)threads\.(net|com)$/, keys: ['xmt', 'slof'] },
-      { host: /(^|\.)coupang\.com$/, keys: ['src', 'spec', 'addtag', 'ctag', 'lptag', 'pagetype'] },
-      { host: /(^|\.)naver\.com$|(^|\.)naver\.me$/, keys: ['fromrss', 'trackingcode', 'sm', 'where', 'napm', 'napm_ct', 'napm_ai'] },
-      { host: /(^|\.)amazon\.([a-z.]+)$/, keys: ['tag', 'linkcode', 'linkid', 'camp', 'creative', 'creativeasin', 'ascsubtag', 'pd_rd_i', 'pd_rd_r', 'pd_rd_w', 'pd_rd_wg', 'pf_rd_p', 'pf_rd_r', 'pf_rd_s', 'pf_rd_t', 'pf_rd_i', 'th', 'psc', '_encoding'] },
-      { host: /(^|\.)tiktok\.com$/, keys: ['is_from_webapp', 'sender_device', 'web_id', '_r', '_t', 'share_link_id', 'share_app_id', 'checksum'] },
-      { host: /(^|\.)(twitter|x)\.com$/, keys: ['s', 't'] },
-      { host: /(^|\.)facebook\.com$|(^|\.)fb\.com$/, keys: ['mibextid', 'rcid'] }
-    ];
-
-    function isTrack(key, host) {
-      var k = String(key || '').toLowerCase();
-      if (!k) return false;
-      if (EXACT[k] === true) return true;
-      for (var i = 0; i < PREFIX.length; i++) {
-        if (k.indexOf(PREFIX[i]) === 0) return true;
-      }
-      var h = String(host || '').toLowerCase();
-      if (h) {
-        for (var j = 0; j < HOST_RULES.length; j++) {
-          if (HOST_RULES[j].host.test(h) && HOST_RULES[j].keys.indexOf(k) >= 0) return true;
-        }
-      }
-      return false;
-    }
-
-    function cleanOne(raw) {
-      var res = { input: String(raw || '').trim(), ok: false, clean: '', removed: [], host: '', error: '', changed: false };
-      if (!res.input) return res;
-      var s = res.input.replace(/^[<«"'\s]+/, '').replace(/[>»"'\s]+$/, '');
-      var hadScheme = /^[a-z][a-z0-9+.\-]*:\/\//i.test(s);
-      var url;
-      try { url = new URL(hadScheme ? s : 'https://' + s); }
-      catch (e) { res.error = '주소를 알아볼 수 없어요'; return res; }
-      if (url.protocol !== 'http:' && url.protocol !== 'https:') { res.error = 'http · https 링크만 정리할 수 있어요'; return res; }
-      if (!url.hostname || url.hostname.indexOf('.') < 0) { res.error = '주소를 알아볼 수 없어요'; return res; }
-
-      function cleanSearch(searchStr) {
-        var out = { str: '', removed: [] };
-        if (!searchStr || searchStr === '?') return out;
-        var parts = searchStr.replace(/^\?/, '').split('&');
-        var kept = [];
-        for (var i = 0; i < parts.length; i++) {
-          var p = parts[i];
-          if (!p) continue;
-          var eq = p.indexOf('=');
-          var rawKey = eq >= 0 ? p.slice(0, eq) : p;
-          var key = rawKey;
-          try { key = decodeURIComponent(rawKey.replace(/\+/g, ' ')); } catch (e) { }
-          if (isTrack(key, url.hostname)) out.removed.push(key);
-          else kept.push(p);
-        }
-        out.str = kept.length ? '?' + kept.join('&') : '';
-        return out;
-      }
-
-      var q = cleanSearch(url.search);
-      var removed = q.removed.slice();
-
-      var hash = url.hash || '';
-      var newHash = hash;
-      if (hash.indexOf('?') >= 0) {
-        var hi = hash.indexOf('?');
-        var hq = cleanSearch(hash.slice(hi));
-        removed = removed.concat(hq.removed);
-        newHash = hash.slice(0, hi) + hq.str;
-      }
-      if (newHash === '#') newHash = '';
-
-      var clean = url.protocol + '//' + url.host + (url.pathname || '/') + q.str + newHash;
-      if (clean.slice(-1) === '?') clean = clean.slice(0, -1);
-
-      res.ok = true;
-      res.clean = clean;
-      res.host = url.hostname.replace(/^www\./, '');
-      res.removed = removed.filter(function (v, i, a) { return a.indexOf(v) === i; });
-      res.changed = clean !== res.input;
-      return res;
-    }
-
-    var E = {};
-    var timer = null;
-    var current = [];
-
-    function init() {
-      E.input = $('#url-input');
-      E.results = $('#url-results');
-      E.empty = $('#url-empty');
-      E.count = $('#url-count');
-      if (!E.input) return;
-      E.input.addEventListener('input', function () {
-        clearTimeout(timer);
-        timer = setTimeout(render, 180);
-      });
-      $('#url-clear').addEventListener('click', function () {
-        E.input.value = '';
-        render();
-        E.input.focus();
-      });
-      $('#url-paste').addEventListener('click', function () {
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          navigator.clipboard.readText().then(function (t) {
-            if (!t) { toast('클립보드가 비어 있어요'); return; }
-            E.input.value = (E.input.value ? E.input.value.replace(/\s*$/, '\n') : '') + t.trim();
-            render();
-          }).catch(function () { toast('붙여넣기를 허용해 주세요'); });
-        } else {
-          toast('길게 눌러 붙여넣어 주세요');
-        }
-      });
-      $$('#url-examples [data-sample]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          E.input.value = SAMPLES[b.getAttribute('data-sample')] || '';
-          render();
-        });
-      });
-      E.input.addEventListener('paste', function () { setTimeout(render, 30); });
-      render();
-    }
-
-    var SAMPLES = {
-      instagram: 'https://www.instagram.com/reel/C8aBcDeFgHi/?igsh=MTZ4c2V4bW5uM2F5bQ%3D%3D&utm_source=ig_web_copy_link&utm_medium=social',
-      threads: 'https://www.threads.net/@example/post/C9xYzAbCdEf?xmt=AQG0abc123def&slof=1',
-      coupang: 'https://www.coupang.com/vp/products/1234567890?itemId=987654321&vendorItemId=1122334455&src=1139000&spec=10305201&addtag=400&ctag=1234567&lptag=AF1234567&pageType=PRODUCT',
-      youtube: 'https://youtu.be/dQw4w9WgXcQ?si=AbCdEfGhIjKlMnOp&feature=share',
-      naver: 'https://blog.naver.com/example/223456789012?fromRss=true&trackingCode=rss&utm_source=naver&utm_medium=referral',
-      amazon: 'https://www.amazon.com/dp/B08N5WRWNW/ref=sr_1_1?tag=affiliate-20&linkCode=ll1&th=1&psc=1'
-    };
-
-    function copyButton(text) {
-      var b = document.createElement('button');
-      b.className = 'copybtn';
-      b.setAttribute('aria-label', '복사');
-      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>';
-      b.addEventListener('click', function () { copyText(text); });
-      return b;
-    }
-
-    function looksLikeLink(t) {
-      if (/^[a-z][a-z0-9+.\-]*:\/\//i.test(t)) return true;
-      if (/^www\.[\w\-]+/i.test(t)) return true;
-      return /^[\w\-]+(\.[\w\-]+)*\.[a-z]{2,}([\/?#]|$)/i.test(t);
-    }
-
-    function render() {
-      var raw = E.input.value || '';
-      var words = raw.split(/\s+/).filter(Boolean);
-      var tokens = words.filter(looksLikeLink);
-      var ignored = words.length - tokens.length;
-      E.count.textContent = tokens.length ? tokens.length + '개 링크' : '';
-      E.results.innerHTML = '';
-      if (!tokens.length) {
-        show(E.empty, words.length === 0);
-        current = [];
-        if (words.length) {
-          var warn = document.createElement('div');
-          warn.className = 'card urlcard';
-          var h = document.createElement('div');
-          h.className = 'urlhead';
-          h.appendChild(chip('링크를 찾지 못했어요', 'red'));
-          var p = document.createElement('div');
-          p.className = 'hint';
-          p.textContent = 'http로 시작하는 주소나 example.com 같은 주소를 붙여넣어 주세요.';
-          warn.appendChild(h); warn.appendChild(p);
-          E.results.appendChild(warn);
-        }
-        return;
-      }
-      show(E.empty, false);
-      current = tokens.map(cleanOne);
-
-      if (tokens.length > 1) {
-        var head = document.createElement('div');
-        head.className = 'card';
-        head.style.padding = '12px 14px';
-        var row = document.createElement('div');
-        row.className = 'row';
-        var label = document.createElement('span');
-        label.className = 'hint';
-        label.style.flex = '1';
-        label.textContent = '깨끗한 링크 ' + current.filter(function (r) { return r.ok; }).length + '개' + (ignored ? ' · 링크 아닌 단어 ' + ignored + '개 무시' : '');
-        var all = document.createElement('button');
-        all.className = 'btn small primary';
-        all.textContent = '모두 복사';
-        all.addEventListener('click', function () {
-          copyText(current.filter(function (r) { return r.ok; }).map(function (r) { return r.clean; }).join('\n'));
-        });
-        row.appendChild(label); row.appendChild(all);
-        head.appendChild(row);
-        E.results.appendChild(head);
-      }
-
-      current.forEach(function (r) {
-        var card = document.createElement('div');
-        card.className = 'card urlcard';
-        var headEl = document.createElement('div');
-        headEl.className = 'urlhead';
-
-        if (!r.ok) {
-          headEl.appendChild(chip('정리할 수 없음', 'red'));
-          card.appendChild(headEl);
-          var p = document.createElement('div');
-          p.className = 'hint';
-          p.textContent = r.error + ' — ' + r.input;
-          card.appendChild(p);
-          E.results.appendChild(card);
-          return;
-        }
-
-        headEl.appendChild(chip(r.host, 'blue'));
-        if (r.removed.length) headEl.appendChild(chip(r.removed.length + '개 제거', 'red'));
-        else headEl.appendChild(chip('추적 없음', 'green'));
-        var cb = copyButton(r.clean);
-        headEl.appendChild(cb);
-        card.appendChild(headEl);
-
-        var out = document.createElement('div');
-        out.className = 'urlout';
-        out.textContent = r.clean;
-        card.appendChild(out);
-
-        if (r.removed.length) {
-          var chips = document.createElement('div');
-          chips.className = 'chips';
-          chips.style.marginTop = '9px';
-          r.removed.forEach(function (k) {
-            var c = chip(k, 'red');
-            c.style.textDecoration = 'line-through';
-            c.style.opacity = '.8';
-            chips.appendChild(c);
-          });
-          card.appendChild(chips);
-        }
-
-        if (r.changed) {
-          var rawLine = document.createElement('div');
-          rawLine.className = 'rawline';
-          var b = document.createElement('b');
-          b.textContent = '원본  ';
-          rawLine.appendChild(b);
-          rawLine.appendChild(document.createTextNode(r.input));
-          card.appendChild(rawLine);
-        }
-        E.results.appendChild(card);
-      });
-    }
-
-    return { init: init, cleanOne: cleanOne, isTrack: isTrack };
-  })();
-
-  window.__toolbox.cleanUrl = UrlTool.cleanOne;
 
   /* =========================================================
      3. PDF ↔ 이미지
@@ -2591,7 +2509,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       });
     }
 
-    return { init: init };
+    return { init: init, getPdfjs: getPdfjs };
   })();
 
   /* ---------- 최소 PDF 생성기 (JPEG 페이지, 외부 라이브러리 없음) ---------- */
@@ -4275,7 +4193,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
         }).catch(function () { toast('분할에 실패했어요'); });
       });
     }
-    return { init: init };
+    return { init: init, getPdfLib: getPdfLib };
   })();
 
   /* =========================================================
@@ -4551,6 +4469,841 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     return { init: init };
   })();
 
+
+  /* =========================================================
+     16. PDF 압축 (render → JPEG → pdf-lib)
+  ========================================================= */
+  var CompressTool = (function () {
+    var LEVELS = {
+      high: { dpi: 200, q: 0.85, label: '고화질', note: '고화질 · 200dpi · JPEG 품질 85 — 글자와 도표가 많은 문서에.' },
+      standard: { dpi: 150, q: 0.75, label: '표준', note: '표준 · 150dpi · JPEG 품질 75 — 대부분의 스캔 문서에 알맞습니다.' },
+      min: { dpi: 110, q: 0.6, label: '최소', note: '최소 · 110dpi · JPEG 품질 60 — 화면으로만 보는 문서, 사진 위주.' }
+    };
+    var S = { file: null, name: '', size: 0, level: 'standard', blob: null, busy: false, pages: 0 };
+    var E = {};
+
+    function init() {
+      E.drop = $('#cz-drop'); E.file = $('#cz-file'); E.info = $('#cz-fileinfo');
+      E.run = $('#cz-run'); E.levelNote = $('#cz-level-note');
+      E.progress = $('#cz-progress-card'); E.bar = $('#cz-bar'); E.status = $('#cz-status');
+      E.result = $('#cz-result'); E.resultSub = $('#cz-result-sub');
+      E.stOrig = $('#cz-st-orig'); E.stNew = $('#cz-st-new'); E.stRate = $('#cz-st-rate');
+      E.note = $('#cz-note');
+      if (!E.drop) return;
+
+      bindFilePicker(E.drop, E.file, function (files) { pick(files[0]); });
+      bindSeg($('#cz-level'), function (b) {
+        S.level = b.getAttribute('data-v') || 'standard';
+        $$('#cz-level button').forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+        setText(E.levelNote, LEVELS[S.level].note);
+      });
+      E.run.addEventListener('click', run);
+      $('#cz-save').addEventListener('click', save);
+      $('#cz-again').addEventListener('click', function () { E.file.click(); });
+    }
+
+    function pick(f) {
+      if (!f) return;
+      if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf' && f.type !== 'application/x-pdf') {
+        toast('PDF 파일을 골라 주세요'); return;
+      }
+      S.file = f; S.name = baseName(f.name) || 'document'; S.size = f.size; S.blob = null;
+      show(E.result, false);
+      E.run.disabled = false;
+      var dt = E.drop.querySelector('.drop-t'), ds = E.drop.querySelector('.drop-s'), db = E.drop.querySelector('.btn');
+      if (dt) dt.textContent = f.name;
+      if (ds) ds.textContent = fmtBytes(f.size) + ' · 아래에서 강도를 고르고 압축하세요';
+      if (db) db.textContent = '다른 PDF 고르기';
+      setText(E.info, '');
+      toast(f.name + ' · ' + fmtBytes(f.size));
+    }
+
+    function setProgress(pct, text) {
+      show(E.progress, true);
+      E.bar.style.width = clamp(pct, 0, 100) + '%';
+      setText(E.status, text);
+    }
+
+    function errMsg(err) {
+      var m = err && err.message ? err.message : '';
+      if ((err && err.name === 'PasswordException') || /password/i.test(m)) {
+        return '암호가 걸린 PDF는 압축할 수 없어요. 암호를 푼 뒤 다시 시도해 주세요.';
+      }
+      if (/Invalid PDF|corrupt|not a PDF|structure|missing|format/i.test(m)) {
+        return 'PDF를 읽지 못했어요. 파일이 손상되었거나 PDF가 아닐 수 있어요.';
+      }
+      return m || '압축에 실패했어요.';
+    }
+
+    function run() {
+      if (!S.file || S.busy) return;
+      var lv = LEVELS[S.level];
+      var pdfjs = null, pdfDoc = null;
+      S.busy = true; E.run.disabled = true; S.blob = null;
+      show(E.result, false);
+      setText(E.info, '');
+      setProgress(2, 'PDF 엔진 준비 중…');
+
+      PdfTool.getPdfjs().then(function (lib) {
+        pdfjs = lib;
+        return readFileBytes(S.file, S.file.size);
+      }).then(function (buf) {
+        var data = new Uint8Array(buf);
+        return pdfjs.getDocument({ data: data, isEvalSupported: false }).promise.catch(function () {
+          return pdfjs.getDocument({ data: data, isEvalSupported: false, disableWorker: true }).promise;
+        });
+      }).then(function (doc) {
+        pdfDoc = doc;
+        S.pages = doc.numPages;
+        if (doc.numPages > 100) {
+          var go = window.confirm('이 PDF는 ' + doc.numPages + '페이지입니다.\n압축에 시간이 걸릴 수 있어요. 계속할까요?');
+          if (!go) throw new Error('__cancel__');
+        }
+        setProgress(6, '압축 엔진 준비 중…');
+        return PdfEditTool.getPdfLib();
+      }).then(function (PDFLib) {
+        return PDFLib.PDFDocument.create().then(function (out) {
+          var total = pdfDoc.numPages;
+          var scale = lv.dpi / 72;
+
+          function step(i) {
+            if (i > total) return Promise.resolve();
+            setProgress(5 + (i - 1) / total * 92, i + ' / ' + total + ' 페이지 처리 중…');
+            return pdfDoc.getPage(i).then(function (page) {
+              var pts = page.getViewport({ scale: 1 });
+              var vp = page.getViewport({ scale: scale });
+              var maxPx = 12000000;
+              if (vp.width * vp.height > maxPx) {
+                vp = page.getViewport({ scale: scale * Math.sqrt(maxPx / (vp.width * vp.height)) });
+              }
+              var c = makeCanvas(vp.width, vp.height);
+              var ctx = c.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, c.width, c.height);
+              return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+                return canvasToBlob(c, 'image/jpeg', lv.q);
+              }).then(function (jpg) {
+                c.width = 1; c.height = 1;
+                return jpg.arrayBuffer();
+              }).then(function (ab) {
+                return out.embedJpg(new Uint8Array(ab));
+              }).then(function (img) {
+                var pg = out.addPage([pts.width, pts.height]);
+                pg.drawImage(img, { x: 0, y: 0, width: pts.width, height: pts.height });
+                return step(i + 1);
+              });
+            });
+          }
+
+          return step(1).then(function () { return out.save(); });
+        });
+      }).then(function (bytes) {
+        S.blob = new Blob([bytes], { type: 'application/pdf' });
+        setProgress(100, S.pages + '페이지 압축 완료');
+        showResult();
+        S.busy = false; E.run.disabled = false;
+        setTimeout(function () { show(E.progress, false); }, 900);
+      }).catch(function (err) {
+        S.busy = false; E.run.disabled = false;
+        show(E.progress, false);
+        if (err && err.message === '__cancel__') { toast('취소했어요'); return; }
+        var msg = errMsg(err);
+        setText(E.info, msg);
+        toast(msg);
+      }).then(function () {
+        if (pdfDoc && pdfDoc.destroy) { try { pdfDoc.destroy(); } catch (e) { } }
+      });
+    }
+
+    function showResult() {
+      var newSize = S.blob.size;
+      var rate = S.size ? Math.round((1 - newSize / S.size) * 100) : 0;
+      setText(E.stOrig, fmtBytes(S.size));
+      setText(E.stNew, fmtBytes(newSize));
+      setText(E.stRate, (rate > 0 ? '−' + rate : (rate < 0 ? '+' + Math.abs(rate) : '0')) + '%');
+      E.stRate.style.color = rate > 0 ? '#067647' : (rate < 0 ? '#B42318' : '');
+      setText(E.resultSub, S.pages + '페이지 · ' + LEVELS[S.level].label);
+      var note = LEVELS[S.level].label + ' · ' + LEVELS[S.level].dpi + 'dpi · 텍스트 검색·복사 불가';
+      if (rate < 0) note = '원본보다 ' + fmtBytes(newSize - S.size) + ' 커졌어요. 강도를 낮추거나 원본을 그대로 쓰세요. 그래도 저장은 됩니다.';
+      else if (rate === 0) note = '원본과 용량이 같아요. 강도를 낮춰 보세요.';
+      setText(E.note, note);
+      E.note.style.color = rate < 0 ? '#B42318' : '';
+      show(E.result, true);
+    }
+
+    function save() {
+      if (!S.blob) { toast('먼저 압축해 주세요'); return; }
+      download(S.blob, '압축_' + S.name + '.pdf');
+      toast('저장했어요 · ' + fmtBytes(S.blob.size));
+    }
+
+    return { init: init };
+  })();
+
+  /* =========================================================
+     17. 한글(HWPX) 본문·표 추출 (JSZip)
+  ========================================================= */
+  var HwpxReadTool = (function () {
+    var ZIP_URLS = [
+      'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+      'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
+    ];
+    var zipPromise = null;
+    var S = { name: '', size: 0, tables: [], busy: false };
+    var E = {};
+
+    function getJSZip() {
+      if (window.JSZip) return Promise.resolve(window.JSZip);
+      if (zipPromise) return zipPromise;
+      zipPromise = (function () {
+        var i = 0;
+        function next() {
+          if (i >= ZIP_URLS.length) {
+            zipPromise = null;
+            return Promise.reject(new Error('한글 문서를 읽는 엔진을 불러오지 못했어요. 인터넷에 연결한 뒤 다시 시도해 주세요.'));
+          }
+          return loadScript(ZIP_URLS[i++]).then(function () {
+            if (!window.JSZip) throw new Error('no JSZip');
+            return window.JSZip;
+          }).catch(next);
+        }
+        return next();
+      })();
+      return zipPromise;
+    }
+
+    function init() {
+      E.drop = $('#hr-drop'); E.file = $('#hr-file'); E.intro = $('#hr-intro'); E.out = $('#hr-out');
+      E.progress = $('#hr-progress-card'); E.bar = $('#hr-bar'); E.status = $('#hr-status');
+      E.body = $('#hr-body'); E.name = $('#hr-name'); E.size = $('#hr-size');
+      E.stat = $('#hr-stat'); E.tblstat = $('#hr-tblstat'); E.bodylen = $('#hr-bodylen');
+      E.tblcount = $('#hr-tblcount'); E.tables = $('#hr-tables');
+      if (!E.drop) return;
+
+      bindFilePicker(E.drop, E.file, function (files) { read(files[0]); });
+      $('#hr-copy').addEventListener('click', function () {
+        if (!E.body.value) { toast('복사할 본문이 없어요'); return; }
+        copyText(E.body.value);
+      });
+      $('#hr-txt').addEventListener('click', function () {
+        var blob = new Blob(['\ufeff' + E.body.value], { type: 'text/plain;charset=utf-8' });
+        download(blob, S.name + '-본문.txt');
+        toast('TXT로 저장했어요');
+      });
+      $('#hr-again').addEventListener('click', function () { E.file.click(); });
+    }
+
+    function setProgress(pct, text) {
+      show(E.progress, true);
+      E.bar.style.width = clamp(pct, 0, 100) + '%';
+      setText(E.status, text);
+    }
+
+    function fail(msg) {
+      show(E.progress, false);
+      if (E.intro) show(E.intro, true);
+      S.busy = false;
+      toast(msg);
+      setText(E.status, msg);
+    }
+
+    function read(f) {
+      if (!f || S.busy) return;
+      if (/\.hwp$/i.test(f.name)) {
+        fail('구형 .hwp는 지원하지 않습니다. 한글에서 .hwpx로 저장해 주세요');
+        return;
+      }
+      S.busy = true;
+      S.name = baseName(f.name) || 'document';
+      S.size = f.size;
+      setProgress(6, '문서 여는 중…');
+      show(E.out, false);
+
+      getJSZip().then(function (JSZip) {
+        return readFileBytes(f, f.size).then(function (buf) {
+          return JSZip.loadAsync(buf, { checkCRC32: false });
+        });
+      }).then(function (zip) {
+        var entries = zip.file(/^Contents\/section\d+\.xml$/i) || [];
+        if (!entries.length) {
+          var alt = zip.file(/^contents\/section\d+\.xml$/i) || [];
+          entries = alt;
+        }
+        if (!entries.length) {
+          var hasAny = Object.keys(zip.files).some(function (n) { return /^Contents\//i.test(n); });
+          throw new Error(hasAny
+            ? '본문(section)을 찾지 못했어요. 암호가 걸린 문서이거나 한글 형식이 아닐 수 있어요.'
+            : '압축(ZIP) 구조는 읽었지만 한글 문서가 아니에요. .hwpx 파일을 골라 주세요.');
+        }
+        entries.sort(function (a, b) {
+          var na = parseInt(String(a.name).replace(/[^0-9]/g, ''), 10) || 0;
+          var nb = parseInt(String(b.name).replace(/[^0-9]/g, ''), 10) || 0;
+          return na - nb;
+        });
+        setProgress(35, '본문을 꺼내는 중…');
+        return Promise.all(entries.map(function (e) { return e.async('string'); }));
+      }).then(function (xmls) {
+        var bodyParts = [], tables = [];
+        var parser = new DOMParser();
+        xmls.forEach(function (xml) {
+          var doc = parser.parseFromString(xml, 'application/xml');
+          var err = doc.getElementsByTagName('parsererror');
+          if (err && err.length) throw new Error('본문 XML을 해석하지 못했어요. 암호화되었거나 손상된 문서일 수 있어요.');
+          var all = doc.getElementsByTagName('*');
+          var ps = [];
+          for (var i = 0; i < all.length; i++) {
+            var el = all[i];
+            if (el.localName === 'tbl') tables.push(tableGrid(el));
+            else if (el.localName === 'p' && !closestTable(el)) ps.push(el);
+          }
+          bodyParts.push(ps.map(paraText).join('\n'));
+        });
+        var body = bodyParts.join('\n\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]+$/gm, '').trim();
+        setProgress(90, '정리하는 중…');
+        return { body: body, tables: tables.filter(function (g) { return g.length && g.some(function (r) { return r.some(function (c) { return c; }); }); }) };
+      }).then(function (res) {
+        S.tables = res.tables;
+        render(res.body);
+        setProgress(100, '완료');
+        S.busy = false;
+        setTimeout(function () { show(E.progress, false); }, 700);
+        toast('본문 ' + fmtInt(res.body.length) + '자 · 표 ' + res.tables.length + '개');
+      }).catch(function (err) {
+        S.busy = false;
+        var m = err && err.message ? err.message : '';
+        if (!m || /Can't find end of central directory|end of central directory|zip/i.test(m)) {
+          m = '압축(ZIP) 구조를 읽지 못했어요. .hwpx 파일인지 확인해 주세요. 구형 .hwp라면 한글에서 .hwpx로 저장해 주세요.';
+        }
+        fail(m);
+      });
+    }
+
+    function closestTable(el) {
+      var p = el.parentNode;
+      while (p && p.nodeType === 1) {
+        if (p.localName === 'tbl') return p;
+        p = p.parentNode;
+      }
+      return null;
+    }
+
+    function paraText(p) {
+      var s = '';
+      (function walk(node) {
+        for (var i = 0; i < node.childNodes.length; i++) {
+          var n = node.childNodes[i];
+          if (n.nodeType === 3) { s += n.nodeValue; continue; }
+          if (n.nodeType !== 1) continue;
+          var ln = n.localName;
+          if (ln === 't') { s += n.textContent; continue; }
+          if (ln === 'lineBreak') { s += '\n'; continue; }
+          if (ln === 'tab') { s += '\t'; continue; }
+          if (ln === 'tbl') continue;
+          walk(n);
+        }
+      })(p);
+      return s.replace(/\u00a0/g, ' ');
+    }
+
+    function cellsOf(tc, tbl) {
+      var ps = [], all = tc.getElementsByTagName('*');
+      for (var i = 0; i < all.length; i++) {
+        var e = all[i];
+        if (e.localName === 'p' && closestTable(e) === tbl) ps.push(e);
+      }
+      if (!ps.length) return '';
+      return ps.map(paraText).join('\n').replace(/[ \t]+\n/g, '\n').trim();
+    }
+
+    function tableGrid(tbl) {
+      var rows = [], kids = tbl.childNodes;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].nodeType === 1 && kids[i].localName === 'tr') rows.push(kids[i]);
+      }
+      if (!rows.length) {
+        var all = tbl.getElementsByTagName('*');
+        for (var j = 0; j < all.length; j++) {
+          if (all[j].localName === 'tr' && closestTable(all[j]) === tbl) rows.push(all[j]);
+        }
+      }
+      return rows.map(function (tr) {
+        var cells = [], ck = tr.childNodes;
+        for (var k = 0; k < ck.length; k++) {
+          if (ck[k].nodeType === 1 && ck[k].localName === 'tc') cells.push(ck[k]);
+        }
+        return cells.map(function (tc) { return cellsOf(tc, tbl); });
+      });
+    }
+
+    function render(body) {
+      setText(E.name, S.name + '.hwpx');
+      setText(E.size, fmtBytes(S.size));
+      setText(E.stat, fmtInt(body.length) + '자');
+      setText(E.bodylen, body.length ? fmtInt(body.length) + '자' : '본문 없음');
+      setText(E.tblstat, S.tables.length + '개');
+      setText(E.tblcount, S.tables.length ? S.tables.length + '개' : '없음');
+      E.body.value = body || '(본문 텍스트가 없습니다. 사진만 있는 문서일 수 있어요.)';
+
+      E.tables.innerHTML = '';
+      if (!S.tables.length) {
+        var p = document.createElement('p');
+        p.className = 'hint';
+        p.textContent = '이 문서에는 표가 없습니다.';
+        E.tables.appendChild(p);
+      }
+      S.tables.forEach(function (grid, idx) {
+        var cols = grid.reduce(function (a, r) { return Math.max(a, r.length); }, 0);
+        var block = document.createElement('div');
+        block.className = 'tbl-block';
+        var head = document.createElement('div');
+        head.className = 'tb-head';
+        var b = document.createElement('b');
+        b.textContent = '표 ' + (idx + 1);
+        var meta = document.createElement('span');
+        meta.className = 'hint';
+        meta.textContent = grid.length + '행 × ' + cols + '열';
+        var btn = document.createElement('button');
+        btn.className = 'btn small';
+        btn.textContent = 'CSV로 저장';
+        btn.addEventListener('click', function () { saveCsv(grid, idx); });
+        head.appendChild(b); head.appendChild(meta); head.appendChild(btn);
+        var pre = document.createElement('pre');
+        pre.className = 'tblprev';
+        var shown = grid.slice(0, 6).map(function (r) {
+          var row = r.slice();
+          while (row.length < cols) row.push('');
+          return row.join(' │ ');
+        }).join('\n');
+        pre.textContent = shown + (grid.length > 6 ? '\n… ' + (grid.length - 6) + '행 더' : '');
+        block.appendChild(head); block.appendChild(pre);
+        E.tables.appendChild(block);
+      });
+      show(E.intro, false);
+      show(E.out, true);
+    }
+
+    function csvCell(v) {
+      var s = String(v == null ? '' : v);
+      if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+
+    function saveCsv(grid, idx) {
+      var cols = grid.reduce(function (a, r) { return Math.max(a, r.length); }, 0);
+      var lines = grid.map(function (r) {
+        var row = r.slice();
+        while (row.length < cols) row.push('');
+        return row.map(csvCell).join(',');
+      });
+      var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      download(blob, S.name + '-표' + (idx + 1) + '.csv');
+      toast('CSV로 저장했어요 · ' + grid.length + '행');
+    }
+
+    return { init: init };
+  })();
+
+  /* =========================================================
+     18. 영업일·공휴일 기한 계산
+     공휴일: 우주항공청 월력요항(2026·2027) + 관공서의 공휴일에 관한 규정
+  ========================================================= */
+  var DeadlineTool = (function () {
+    var HOLIDAYS = {
+      '2026': [
+        ['2026-01-01', '신정'],
+        ['2026-02-16', '설날 연휴'],
+        ['2026-02-17', '설날'],
+        ['2026-02-18', '설날 연휴'],
+        ['2026-03-01', '삼일절'],
+        ['2026-03-02', '삼일절 대체공휴일'],
+        ['2026-05-01', '노동절'],
+        ['2026-05-05', '어린이날'],
+        ['2026-05-24', '부처님오신날'],
+        ['2026-05-25', '부처님오신날 대체공휴일'],
+        ['2026-06-03', '전국동시지방선거'],
+        ['2026-06-06', '현충일'],
+        ['2026-07-17', '제헌절'],
+        ['2026-08-15', '광복절'],
+        ['2026-08-17', '광복절 대체공휴일'],
+        ['2026-09-24', '추석 연휴'],
+        ['2026-09-25', '추석'],
+        ['2026-09-26', '추석 연휴'],
+        ['2026-10-03', '개천절'],
+        ['2026-10-05', '개천절 대체공휴일'],
+        ['2026-10-09', '한글날'],
+        ['2026-12-25', '기독탄신일']
+      ],
+      '2027': [
+        ['2027-01-01', '신정'],
+        ['2027-02-06', '설날 연휴'],
+        ['2027-02-07', '설날'],
+        ['2027-02-08', '설날 연휴'],
+        ['2027-02-09', '설날 대체공휴일'],
+        ['2027-03-01', '삼일절'],
+        ['2027-05-01', '노동절'],
+        ['2027-05-03', '노동절 대체공휴일'],
+        ['2027-05-05', '어린이날'],
+        ['2027-05-13', '부처님오신날'],
+        ['2027-06-06', '현충일'],
+        ['2027-07-17', '제헌절'],
+        ['2027-07-19', '제헌절 대체공휴일'],
+        ['2027-08-15', '광복절'],
+        ['2027-08-16', '광복절 대체공휴일'],
+        ['2027-09-14', '추석 연휴'],
+        ['2027-09-15', '추석'],
+        ['2027-09-16', '추석 연휴'],
+        ['2027-10-03', '개천절'],
+        ['2027-10-04', '개천절 대체공휴일'],
+        ['2027-10-09', '한글날'],
+        ['2027-10-11', '한글날 대체공휴일'],
+        ['2027-12-25', '기독탄신일'],
+        ['2027-12-27', '기독탄신일 대체공휴일']
+      ]
+    };
+    var WD = ['일', '월', '화', '수', '목', '금', '토'];
+    var KEY = 'ipa_toolbox_dday_v1';
+    var HMAP = null;
+    var E = {};
+
+    function hmap() {
+      if (HMAP) return HMAP;
+      HMAP = {};
+      Object.keys(HOLIDAYS).forEach(function (y) {
+        HOLIDAYS[y].forEach(function (it) { HMAP[it[0]] = it[1]; });
+      });
+      return HMAP;
+    }
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    function parseYmd(s) {
+      var p = String(s || '').split('-');
+      if (p.length !== 3) return null;
+      var d = new Date(+p[0], +p[1] - 1, +p[2]);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+    function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+    function diffDays(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+    function fmtDate(d) { return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
+    function fmtDateWd(d) { return fmtDate(d) + ' (' + WD[d.getDay()] + ')'; }
+    function holidayName(d) { return hmap()[ymd(d)] || ''; }
+
+    function readOpts() {
+      return {
+        sat: !E.sat || E.sat.checked,
+        hol: !E.hol || E.hol.checked,
+        wd: !E.wd || E.wd.checked
+      };
+    }
+
+    function isBiz(d, o) {
+      var dow = d.getDay();
+      if (dow === 0) return false;
+      if (dow === 6 && o.sat) return false;
+      if (o.hol && hmap()[ymd(d)]) return false;
+      return true;
+    }
+
+    function addBiz(from, n, o) {
+      var d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+      var left = Math.abs(n), sign = n < 0 ? -1 : 1;
+      while (left > 0) {
+        d = addDays(d, sign);
+        if (isBiz(d, o)) left--;
+      }
+      return d;
+    }
+
+    function bizBetween(a, b, inclusive, o) {
+      var s = a <= b ? a : b, e = a <= b ? b : a;
+      var cur = inclusive ? s : addDays(s, 1);
+      var end = inclusive ? e : addDays(e, -1);
+      var n = 0;
+      while (cur <= end) {
+        if (isBiz(cur, o)) n++;
+        cur = addDays(cur, 1);
+      }
+      return n;
+    }
+
+    function scan(a, b, o) {
+      var s = a <= b ? a : b, e = a <= b ? b : a;
+      var out = { days: 0, biz: 0, sat: 0, sun: 0, hols: [] };
+      var cur = s;
+      while (cur <= e) {
+        out.days++;
+        if (cur.getDay() === 6) out.sat++;
+        if (cur.getDay() === 0) out.sun++;
+        if (isBiz(cur, o)) out.biz++;
+        var h = o.hol ? holidayName(cur) : '';
+        if (h) out.hols.push([ymd(cur), h]);
+        cur = addDays(cur, 1);
+      }
+      return out;
+    }
+
+    function coverage(a, b) {
+      var y1 = Math.min(a.getFullYear(), b.getFullYear()), y2 = Math.max(a.getFullYear(), b.getFullYear());
+      var missing = [];
+      for (var y = y1; y <= y2; y++) if (!HOLIDAYS[y]) missing.push(y);
+      return missing;
+    }
+
+    function noteOpts(a, b, o) {
+      var bits = [];
+      bits.push(o.sat ? '토·일 휴일' : '일요일만 휴일');
+      bits.push(o.hol ? '공휴일 반영' : '공휴일 미반영');
+      var miss = o.hol ? coverage(a, b) : [];
+      if (miss.length) bits.push(miss.join('·') + '년 공휴일 데이터 없음');
+      return bits.join(' · ');
+    }
+
+    function renderResult(title, big, wd, note, rows, hols) {
+      setText(E.rTitle, title);
+      setText(E.rDate, big);
+      setText(E.rWd, wd || '');
+      setText(E.rNote, note || '');
+      E.rFacts.innerHTML = '';
+      (rows || []).forEach(function (r) { E.rFacts.appendChild(kvRow(r[0], r[1])); });
+      E.rHols.innerHTML = '';
+      (hols || []).forEach(function (h) {
+        var c = chip(h[0].replace(/-/g, '. ') + ' ' + h[1], 'amber');
+        E.rHols.appendChild(c);
+      });
+      show(E.result, true);
+    }
+
+    function runAdd() {
+      var d = parseYmd(E.addStart.value);
+      var n = parseInt(E.addN.value, 10);
+      if (!d) { toast('시작일을 골라 주세요'); return; }
+      if (isNaN(n) || n < 0) { toast('영업일 수를 0 이상으로 입력해 주세요'); return; }
+      var o = readOpts();
+      var res = addBiz(d, n, o);
+      var f = scan(d, res, o);
+      var cal = diffDays(d, res);
+      var note = n === 0
+        ? '0영업일 — 시작일 그대로입니다.'
+        : '시작일(' + fmtDateWd(d) + ') 다음 영업일부터 ' + n + '영업일째 되는 날';
+      renderResult('기한일', fmtDate(res), o.wd ? '(' + WD[res.getDay()] + ')' : '',
+        note + ' · ' + noteOpts(d, res, o),
+        [
+          ['시작일', fmtDateWd(d)],
+          ['달력일', cal + '일'],
+          ['영업일', f.biz + '일'],
+          ['공휴일', f.hols.length + '일']
+        ], f.hols);
+    }
+
+    function runSub() {
+      var d = parseYmd(E.subDue.value);
+      var n = parseInt(E.subN.value, 10);
+      if (!d) { toast('기한일을 골라 주세요'); return; }
+      if (isNaN(n) || n < 0) { toast('영업일 수를 0 이상으로 입력해 주세요'); return; }
+      var o = readOpts();
+      var res = addBiz(d, -n, o);
+      var f = scan(res, d, o);
+      var cal = diffDays(res, d);
+      var note = n === 0
+        ? '0영업일 — 기한일 그대로입니다.'
+        : '기한일(' + fmtDateWd(d) + ') 바로 앞 영업일부터 ' + n + '영업일 전';
+      renderResult('착수일', fmtDate(res), o.wd ? '(' + WD[res.getDay()] + ')' : '',
+        note + ' · ' + noteOpts(res, d, o),
+        [
+          ['기한일', fmtDateWd(d)],
+          ['달력일', cal + '일'],
+          ['영업일', f.biz + '일'],
+          ['공휴일', f.hols.length + '일']
+        ], f.hols);
+    }
+
+    function runBetween() {
+      var a = parseYmd(E.btwA.value), b = parseYmd(E.btwB.value);
+      if (!a || !b) { toast('두 날짜를 모두 골라 주세요'); return; }
+      var o = readOpts();
+      var inc = E.btwInc.checked;
+      var n = bizBetween(a, b, inc, o);
+      var f = scan(a, b, o);
+      var swapped = a > b;
+      var s = swapped ? b : a, e = swapped ? a : b;
+      var note = (inc ? '양끝 포함' : '양끝 제외') + ' · ' + fmtDateWd(s) + ' ~ ' + fmtDateWd(e)
+        + (swapped ? ' (순서를 바꿔 계산)' : '') + ' · ' + noteOpts(s, e, o);
+      renderResult('사이 영업일', fmtInt(n), '영업일', note,
+        [
+          ['달력일', f.days + '일'],
+          ['토요일', f.sat + '일'],
+          ['일요일', f.sun + '일'],
+          ['공휴일', f.hols.length + '일']
+        ], f.hols);
+    }
+
+    function loadDday() {
+      try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; }
+      catch (e) { return []; }
+    }
+    function saveDday(arr) { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) { } }
+
+    function renderDday() {
+      var list = loadDday();
+      var box = E.ddList;
+      if (!box) return;
+      box.innerHTML = '';
+      if (!list.length) {
+        var p = document.createElement('p');
+        p.className = 'hint';
+        p.textContent = '등록한 D-day가 없습니다.';
+        box.appendChild(p);
+        return;
+      }
+      var o = readOpts(), t = today();
+      var items = list.map(function (it, i) { return { it: it, i: i }; }).filter(function (x) { return parseYmd(x.it.date); });
+      items.sort(function (x, y) { return x.it.date < y.it.date ? -1 : (x.it.date > y.it.date ? 1 : 0); });
+      items.forEach(function (x) {
+        var it = x.it, d = parseYmd(it.date);
+        var diff = diffDays(t, d);
+        var row = document.createElement('div');
+        row.className = 'itemrow';
+        var main = document.createElement('div');
+        main.className = 'iname';
+        main.textContent = it.name;
+        var sub = document.createElement('span');
+        sub.className = 'isub';
+        sub.textContent = fmtDateWd(d);
+        main.appendChild(sub);
+        var dd = document.createElement('div');
+        dd.className = 'dd-day';
+        var b = document.createElement('b');
+        b.textContent = diff === 0 ? 'D-DAY' : (diff > 0 ? 'D-' + diff : 'D+' + Math.abs(diff));
+        if (diff < 0) b.style.color = '#98A2B3';
+        else if (diff <= 3) b.style.color = '#B42318';
+        var sp = document.createElement('span');
+        if (diff > 0) sp.textContent = '영업일 ' + bizBetween(addDays(t, 1), d, true, o) + '일 남음';
+        else if (diff === 0) sp.textContent = '오늘';
+        else sp.textContent = '지남';
+        dd.appendChild(b); dd.appendChild(sp);
+        var del = document.createElement('button');
+        del.className = 'ibtn del';
+        del.textContent = '삭제';
+        del.addEventListener('click', function () {
+          var arr = loadDday();
+          arr.splice(x.i, 1);
+          saveDday(arr);
+          renderDday();
+        });
+        row.appendChild(main); row.appendChild(dd); row.appendChild(del);
+        box.appendChild(row);
+      });
+    }
+
+    function addDday() {
+      var name = String(E.ddName.value || '').trim();
+      var date = String(E.ddDate.value || '').trim();
+      if (!name) { toast('이름을 적어 주세요'); return; }
+      if (!parseYmd(date)) { toast('날짜를 골라 주세요'); return; }
+      var arr = loadDday();
+      arr.push({ name: name.slice(0, 60), date: date });
+      saveDday(arr);
+      E.ddName.value = '';
+      renderDday();
+      toast('추가했어요');
+    }
+
+    function kindOf(name) {
+      if (/대체/.test(name)) return '대체';
+      if (/선거/.test(name)) return '선거일';
+      return '공휴일';
+    }
+
+    function renderHolidays() {
+      var box = E.holList;
+      if (!box) return;
+      box.innerHTML = '';
+      Object.keys(HOLIDAYS).sort().forEach(function (y) {
+        var list = HOLIDAYS[y];
+        var det = document.createElement('details');
+        det.className = 'holbox';
+        var sum = document.createElement('summary');
+        sum.textContent = y + '년 공휴일 ' + list.length + '일';
+        det.appendChild(sum);
+        var table = document.createElement('table');
+        table.className = 'hol';
+        var thead = document.createElement('thead');
+        var htr = document.createElement('tr');
+        ['날짜', '요일', '명칭', '구분'].forEach(function (h) {
+          var th = document.createElement('th');
+          th.textContent = h;
+          htr.appendChild(th);
+        });
+        thead.appendChild(htr);
+        table.appendChild(thead);
+        var tb = document.createElement('tbody');
+        list.forEach(function (it) {
+          var d = parseYmd(it[0]);
+          var tr = document.createElement('tr');
+          [it[0].replace(/-/g, '. '), WD[d.getDay()], it[1], kindOf(it[1])].forEach(function (v, k) {
+            var td = document.createElement('td');
+            td.textContent = v;
+            if (k === 1) td.style.color = (d.getDay() === 0 || d.getDay() === 6) ? '#B42318' : 'var(--sub)';
+            tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        det.appendChild(table);
+        box.appendChild(det);
+      });
+    }
+
+    function switchMode(mode) {
+      ['add', 'sub', 'between'].forEach(function (m) {
+        show($('#dl-pane-' + m), m === mode);
+      });
+    }
+
+    function init() {
+      if (!$('#dl-tabs')) return;
+      E.tabs = $('#dl-tabs');
+      E.addStart = $('#dl-add-start'); E.addN = $('#dl-add-n');
+      E.subDue = $('#dl-sub-due'); E.subN = $('#dl-sub-n');
+      E.btwA = $('#dl-btw-a'); E.btwB = $('#dl-btw-b'); E.btwInc = $('#dl-btw-inc');
+      E.sat = $('#dl-sat'); E.hol = $('#dl-hol'); E.wd = $('#dl-wd');
+      E.result = $('#dl-result'); E.rTitle = $('#dl-result-title'); E.rDate = $('#dl-result-date');
+      E.rWd = $('#dl-result-wd'); E.rNote = $('#dl-result-note');
+      E.rFacts = $('#dl-result-facts'); E.rHols = $('#dl-result-hols');
+      E.ddName = $('#dl-dd-name'); E.ddDate = $('#dl-dd-date'); E.ddList = $('#dl-dd-list');
+      E.holList = $('#dl-hollist');
+
+      var t = today();
+      E.addStart.value = ymd(t);
+      E.subDue.value = ymd(addDays(t, 7));
+      E.btwA.value = ymd(t);
+      E.btwB.value = ymd(addDays(t, 7));
+
+      bindSeg(E.tabs, function (b) { switchMode(b.getAttribute('data-tab')); });
+      $('#dl-add-run').addEventListener('click', runAdd);
+      $('#dl-sub-run').addEventListener('click', runSub);
+      $('#dl-btw-run').addEventListener('click', runBetween);
+      $('#dl-dd-add').addEventListener('click', addDday);
+      [E.sat, E.hol, E.wd].forEach(function (el) { if (el) el.addEventListener('change', renderDday); });
+
+      renderHolidays();
+      renderDday();
+    }
+
+    return {
+      init: init,
+      isBiz: function (d, o) { return isBiz(d, o || { sat: true, hol: true }); },
+      addBiz: function (d, n, o) { return addBiz(d, n, o || { sat: true, hol: true }); },
+      bizBetween: function (a, b, inc, o) { return bizBetween(a, b, inc, o || { sat: true, hol: true }); },
+      holidays: HOLIDAYS,
+      ymd: ymd
+    };
+  })();
+
+  window.__toolbox.deadline = DeadlineTool;
+
   /* =========================================================
      시작
   ========================================================= */
@@ -4558,18 +5311,20 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     bindChrome();
     setupPWA();
     try { ExifTool.init(); } catch (e) { }
-    try { UrlTool.init(); } catch (e) { }
     try { PdfTool.init(); } catch (e) { }
+    try { CompressTool.init(); } catch (e) { }
     try { CmpTool.init(); } catch (e) { }
     try { QrTool.init(); } catch (e) { }
     try { RsTool.init(); } catch (e) { }
     try { WmTool.init(); } catch (e) { }
     try { HwpxTool.init(); } catch (e) { }
+    try { HwpxReadTool.init(); } catch (e) { }
     try { PdfEditTool.init(); } catch (e) { }
     try { MaskTool.init(); } catch (e) { }
     try { RenameTool.init(); } catch (e) { }
     try { StampTool.init(); } catch (e) { }
     try { UnitTool.init(); } catch (e) { }
+    try { DeadlineTool.init(); } catch (e) { }
     try { LinksTool.init(); } catch (e) { }
     try { ParkingTool.init(); } catch (e) { }
     route();
