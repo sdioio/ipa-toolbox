@@ -4151,7 +4151,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     /* 사진만 모드: 한 쪽에 표 하나(좌우 두 칸) */
     function plainBody(items, perPage, binOf) {
       var per = perPage === 2 ? 2 : 1;
-      var ctx = { pid: 0, picN: 0, tblId: 0 };
+      var ctx = { pid: 0, picN: 0, n: 0, tblId: 0 };
       var out = '';
       for (var i = 0; i < items.length; i += per) {
         var cells = [];
@@ -4181,7 +4181,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       }
       if (!blocks.length) return '';
 
-      var ctx = { pid: 0, picN: 0, tblId: 0 };
+      var ctx = { pid: 0, picN: 0, n: 0, tblId: 0 };
       var first = true, out = '';
       blocks.forEach(function (block) {
         var fields = [];
