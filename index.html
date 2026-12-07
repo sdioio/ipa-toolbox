@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>툴박스 — 인천항만공사 실무 유틸리티</title>
-<meta name="description" content="사진·PDF·링크를 서버로 보내지 않고 브라우저 안에서만 처리하는 17가지 유틸리티.">
+<meta name="description" content="사진·PDF·링크를 서버로 보내지 않고 브라우저 안에서만 처리하는 18가지 유틸리티.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1868B3">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -353,6 +353,20 @@ details.holbox[open] summary:before{content:'\25BE'}
 .ubadge.amber{background:#FEF3E2;color:#B45309}
 .uhint{font-size:11.5px;color:var(--faint);line-height:1.5;margin-top:12px}
 #u-gt-scale{margin-bottom:2px}
+/* ---------- 대가기준계산 (#fee) ---------- */
+.fee-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 3px 14px}
+.fee-tabs .chip.sel{flex:none;padding:9px 10px;font-size:12px}
+.fee-big{background:linear-gradient(135deg,#0D3B6E 0%,#1868B3 100%);color:#fff;border-radius:14px;padding:14px 16px 15px;box-shadow:0 6px 18px rgba(16,63,115,.18)}
+.fee-big .l{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.82)}
+.fee-big .v{font-size:25px;font-weight:850;letter-spacing:-.9px;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fee-big .v .u{font-size:13px;font-weight:700;margin-left:3px;letter-spacing:0}
+.fee-big .s{font-size:11.5px;color:rgba(255,255,255,.85);margin-top:3px;line-height:1.4}
+.costhead{display:grid;grid-template-columns:44px 1fr 1fr 1.3fr;gap:6px;font-size:10.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.costhead span:not(:first-child){text-align:right}
+.costrow{display:grid;grid-template-columns:44px 1fr 1fr 1.3fr;gap:6px;align-items:center;margin-bottom:7px}
+.costrow b{font-size:12.5px;color:var(--dark)}
+.costrow input{padding:9px 7px;font-size:14px;text-align:right;border-radius:9px}
+@media(max-width:359px){.costhead,.costrow{grid-template-columns:38px 1fr 1fr 1.2fr;gap:4px}}
 </style>
 </head>
 <body>
@@ -366,7 +380,7 @@ details.holbox[open] summary:before{content:'\25BE'}
     <header class="home-head">
       <div class="eyebrow">IPA OFFLINE TOOLBOX</div>
       <h1>툴박스</h1>
-      <p>사진·PDF·문서·기한까지 돕는 17가지 유틸리티. 모든 처리는 이 브라우저 안에서만 안전하게 이루어집니다.</p>
+      <p>사진·PDF·문서·기한까지 돕는 18가지 유틸리티. 모든 처리는 이 브라우저 안에서만 안전하게 이루어집니다.</p>
       <div class="badge">
         <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 1.8 3.2 3.9v3.6c0 3 2 5.4 4.8 6.7 2.8-1.3 4.8-3.7 4.8-6.7V3.9L8 1.8Z"/></svg>
         서버 전송 없음 · 오프라인 동작
@@ -490,6 +504,13 @@ details.holbox[open] summary:before{content:'\25BE'}
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="7"/><path d="M19 32V16h7.5a5.5 5.5 0 0 1 0 11H19"/></svg>
         </span>
         <span class="lbl">주차정산</span>
+      </button>
+
+      <button class="app" data-tool="fee" aria-label="대가기준계산">
+        <span class="ico" style="--c:#0E7C7A;--c2:#0A5A58">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="6" fill="#fff"/><rect x="15" y="12" width="18" height="8" rx="2" fill="#0E7C7A" opacity=".85"/><g fill="#1868B3"><circle cx="17.5" cy="27" r="2.2"/><circle cx="24" cy="27" r="2.2"/><circle cx="30.5" cy="27" r="2.2"/><circle cx="17.5" cy="34" r="2.2"/><circle cx="24" cy="34" r="2.2"/></g><circle cx="30.5" cy="34" r="2.2" fill="#009B99"/></svg>
+        </span>
+        <span class="lbl">대가기준계산</span>
       </button>
     </div>
 
@@ -1689,6 +1710,227 @@ details.holbox[open] summary:before{content:'\25BE'}
   </div>
 </section>
 
+<!-- ============ 18. 대가기준계산 ============ -->
+<section id="screen-fee" class="screen tool">
+  <nav class="nav"><button class="back" data-back aria-label="뒤로"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2.5 10 10 18"/></svg></button><h1>대가기준계산</h1></nav>
+  <div class="wrap">
+    <p class="hint" style="margin:0 3px 12px">건설공사 발주 때 설계·감리 대가를 고시 요율로 계산합니다. 모든 요율은 <b>공사비(부가세·용지비·보상비·법률수속비 제외)</b> 기준이고, 표에 없는 구간은 고시의 직선보간법으로 계산합니다.</p>
+
+    <div class="row fee-tabs" id="fee-tabs">
+      <button type="button" class="chip sel on" data-tab="arch">건축사</button>
+      <button type="button" class="chip sel" data-tab="eng">건설·토목</button>
+      <button type="button" class="chip sel" data-tab="elec">전기</button>
+      <button type="button" class="chip sel" data-tab="comm">통신·소방</button>
+      <button type="button" class="chip sel" data-tab="cost">실비정액</button>
+    </div>
+
+    <div class="card" id="fee-amount-card">
+      <h2>공사비 <span class="sub">부가세·용지비·보상비·법률수속비 제외</span></h2>
+      <div class="seg" id="fee-unit"><button type="button" data-v="eok" class="on">억원</button><button type="button" data-v="won">원</button></div>
+      <label class="field">
+        <div class="k"><span id="fee-amt-label">공사비 (억원)</span></div>
+        <input type="number" id="fee-amount" value="10" step="any" inputmode="decimal" aria-label="공사비">
+      </label>
+      <div class="row" style="gap:6px">
+        <button type="button" class="chip sel" data-amt="0.5">5천만</button>
+        <button type="button" class="chip sel" data-amt="1">1억</button>
+        <button type="button" class="chip sel" data-amt="5">5억</button>
+        <button type="button" class="chip sel" data-amt="10">10억</button>
+        <button type="button" class="chip sel" data-amt="50">50억</button>
+      </div>
+      <p class="hint" id="fee-amt-won" style="margin-top:8px">= 1,000,000,000원</p>
+    </div>
+
+    <!-- ===== 탭 1. 건축사 ===== -->
+    <div id="fee-panel-arch">
+      <div class="card">
+        <h2>건축사 업무 <span class="sub">국토교통부고시 제2020-635호</span></h2>
+        <div class="seg" id="fa-work"><button type="button" data-v="design" class="on">설계</button><button type="button" data-v="supervise">공사감리(비상주)</button></div>
+        <label class="field">
+          <div class="k"><span>건축물 종별</span></div>
+          <select id="fa-type">
+            <option value="1">제1종 (단순)</option>
+            <option value="2" selected>제2종 (보통)</option>
+            <option value="3">제3종 (복잡)</option>
+          </select>
+          <p class="note">항만·운수시설 등은 제3종에 해당합니다.</p>
+        </label>
+        <div id="fa-book-wrap">
+          <label class="field">
+            <div class="k"><span>도서작성 수준</span></div>
+            <select id="fa-book">
+              <option value="basic">기본</option>
+              <option value="mid" selected>중급</option>
+              <option value="high">상급</option>
+            </select>
+          </label>
+        </div>
+        <div id="fa-stage-wrap">
+          <div class="divider"></div>
+          <label class="field">
+            <div class="k"><span>발주 구분</span></div>
+            <select id="fa-permit">
+              <option value="permit" selected>허가·신고</option>
+              <option value="approve">사업시행인가 등</option>
+            </select>
+          </label>
+          <div class="seg" id="fa-split"><button type="button" data-v="one" class="on">일괄발주</button><button type="button" data-v="split">분리발주</button></div>
+          <label class="field">
+            <div class="k"><span>수행 단계</span></div>
+            <select id="fa-stage">
+              <option value="all" selected>전체 (100%)</option>
+              <option value="plan">계획설계</option>
+              <option value="mid">중간설계</option>
+              <option value="final">실시설계</option>
+            </select>
+            <p class="note">분리발주는 단계별로 따로 발주할 때의 비율입니다(합계 120%).</p>
+          </label>
+        </div>
+        <div class="divider"></div>
+        <label class="field">
+          <div class="k"><span>요율 조정</span><b id="fa-adj-out">100%</b></div>
+          <input type="range" id="fa-adj" min="90" max="110" step="1" value="100">
+          <p class="note">±10% 범위의 참고 조정입니다. 기본 100%.</p>
+        </label>
+      </div>
+    </div>
+
+    <!-- ===== 탭 2. 건설·토목·기계설비 ===== -->
+    <div id="fee-panel-eng" class="hidden">
+      <div class="card">
+        <h2>분야 <span class="sub">엔지니어링사업대가의 기준 별표1</span></h2>
+        <div class="seg" id="fe-field">
+          <button type="button" data-v="road" class="on">도로·기계</button><button type="button" data-v="rail">철도</button><button type="button" data-v="port">항만</button><button type="button" data-v="water">상수도</button><button type="button" data-v="river">하천</button>
+        </div>
+        <label class="field">
+          <div class="k"><span>업무</span></div>
+          <select id="fe-task">
+            <option value="basic">기본설계</option>
+            <option value="final" selected>실시설계</option>
+            <option value="both">기본+실시 동시발주 (실시×1.45)</option>
+            <option value="onlyFinal">기본 없이 실시설계 (실시×1.35)</option>
+            <option value="onlyBasic">타당성 없이 기본설계 (기본×1.24)</option>
+            <option value="sup">공사감리(비상주)</option>
+          </select>
+          <p class="note">설비(기계설비 등)·별도 요율표가 없는 분야는 비고에 따라 도로 분야 요율을 적용합니다. 국토부 '건설엔지니어링 대가기준'은 실비정액가산이 원칙이므로 필요하면 '실비정액' 탭을 쓰세요.</p>
+        </label>
+        <div class="divider"></div>
+        <label class="field">
+          <div class="k"><span>요율 조정</span><b id="fe-adj-out">100%</b></div>
+          <input type="range" id="fe-adj" min="90" max="110" step="1" value="100">
+          <p class="note">제15조 ±10% 범위의 참고 조정입니다. 기본 100%.</p>
+        </label>
+      </div>
+    </div>
+
+    <!-- ===== 탭 3. 전기공사 ===== -->
+    <div id="fee-panel-elec" class="hidden">
+      <div class="card">
+        <h2>전기 업무 <span class="sub">전력기술관리법 운영요령 별표1·별표2</span></h2>
+        <label class="field">
+          <div class="k"><span>업무</span></div>
+          <select id="fel-task">
+            <option value="basic">기본설계</option>
+            <option value="final" selected>실시설계</option>
+            <option value="both">기본+실시 동시발주 (실시×1.3)</option>
+            <option value="onlyFinal">기본 없이 실시설계 (실시×1.3)</option>
+            <option value="sup">설계감리</option>
+            <option value="mon">공사감리 배치기준 (인×월)</option>
+          </select>
+        </label>
+        <div id="fel-mon-wrap" class="hidden">
+          <div class="divider"></div>
+          <label class="field">
+            <div class="k"><span>공종</span></div>
+            <select id="fel-mon-type">
+              <option value="simple">단순공종</option>
+              <option value="normal" selected>보통공종</option>
+              <option value="complex">복잡공종</option>
+            </select>
+          </label>
+          <label class="field">
+            <div class="k"><span>고급감리원 일임금액(원)</span></div>
+            <input type="number" id="fel-wage" value="311965" step="any" inputmode="decimal">
+          </label>
+          <label class="field">
+            <div class="k"><span>월 근무일수(일)</span></div>
+            <input type="number" id="fel-days" value="20.3" step="any" inputmode="decimal">
+            <p class="note">별표2 배치기준으로 감리원수(인×월)를 구한 뒤, 직접인건비 + 제경비 110% + 기술료 20% + 부가세로 예상 감리비를 계산합니다.</p>
+          </label>
+        </div>
+        <div id="fel-adj-wrap">
+          <div class="divider"></div>
+          <label class="field">
+            <div class="k"><span>요율 조정</span><b id="fel-adj-out">100%</b></div>
+            <input type="range" id="fel-adj" min="90" max="110" step="1" value="100">
+            <p class="note">기본 100%.</p>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 탭 4. 통신·소방 ===== -->
+    <div id="fee-panel-comm" class="hidden">
+      <div class="card">
+        <h2>통신·소방 업무 <span class="sub">엔지니어링사업대가의 기준 별표2</span></h2>
+        <label class="field">
+          <div class="k"><span>그룹</span></div>
+          <select id="fc-group">
+            <option value="1">그룹 1 · 방송설비</option>
+            <option value="2" selected>그룹 2 · 통신설비 / 소방·방재설비</option>
+            <option value="3">그룹 3 · 선로·정보매체</option>
+            <option value="4">그룹 4 · 이동·보안·항만통신설비</option>
+          </select>
+          <p class="note">소방시설 설계는 법령에 따라 엔지니어링 대가기준 <b>통신부문 그룹 2</b> 요율을 준용합니다. 소방공사 감리는 실비정액가산 방식이므로 '실비정액' 탭을 쓰세요.</p>
+        </label>
+        <label class="field">
+          <div class="k"><span>업무</span></div>
+          <select id="fc-task">
+            <option value="basic">기본설계</option>
+            <option value="final" selected>실시설계</option>
+            <option value="both">기본+실시 동시발주 (실시×1.27)</option>
+            <option value="onlyFinal">기본 없이 실시설계 (실시×1.18)</option>
+            <option value="sup">공사감리(비상주)</option>
+          </select>
+        </label>
+        <div class="divider"></div>
+        <label class="field">
+          <div class="k"><span>요율 조정</span><b id="fc-adj-out">100%</b></div>
+          <input type="range" id="fc-adj" min="90" max="110" step="1" value="100">
+          <p class="note">기본 100%.</p>
+        </label>
+      </div>
+    </div>
+
+    <!-- ===== 탭 5. 실비정액가산 ===== -->
+    <div id="fee-panel-cost" class="hidden">
+      <div class="card">
+        <h2>투입 인원 <span class="sub">인원 × 일수 × 노임단가</span></h2>
+        <div class="costhead"><span>등급</span><span>인원</span><span>일수</span><span>단가(원/일)</span></div>
+        <div class="costrow"><b>특급</b><input type="number" id="fx-n-spec" value="0" min="0" step="any" inputmode="decimal" aria-label="특급 인원"><input type="number" id="fx-d-spec" value="0" min="0" step="any" inputmode="decimal" aria-label="특급 일수"><input type="number" id="fx-p-spec" value="350000" min="0" step="any" inputmode="decimal" aria-label="특급 노임단가"></div>
+        <div class="costrow"><b>고급</b><input type="number" id="fx-n-high" value="1" min="0" step="any" inputmode="decimal" aria-label="고급 인원"><input type="number" id="fx-d-high" value="20" min="0" step="any" inputmode="decimal" aria-label="고급 일수"><input type="number" id="fx-p-high" value="311965" min="0" step="any" inputmode="decimal" aria-label="고급 노임단가"></div>
+        <div class="costrow"><b>중급</b><input type="number" id="fx-n-mid" value="0" min="0" step="any" inputmode="decimal" aria-label="중급 인원"><input type="number" id="fx-d-mid" value="0" min="0" step="any" inputmode="decimal" aria-label="중급 일수"><input type="number" id="fx-p-mid" value="260000" min="0" step="any" inputmode="decimal" aria-label="중급 노임단가"></div>
+        <div class="costrow"><b>초급</b><input type="number" id="fx-n-low" value="0" min="0" step="any" inputmode="decimal" aria-label="초급 인원"><input type="number" id="fx-d-low" value="0" min="0" step="any" inputmode="decimal" aria-label="초급 일수"><input type="number" id="fx-p-low" value="210000" min="0" step="any" inputmode="decimal" aria-label="초급 노임단가"></div>
+        <p class="hint">노임단가는 <b>예시값</b>입니다. 계약 시 한국엔지니어링협회가 공표한 최신 노임단가로 고쳐 넣으세요.</p>
+      </div>
+      <div class="card">
+        <h2>직접경비·요율</h2>
+        <label class="field"><div class="k"><span>직접경비(원)</span></div><input type="number" id="fx-direct" value="0" min="0" step="any" inputmode="decimal"></label>
+        <label class="field"><div class="k"><span>제경비율(%)</span></div><input type="number" id="fx-over" value="110" min="0" step="any" inputmode="decimal"><p class="note">엔지니어링 110~120%, 기본 110%.</p></label>
+        <label class="field"><div class="k"><span>기술료율(%)</span></div><input type="number" id="fx-tech" value="20" min="0" step="any" inputmode="decimal"><p class="note">20~40%, 기본 20%.</p></label>
+        <label class="field"><div class="k"><span>손해배상보험·공제율(%)</span></div><input type="number" id="fx-ins" value="0" min="0" step="any" inputmode="decimal"><p class="note">(직접인건비+제경비+기술료)에 적용. 선택 항목, 기본 0%.</p></label>
+      </div>
+    </div>
+
+    <div class="card hidden" id="fee-result">
+      <h2 id="fee-result-title">계산 결과</h2>
+      <div id="fee-result-body"></div>
+    </div>
+
+    <p class="hint" style="margin:6px 4px 0">※ 이 계산기는 고시 요율표를 그대로 옮긴 참고용입니다. 실제 발주·계약 금액은 발주기관 협의, 특수조건, 최신 고시 개정 여부를 확인해 정하세요.</p>
+  </div>
+</section>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1988,7 +2230,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   /* =========================================================
      라우팅 / 화면 전환
   ========================================================= */
-  var TOOLS = ['exif', 'pdf', 'compress', 'cmp', 'qr', 'rs', 'wm', 'hwpx', 'hwpxread', 'pdfedit', 'mask', 'rename', 'stamp', 'unit', 'deadline', 'links', 'parking'];
+  var TOOLS = ['exif', 'pdf', 'compress', 'cmp', 'qr', 'rs', 'wm', 'hwpx', 'hwpxread', 'pdfedit', 'mask', 'rename', 'stamp', 'unit', 'deadline', 'links', 'parking', 'fee'];
 
   function route() {
     var h = String(location.hash || '').replace(/^#\/?/, '');
@@ -2021,9 +2263,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
       var icon = 'data:image/png;base64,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';
       var here = location.href.split('#')[0];
       var manifest = {
-        name: '툴박스 — 17가지 유틸리티',
+        name: '툴박스 — 18가지 유틸리티',
         short_name: '툴박스',
-        description: '사진·PDF·문서·기한을 브라우저 안에서만 처리하는 17가지 도구',
+        description: '사진·PDF·문서·기한을 브라우저 안에서만 처리하는 18가지 도구',
         lang: 'ko',
         start_url: here,
         scope: here.replace(/[^/]*$/, ''),
@@ -5793,6 +6035,539 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
   window.__toolbox.deadline = DeadlineTool;
 
   /* =========================================================
+     18. 대가기준계산 (건축사 · 엔지니어링 · 전기 · 통신/소방 · 실비정액)
+  ========================================================= */
+  var FeeTool = (function () {
+    var EOK = 100000000;
+
+    /* ---------- 요율표 ---------- */
+    var ARCH_X = [0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000];
+    var ARCH_DESIGN = {
+      '1': {
+        basic: [6.81, 6.25, 5.44, 4.72, 4.30, 3.83, 3.40, 3.23, 3.12, 3.04, 2.96, 2.91, 2.87, 2.80, 2.76, 2.73, 2.69],
+        mid: [8.51, 7.82, 6.80, 5.90, 5.38, 4.79, 4.24, 4.03, 3.90, 3.80, 3.69, 3.63, 3.58, 3.50, 3.45, 3.42, 3.36],
+        high: [10.22, 9.38, 8.16, 7.08, 6.46, 5.75, 5.09, 4.84, 4.68, 4.56, 4.43, 4.36, 4.30, 4.21, 4.14, 4.10, 4.03]
+      },
+      '2': {
+        basic: [7.61, 6.95, 6.05, 5.26, 4.79, 4.26, 3.77, 3.58, 3.46, 3.38, 3.28, 3.23, 3.18, 3.12, 3.07, 3.03, 2.99],
+        mid: [9.51, 8.69, 7.57, 6.57, 5.98, 5.32, 4.72, 4.48, 4.33, 4.22, 4.10, 4.03, 3.98, 3.90, 3.84, 3.79, 3.73],
+        high: [11.41, 10.43, 9.08, 7.88, 7.18, 6.39, 5.66, 5.38, 5.20, 5.07, 4.92, 4.84, 4.77, 4.68, 4.60, 4.55, 4.48]
+      },
+      '3': {
+        basic: [8.36, 7.65, 6.66, 5.78, 5.26, 4.68, 4.15, 3.94, 3.81, 3.72, 3.61, 3.55, 3.50, 3.43, 3.38, 3.34, 3.28],
+        mid: [10.46, 9.56, 8.33, 7.23, 6.58, 5.86, 5.19, 4.93, 4.76, 4.65, 4.51, 4.44, 4.38, 4.29, 4.22, 4.17, 4.11],
+        high: [12.55, 11.48, 9.99, 8.68, 7.90, 7.03, 6.22, 5.91, 5.72, 5.58, 5.42, 5.32, 5.25, 5.14, 5.06, 5.01, 4.93]
+      }
+    };
+    var ARCH_SUP = {
+      '1': [2.02, 1.90, 1.51, 1.39, 1.29, 1.11, 1.02, 0.98, 0.96, 0.94, 0.91, 0.90, 0.88, 0.87, 0.86, 0.85, 0.84],
+      '2': [2.24, 2.11, 1.68, 1.54, 1.43, 1.23, 1.13, 1.09, 1.07, 1.04, 1.01, 1.00, 0.98, 0.97, 0.95, 0.94, 0.93],
+      '3': [2.46, 2.32, 1.85, 1.70, 1.57, 1.35, 1.24, 1.20, 1.18, 1.14, 1.11, 1.10, 1.08, 1.07, 1.05, 1.03, 1.02]
+    };
+    var BOOK_LABEL = { basic: '기본', mid: '중급', high: '상급' };
+    var STAGE_PCT = {
+      permit: { one: { all: 100, plan: 20, mid: 30, final: 50 }, split: { all: 120, plan: 25, mid: 35, final: 60 } },
+      approve: { one: { all: 100, plan: 25, mid: 30, final: 45 }, split: { all: 120, plan: 30, mid: 35, final: 55 } }
+    };
+    var STAGE_LABEL = { all: '전체', plan: '계획설계', mid: '중간설계', final: '실시설계' };
+
+    var ENG_XS = [10, 20, 30, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000];
+    var ENG = {
+      basic: {
+        road: [3.78, 3.33, 3.10, 2.82, 2.49, 2.20, 2.04, 1.86, 1.64, 1.45, 1.35, 1.23],
+        rail: [2.93, 2.69, 2.55, 2.39, 2.19, 2.01, 1.90, 1.78, 1.63, 1.50, 1.42, 1.33],
+        port: [4.15, 3.64, 3.37, 3.06, 2.68, 2.35, 2.18, 1.98, 1.74, 1.52, 1.41, 1.28],
+        water: [3.45, 3.07, 2.86, 2.63, 2.34, 2.08, 1.94, 1.78, 1.58, 1.41, 1.32, 1.21]
+      },
+      final: {
+        road: [6.16, 5.47, 5.10, 4.67, 4.15, 3.68, 3.43, 3.15, 2.79, 2.48, 2.31, 2.12],
+        rail: [4.10, 3.88, 3.76, 3.62, 3.43, 3.25, 3.15, 3.03, 2.87, 2.72, 2.64, 2.54],
+        port: [7.65, 6.74, 6.25, 5.69, 5.01, 4.41, 4.09, 3.73, 3.28, 2.89, 2.68, 2.44],
+        water: [8.27, 7.28, 6.75, 6.15, 5.41, 4.76, 4.42, 4.03, 3.54, 3.12, 2.89, 2.64],
+        river: [5.37, 4.71, 4.36, 3.96, 3.47, 3.04, 2.81, 2.55, 2.24, 1.96, 1.82, 1.65]
+      }
+    };
+    var ENG_FIELD_LABEL = { road: '도로·기계설비', rail: '철도', port: '항만', water: '상수도', river: '하천' };
+    var ENG_SUP = [3.02, 2.85, 2.26, 2.06, 1.89, 1.66, 1.53, 1.48, 1.45, 1.41, 1.37, 1.35, 1.33, 1.30, 1.28, 1.25, 1.23];
+
+    var ELEC_XS = [0.2, 0.3, 0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000];
+    var ELEC = {
+      basic: [4.49, 3.64, 2.54, 2.38, 1.90, 1.73, 1.58, 1.39, 1.28, 1.23, 1.21, 1.17, 1.14, 1.13, 1.11, 1.09, 1.08, 1.07, 1.05],
+      final: [13.48, 10.89, 7.61, 7.12, 5.69, 5.19, 4.70, 4.16, 3.82, 3.68, 3.63, 3.53, 3.42, 3.40, 3.33, 3.28, 3.22, 3.16, 3.13],
+      sup: [2.24, 1.81, 1.27, 1.18, 0.95, 0.86, 0.78, 0.69, 0.64, 0.62, 0.60, 0.58, 0.57, 0.56, 0.55, 0.53, 0.52, 0.51, 0.50]
+    };
+    var ELEC_MON_XS = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 70, 100, 200, 300, 400, 500];
+    var ELEC_MON = {
+      simple: [0.18, 0.30, 0.51, 0.70, 0.87, 1.1, 1.2, 1.4, 1.5, 1.6, 1.8, 3.0, 4.1, 5.1, 6.1, 7.0, 7.9, 8.7, 9.6, 10.3, 17.7, 24.0, 30.1, 35.6, 46.2, 60.8, 103.6, 141.5, 176.6, 209.5],
+      normal: [0.19, 0.33, 0.56, 0.78, 0.96, 1.2, 1.3, 1.5, 1.6, 1.8, 1.9, 3.3, 4.6, 5.6, 6.7, 7.8, 8.7, 9.7, 10.6, 11.5, 19.6, 26.8, 33.4, 39.7, 51.4, 67.5, 115.1, 157.2, 196.1, 232.8],
+      complex: [0.21, 0.36, 0.63, 0.85, 1.1, 1.3, 1.5, 1.6, 1.8, 2.0, 2.1, 3.6, 5.0, 6.3, 7.4, 8.5, 9.6, 10.6, 11.7, 12.7, 21.6, 29.5, 36.7, 43.6, 56.5, 74.3, 126.6, 172.9, 215.8, 256.1]
+    };
+    var MON_LABEL = { simple: '단순공종', normal: '보통공종', complex: '복잡공종' };
+
+    var COMM_XS = [0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000];
+    var COMM = {
+      basic: {
+        '1': [2.27, 2.13, 1.70, 1.55, 1.41, 1.24, 1.15, 1.10, 1.08, 1.05, 1.02, 1.01, 1.00, 0.98, 0.97, 0.95, 0.94],
+        '2': [4.15, 3.89, 3.10, 2.83, 2.58, 2.27, 2.10, 2.02, 1.98, 1.92, 1.87, 1.85, 1.83, 1.79, 1.76, 1.74, 1.72],
+        '3': [5.02, 4.71, 3.76, 3.42, 3.12, 2.75, 2.54, 2.44, 2.39, 2.32, 2.26, 2.23, 2.21, 2.16, 2.14, 2.11, 2.09],
+        '4': [5.63, 5.28, 4.21, 3.84, 3.49, 3.08, 2.85, 2.74, 2.68, 2.60, 2.53, 2.50, 2.48, 2.42, 2.39, 2.37, 2.34]
+      },
+      final: {
+        '1': [6.82, 6.41, 5.10, 4.65, 4.21, 3.73, 3.42, 3.30, 3.25, 3.16, 3.07, 3.05, 2.98, 2.94, 2.89, 2.84, 2.80],
+        '2': [12.46, 11.72, 9.31, 8.50, 7.70, 6.81, 6.25, 6.04, 5.93, 5.78, 5.61, 5.57, 5.45, 5.38, 5.27, 5.18, 5.12],
+        '3': [15.07, 14.18, 11.27, 10.29, 9.32, 8.24, 7.56, 7.30, 7.18, 7.00, 6.79, 6.74, 6.59, 6.50, 6.38, 6.27, 6.20],
+        '4': [16.89, 15.89, 12.63, 11.53, 10.44, 9.23, 8.47, 8.18, 8.05, 7.84, 7.61, 7.55, 7.39, 7.29, 7.15, 7.03, 6.95]
+      },
+      sup: [2.70, 2.53, 2.02, 1.84, 1.68, 1.48, 1.36, 1.31, 1.29, 1.25, 1.22, 1.21, 1.18, 1.16, 1.14, 1.13, 1.11]
+    };
+
+    /* ---------- 직선보간 ---------- */
+    function interp(xs, ys, x) {
+      var n = xs.length;
+      for (var k = 0; k < n; k++) {
+        if (Math.abs(x - xs[k]) < 1e-9) {
+          return { rate: ys[k], note: '표 기준구간 ' + xs[k] + '억원 · ' + ys[k].toFixed(2) + '%', exact: true };
+        }
+      }
+      if (x < xs[0]) {
+        return { rate: ys[0], note: '하한(' + xs[0] + '억원) 미만 · 최저구간 요율 ' + ys[0].toFixed(2) + '% 적용', below: true };
+      }
+      if (x > xs[n - 1]) {
+        return { rate: ys[n - 1], note: '상한(' + fmtNum(xs[n - 1]) + '억원) 초과 · 마지막 구간 요율 ' + ys[n - 1].toFixed(2) + '% 적용', above: true };
+      }
+      for (var i = 0; i < n - 1; i++) {
+        if (x > xs[i] && x < xs[i + 1]) {
+          var x1 = xs[i], y1 = ys[i], x2 = xs[i + 1], y2 = ys[i + 1];
+          var y = y1 + (y2 - y1) * (x - x1) / (x2 - x1);
+          return {
+            rate: y, lo: x1, hi: x2, y1: y1, y2: y2,
+            note: fmtNum(x1) + '억원(' + y1.toFixed(2) + '%) ~ ' + fmtNum(x2) + '억원(' + y2.toFixed(2) + '%) 직선보간'
+          };
+        }
+      }
+      return { rate: ys[n - 1], note: '' };
+    }
+
+    function fmtNum(v) {
+      if (v === null || v === undefined || isNaN(v)) return '—';
+      var s = (Math.round(v * 10000) / 10000).toString();
+      return s.replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+    }
+    function r3(v) { return Math.round(v * 1000) / 1000; }
+    function r2(v) { return Math.round(v * 100) / 100; }
+    function money(v) { return fmtInt(v) + '원'; }
+
+    /* ---------- 상태 ---------- */
+    var S = {
+      tab: 'arch',
+      unit: 'eok',
+      won: 10 * EOK,
+      arch: { work: 'design', type: '2', book: 'mid', permit: 'permit', split: 'one', stage: 'all', adj: 100 },
+      eng: { field: 'road', task: 'final', adj: 100 },
+      elec: { task: 'final', adj: 100, mon: 'normal', wage: 311965, days: 20.3 },
+      comm: { group: '2', task: 'final', adj: 100 }
+    };
+
+    /* ---------- 결과 렌더 ---------- */
+    function render(o) {
+      var box = $('#fee-result'), body = $('#fee-result-body');
+      if (!box || !body) return;
+      if (!o) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      var h = '';
+      if (o.basis) h += '<div class="chips" style="margin-bottom:10px"><span class="chip blue">' + o.basis + '</span></div>';
+      h += '<div class="fee-big"><div class="l">' + o.head + '</div><div class="v">' + fmtInt(o.total) +
+        '<span class="u">원</span></div><div class="s">' + o.sub + '</div></div>';
+      h += '<div class="ures">';
+      o.rows.forEach(function (r) {
+        h += '<div class="urow"><span>' + r.k + '</span>' +
+          (r.badge ? '<span class="ubadge ' + (r.cls || 'blue') + '">' + r.v + '</span>' : '<b>' + r.v + '</b>') + '</div>';
+      });
+      h += '</div>';
+      if (o.table) h += o.table;
+      if (o.note) h += '<p class="uhint">' + o.note + '</p>';
+      h += '<button type="button" class="btn ghost small" id="fee-copy" style="margin-top:10px">결과 복사</button>';
+      body.innerHTML = h;
+      var cp = $('#fee-copy');
+      if (cp) cp.addEventListener('click', function () {
+        var lines = [o.head];
+        o.rows.forEach(function (r) { lines.push(r.k + ': ' + String(r.v).replace(/<[^>]*>/g, '')); });
+        if (o.copyExtra) lines = lines.concat(o.copyExtra);
+        copyText(lines.join('\n'));
+      });
+    }
+
+    function baseRows(amountWon, rate, basis, extra) {
+      var supply = Math.round(amountWon * rate / 100);
+      var vat = Math.round(supply * 0.1);
+      var rows = [{ k: '요율표 값', v: basis.rateText }].concat(extra || []).concat([
+        { k: '적용 요율', v: rate.toFixed(3) + '%' },
+        { k: '공사비', v: money(amountWon) },
+        { k: '공급가액 (대가)', v: money(supply) },
+        { k: '부가세 (10%)', v: money(vat) }
+      ]);
+      return { supply: supply, vat: vat, total: supply + vat, rows: rows };
+    }
+
+    function wonLabel(w) {
+      var eok = w / EOK;
+      if (eok >= 1) return fmtNum(Math.round(eok * 10000) / 10000) + '억원';
+      return fmtNum(Math.round(w / 10000)) + '만원';
+    }
+
+    /* ---------- 탭 1. 건축사 ---------- */
+    function calcArch() {
+      var a = S.arch, x = S.won / EOK;
+      if (!(S.won > 0)) { render(null); return; }
+      var ip, base, title, note;
+      if (a.work === 'design') {
+        base = interp(ARCH_X, ARCH_DESIGN[a.type][a.book], x);
+        var pct = STAGE_PCT[a.permit][a.split][a.stage];
+        var rate = r3(base.rate * pct / 100 * a.adj / 100);
+        var extra = [];
+        if (a.stage !== 'all' || a.split === 'split') {
+          extra.push({ k: '단계 비율 (' + STAGE_LABEL[a.stage] + ' · ' + (a.split === 'split' ? '분리' : '일괄') + ')', v: pct + '%', badge: true, cls: 'amber' });
+        }
+        if (a.adj !== 100) extra.push({ k: '요율 조정', v: a.adj + '%', badge: true, cls: 'blue' });
+        var r = baseRows(S.won, rate, { rateText: base.rate.toFixed(3) + '%' }, extra.length ? extra : null);
+        title = '별표4 건축설계 · 제' + a.type + '종 ' + BOOK_LABEL[a.book];
+        note = '※ ' + base.note + '. ' + title + ' 요율에 ' +
+          (pct !== 100 ? '단계 비율 ' + pct + '%, ' : '') +
+          (a.adj !== 100 ? '조정 ' + a.adj + '%, ' : '') + '를 반영했습니다. 5천만원 미만은 5천만원 구간 요율을 적용합니다.';
+        render({
+          head: '건축설계 대가 (부가세 포함)', total: r.total,
+          sub: '공급가액 ' + money(r.supply) + ' + 부가세 ' + money(r.vat),
+          basis: base.note,
+          rows: r.rows, note: note
+        });
+        return;
+      }
+      base = interp(ARCH_X, ARCH_SUP[a.type], x);
+      var rate2 = r3(base.rate * a.adj / 100);
+      var r2o = baseRows(S.won, rate2, { rateText: base.rate.toFixed(3) + '%' }, a.adj !== 100 ? [{ k: '요율 조정', v: a.adj + '%', badge: true, cls: 'blue' }] : null);
+      render({
+        head: '건축공사감리 대가 (부가세 포함)', total: r2o.total,
+        sub: '공급가액 ' + money(r2o.supply) + ' + 부가세 ' + money(r2o.vat),
+        basis: base.note,
+        rows: r2o.rows,
+        note: '※ ' + base.note + '. 별표5 비상주 감리 기준입니다. 상주감리는 실비정액가산 방식으로 산정하므로 ‘실비정액’ 탭을 쓰세요.'
+      });
+    }
+
+    /* ---------- 탭 2. 건설·토목·기계설비 ---------- */
+    function calcEng() {
+      var e = S.eng, x = S.won / EOK;
+      if (!(S.won > 0)) { render(null); return; }
+      var ip, mult = 1, head, note = '', rateText;
+      if (e.task === 'sup') {
+        ip = interp([0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000], ENG_SUP, x);
+        head = '공사감리(비상주) 대가';
+        rateText = ip.rate.toFixed(2) + '%';
+        note = '※ 별표1 공사감리(비상주) 요율 · ' + ip.note + '.';
+      } else {
+        var baseKey = (e.task === 'basic' || e.task === 'onlyBasic') ? 'basic' : 'final';
+        var series = ENG[baseKey][e.field] || ENG[baseKey].road;
+        var fieldNote = '';
+        if (e.field === 'river' && baseKey === 'basic') {
+          series = ENG.basic.road;
+          fieldNote = ' 하천 기본설계 요율이 별표1에 없어 도로 분야 요율을 적용했습니다.';
+        }
+        ip = interp(ENG_XS, series, x);
+        if (e.task === 'both') mult = 1.45;
+        if (e.task === 'onlyFinal') mult = 1.35;
+        if (e.task === 'onlyBasic') mult = 1.24;
+        var taskLabel = { basic: '기본설계', final: '실시설계', both: '기본+실시 동시발주', onlyFinal: '기본 없이 실시설계', onlyBasic: '타당성 없이 기본설계' }[e.task];
+        head = ENGINEER_HEAD(e.task, e.field);
+        rateText = ip.rate.toFixed(2) + '%';
+        note = '※ 별표1 ' + ENG_FIELD_LABEL[e.field] + ' 분야 ' + (baseKey === 'basic' ? '기본설계' : '실시설계') + ' 요율 · ' + ip.note +
+          (mult !== 1 ? '. ' + taskLabel + ' 계수 ×' + mult + '를 적용했습니다.' : '.') + fieldNote;
+      }
+      if (e.task === 'sup') head = '공사감리(비상주) 대가';
+      var rate = r3(ip.rate * mult * e.adj / 100);
+      var extra = [];
+      if (mult !== 1) extra.push({ k: '업무 계수', v: '×' + mult, badge: true, cls: 'amber' });
+      if (e.adj !== 100) extra.push({ k: '요율 조정', v: e.adj + '%', badge: true, cls: 'blue' });
+      var r = baseRows(S.won, rate, { rateText: rateText }, extra.length ? extra : null);
+      render({
+        head: head + ' (부가세 포함)', total: r.total,
+        sub: '공급가액 ' + money(r.supply) + ' + 부가세 ' + money(r.vat),
+        basis: ip.note,
+        rows: r.rows, note: note
+      });
+    }
+    function ENGINEER_HEAD(task, field) {
+      var f = ENG_FIELD_LABEL[field];
+      var t = { basic: '기본설계', final: '실시설계', both: '기본+실시 동시발주', onlyFinal: '기본 없이 실시설계', onlyBasic: '타당성 없이 기본설계', sup: '공사감리' }[task];
+      return f + ' ' + t + ' 대가';
+    }
+
+    /* ---------- 탭 3. 전기 ---------- */
+    function calcElec() {
+      var e = S.elec, x = S.won / EOK;
+      if (!(S.won > 0)) { render(null); return; }
+      if (e.task === 'mon') {
+        var ipm = interp(ELEC_MON_XS, ELEC_MON[e.mon], x);
+        var pm = Math.round(ipm.rate * 100) / 100;
+        var days = Number(e.days) || 0, wage = Number(e.wage) || 0;
+        var labor = Math.round(pm * days * wage);
+        var over = Math.round(labor * 1.1);
+        var tech = Math.round((labor + over) * 0.2);
+        var supply = labor + over + tech;
+        var vat = Math.round(supply * 0.1);
+        var table = '<table class="hol" style="font-size:12.5px;margin-top:10px">' +
+          '<tr><th>항목</th><th style="text-align:right">금액(원)</th></tr>' +
+          '<tr><td>직접인건비 (' + fmtNum(pm) + '인·월 × ' + fmtNum(days) + '일 × ' + fmtInt(wage) + '원)</td><td style="text-align:right">' + fmtInt(labor) + '</td></tr>' +
+          '<tr><td>제경비 (110%)</td><td style="text-align:right">' + fmtInt(over) + '</td></tr>' +
+          '<tr><td>기술료 (20%)</td><td style="text-align:right">' + fmtInt(tech) + '</td></tr>' +
+          '<tr><td><b>공급가액</b></td><td style="text-align:right"><b>' + fmtInt(supply) + '</b></td></tr>' +
+          '<tr><td>부가세 (10%)</td><td style="text-align:right">' + fmtInt(vat) + '</td></tr>' +
+          '</table>';
+        render({
+          head: '공사감리비 (정액적산 추정, 부가세 포함)', total: supply + vat,
+          sub: '감리원수 ' + fmtNum(pm) + '인·월 · 공급가액 ' + money(supply),
+          basis: ipm.note,
+          rows: [
+            { k: '공사비', v: money(S.won) },
+            { k: '감리원수', v: fmtNum(pm) + ' 인·월' },
+            { k: '공종', v: MON_LABEL[e.mon], badge: true, cls: 'blue' },
+            { k: '공급가액 (대가)', v: money(supply) },
+            { k: '부가세 (10%)', v: money(vat) }
+          ],
+          table: table,
+          note: '※ 별표2 배치기준 ' + ipm.note + '. 감리원수는 소수 둘째자리까지 반올림했습니다. 제경비·기술료율은 예시(110%·20%)이므로 계약 조건에 맞게 확인하세요.'
+        });
+        return;
+      }
+      var mult = 1, series, label;
+      if (e.task === 'basic') { series = ELEC.basic; label = '기본설계'; }
+      else if (e.task === 'final') { series = ELEC.final; label = '실시설계'; }
+      else if (e.task === 'sup') { series = ELEC.sup; label = '설계감리'; }
+      else if (e.task === 'both') { series = ELEC.final; label = '기본+실시 동시발주'; mult = 1.3; }
+      else { series = ELEC.final; label = '기본 없이 실시설계'; mult = 1.3; }
+      var ip = interp(ELEC_XS, series, x);
+      var rate = r3(ip.rate * mult * e.adj / 100);
+      var extra = [];
+      if (mult !== 1) extra.push({ k: '업무 계수', v: '×' + mult, badge: true, cls: 'amber' });
+      if (e.adj !== 100) extra.push({ k: '요율 조정', v: e.adj + '%', badge: true, cls: 'blue' });
+      var r = baseRows(S.won, rate, { rateText: ip.rate.toFixed(3) + '%' }, extra.length ? extra : null);
+      render({
+        head: '전기 ' + label + ' 대가 (부가세 포함)', total: r.total,
+        sub: '공급가액 ' + money(r.supply) + ' + 부가세 ' + money(r.vat),
+        basis: ip.note,
+        rows: r.rows,
+        note: '※ 별표1 ' + label + ' 요율 · ' + ip.note + (mult !== 1 ? '. 계수 ×' + mult + ' 적용.' : '.') + (S.won / EOK < 0.2 ? ' 2천만원 미만은 최저구간 요율을 적용했습니다.' : '')
+      });
+    }
+
+    /* ---------- 탭 4. 통신·소방 ---------- */
+    function calcComm() {
+      var c = S.comm, x = S.won / EOK;
+      if (!(S.won > 0)) { render(null); return; }
+      var mult = 1, series, label, g = c.group;
+      if (c.task === 'sup') { series = COMM.sup; label = '공사감리(비상주)'; }
+      else {
+        if (c.task === 'basic') { series = COMM.basic[g]; label = '기본설계'; }
+        else if (c.task === 'final') { series = COMM.final[g]; label = '실시설계'; }
+        else if (c.task === 'both') { series = COMM.final[g]; label = '기본+실시 동시발주'; mult = 1.27; }
+        else { series = COMM.final[g]; label = '기본 없이 실시설계'; mult = 1.18; }
+      }
+      var ip = interp(COMM_XS, series, x);
+      var rate = r3(ip.rate * mult * c.adj / 100);
+      var extra = [];
+      if (mult !== 1) extra.push({ k: '업무 계수', v: '×' + mult, badge: true, cls: 'amber' });
+      if (c.adj !== 100) extra.push({ k: '요율 조정', v: c.adj + '%', badge: true, cls: 'blue' });
+      var r = baseRows(S.won, rate, { rateText: ip.rate.toFixed(3) + '%' }, extra.length ? extra : null);
+      var gname = g === '2' ? '그룹 2 (통신·소방)' : '그룹 ' + g;
+      render({
+        head: '통신·소방 ' + label + ' 대가 (부가세 포함)', total: r.total,
+        sub: '공급가액 ' + money(r.supply) + ' + 부가세 ' + money(r.vat),
+        basis: ip.note,
+        rows: r.rows,
+        note: '※ 별표2 ' + gname + ' · ' + label + ' 요율 · ' + ip.note +
+          (mult !== 1 ? '. 계수 ×' + mult + ' 적용.' : '.') +
+          (g === '2' ? ' 소방시설 설계는 통신부문 그룹 2 요율을 준용합니다.' : '') +
+          (c.task === 'sup' ? ' 소방공사 감리는 실비정액가산 방식이므로 ‘실비정액’ 탭을 쓰세요.' : '')
+      });
+    }
+
+    /* ---------- 탭 5. 실비정액가산 ---------- */
+    function calcCost() {
+      function n(id) { return Number($(id) && $(id).value) || 0; }
+      var grades = [
+        { key: 'spec', name: '특급' }, { key: 'high', name: '고급' },
+        { key: 'mid', name: '중급' }, { key: 'low', name: '초급' }
+      ];
+      var labor = 0, lines = [];
+      grades.forEach(function (g) {
+        var people = n('#fx-n-' + g.key), days = n('#fx-d-' + g.key), price = n('#fx-p-' + g.key);
+        var amt = Math.round(people * days * price);
+        if (amt > 0) { labor += amt; lines.push(g.name + ' ' + fmtNum(people) + '인 × ' + fmtNum(days) + '일 × ' + fmtInt(price) + '원 = ' + fmtInt(amt) + '원'); }
+      });
+      var direct = n('#fx-direct');
+      var overRate = n('#fx-over'), techRate = n('#fx-tech'), insRate = n('#fx-ins');
+      var over = Math.round(labor * overRate / 100);
+      var tech = Math.round((labor + over) * techRate / 100);
+      var ins = Math.round((labor + over + tech) * insRate / 100);
+      var supply = labor + direct + over + tech + ins;
+      var vat = Math.round(supply * 0.1);
+      var rows = [
+        { k: '직접인건비', v: money(labor) },
+        { k: '직접경비', v: money(direct) },
+        { k: '제경비 (' + fmtNum(overRate) + '%)', v: money(over) },
+        { k: '기술료 (' + fmtNum(techRate) + '%)', v: money(tech) }
+      ];
+      if (insRate > 0) rows.push({ k: '손해배상보험·공제 (' + fmtNum(insRate) + '%)', v: money(ins) });
+      rows.push({ k: '공급가액', v: money(supply) });
+      rows.push({ k: '부가세 (10%)', v: money(vat) });
+      var table = '<table class="hol" style="font-size:12.5px;margin-top:10px">' +
+        '<tr><th>등급별 직접인건비</th><th style="text-align:right">금액(원)</th></tr>';
+      grades.forEach(function (g) {
+        var people = n('#fx-n-' + g.key), days = n('#fx-d-' + g.key), price = n('#fx-p-' + g.key);
+        table += '<tr><td>' + g.name + ' · ' + fmtNum(people) + '인 × ' + fmtNum(days) + '일 × ' + fmtInt(price) + '원</td><td style="text-align:right">' + fmtInt(Math.round(people * days * price)) + '</td></tr>';
+      });
+      table += '</table>';
+      render({
+        head: '실비정액가산 대가 (부가세 포함)', total: supply + vat,
+        sub: '공급가액 ' + money(supply) + ' + 부가세 ' + money(vat),
+        basis: '실비정액가산식 · 직접인건비 + 직접경비 + 제경비 + 기술료 + 부가세',
+        rows: rows, table: table,
+        note: '※ 기술료는 (직접인건비+제경비)에, 손해배상보험·공제료는 (직접인건비+제경비+기술료)에 적용했습니다. 노임단가는 예시값이므로 한국엔지니어링협회 공표 최신 단가로 확인하세요.'
+      });
+    }
+
+    /* ---------- 공사비 입력 ---------- */
+    function syncAmount() {
+      var inp = $('#fee-amount'), lbl = $('#fee-amt-label'), out = $('#fee-amt-won');
+      if (!inp) return;
+      var eok = S.won / EOK;
+      inp.value = S.unit === 'eok' ? (Math.round(eok * 100000) / 100000) : Math.round(S.won);
+      setText(lbl, S.unit === 'eok' ? '공사비 (억원)' : '공사비 (원)');
+      if (out) out.textContent = '= ' + fmtInt(S.won) + '원 (' + wonLabel(S.won) + ')';
+    }
+
+    function recalc() {
+      if (S.tab === 'arch') calcArch();
+      else if (S.tab === 'eng') calcEng();
+      else if (S.tab === 'elec') calcElec();
+      else if (S.tab === 'comm') calcComm();
+      else calcCost();
+    }
+
+    function setTab(tab) {
+      S.tab = tab;
+      $$('#fee-tabs .chip').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
+      ['arch', 'eng', 'elec', 'comm', 'cost'].forEach(function (t) {
+        show($('#fee-panel-' + t), t === tab);
+      });
+      show($('#fee-amount-card'), tab !== 'cost');
+      recalc();
+    }
+
+    function init() {
+      if (!$('#screen-fee')) return;
+
+      $$('#fee-tabs .chip').forEach(function (b) {
+        b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+      });
+
+      bindSeg($('#fee-unit'), function (b) {
+        S.unit = b.getAttribute('data-v');
+        syncAmount();
+      });
+      var amt = $('#fee-amount');
+      if (amt) amt.addEventListener('input', function () {
+        var v = Number(amt.value);
+        S.won = S.unit === 'eok' ? v * EOK : v;
+        var out = $('#fee-amt-won');
+        if (out) out.textContent = '= ' + fmtInt(S.won) + '원 (' + wonLabel(S.won) + ')';
+        recalc();
+      });
+      $$('#fee-amount-card [data-amt]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.won = Number(b.getAttribute('data-amt')) * EOK;
+          syncAmount(); recalc();
+        });
+      });
+
+      bindSeg($('#fa-work'), function (b) {
+        S.arch.work = b.getAttribute('data-v');
+        show($('#fa-book-wrap'), S.arch.work === 'design');
+        show($('#fa-stage-wrap'), S.arch.work === 'design');
+        recalc();
+      });
+      var faType = $('#fa-type'); if (faType) faType.addEventListener('change', function () { S.arch.type = faType.value; recalc(); });
+      var faBook = $('#fa-book'); if (faBook) faBook.addEventListener('change', function () { S.arch.book = faBook.value; recalc(); });
+      var faPermit = $('#fa-permit'); if (faPermit) faPermit.addEventListener('change', function () { S.arch.permit = faPermit.value; recalc(); });
+      var faStage = $('#fa-stage'); if (faStage) faStage.addEventListener('change', function () { S.arch.stage = faStage.value; recalc(); });
+      bindSeg($('#fa-split'), function (b) { S.arch.split = b.getAttribute('data-v'); recalc(); });
+      var faAdj = $('#fa-adj');
+      if (faAdj) faAdj.addEventListener('input', function () {
+        S.arch.adj = Number(faAdj.value);
+        setText($('#fa-adj-out'), S.arch.adj + '%');
+        recalc();
+      });
+
+      bindSeg($('#fe-field'), function (b) { S.eng.field = b.getAttribute('data-v'); recalc(); });
+      var feTask = $('#fe-task'); if (feTask) feTask.addEventListener('change', function () { S.eng.task = feTask.value; recalc(); });
+      var feAdj = $('#fe-adj');
+      if (feAdj) feAdj.addEventListener('input', function () {
+        S.eng.adj = Number(feAdj.value);
+        setText($('#fe-adj-out'), S.eng.adj + '%');
+        recalc();
+      });
+
+      var felTask = $('#fel-task');
+      if (felTask) felTask.addEventListener('change', function () {
+        S.elec.task = felTask.value;
+        show($('#fel-mon-wrap'), felTask.value === 'mon');
+        show($('#fel-adj-wrap'), felTask.value !== 'mon');
+        recalc();
+      });
+      var felMon = $('#fel-mon-type'); if (felMon) felMon.addEventListener('change', function () { S.elec.mon = felMon.value; recalc(); });
+      var felWage = $('#fel-wage'); if (felWage) felWage.addEventListener('input', function () { S.elec.wage = Number(felWage.value); recalc(); });
+      var felDays = $('#fel-days'); if (felDays) felDays.addEventListener('input', function () { S.elec.days = Number(felDays.value); recalc(); });
+      var felAdj = $('#fel-adj');
+      if (felAdj) felAdj.addEventListener('input', function () {
+        S.elec.adj = Number(felAdj.value);
+        setText($('#fel-adj-out'), S.elec.adj + '%');
+        recalc();
+      });
+
+      var fcGroup = $('#fc-group'); if (fcGroup) fcGroup.addEventListener('change', function () { S.comm.group = fcGroup.value; recalc(); });
+      var fcTask = $('#fc-task'); if (fcTask) fcTask.addEventListener('change', function () { S.comm.task = fcTask.value; recalc(); });
+      var fcAdj = $('#fc-adj');
+      if (fcAdj) fcAdj.addEventListener('input', function () {
+        S.comm.adj = Number(fcAdj.value);
+        setText($('#fc-adj-out'), S.comm.adj + '%');
+        recalc();
+      });
+
+      ['#fx-n-spec', '#fx-d-spec', '#fx-p-spec', '#fx-n-high', '#fx-d-high', '#fx-p-high',
+        '#fx-n-mid', '#fx-d-mid', '#fx-p-mid', '#fx-n-low', '#fx-d-low', '#fx-p-low',
+        '#fx-direct', '#fx-over', '#fx-tech', '#fx-ins'].forEach(function (sel) {
+        var el = $(sel);
+        if (el) el.addEventListener('input', recalc);
+      });
+
+      syncAmount();
+      setTab('arch');
+    }
+
+    return {
+      init: init,
+      interp: interp,
+      calc: recalc,
+      state: S,
+      setTab: setTab,
+      setAmount: function (won) { S.won = won; syncAmount(); recalc(); }
+    };
+  })();
+
+  window.__toolbox.fee = FeeTool;
+
+
+
+  /* =========================================================
      시작
   ========================================================= */
   function boot() {
@@ -5815,6 +6590,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
     try { DeadlineTool.init(); } catch (e) { }
     try { LinksTool.init(); } catch (e) { }
     try { ParkingTool.init(); } catch (e) { }
+    try { FeeTool.init(); } catch (e) { }
     route();
   }
 
